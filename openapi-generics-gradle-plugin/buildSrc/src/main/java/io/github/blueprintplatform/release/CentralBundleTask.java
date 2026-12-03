@@ -70,11 +70,6 @@ public abstract class CentralBundleTask extends DefaultTask {
     @Internal public abstract DirectoryProperty getStagingDirectory();
     @Internal public abstract DirectoryProperty getEvidenceDirectory();
 
-    {
-        // Revalidate repository state and signatures on every execution.
-        getOutputs().upToDateWhen(task -> false);
-    }
-
     @TaskAction
     public void runReleaseStep()
             throws IOException, InterruptedException, NoSuchAlgorithmException, ParserConfigurationException, SAXException {
