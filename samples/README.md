@@ -80,8 +80,8 @@ The Gradle customer stack uses its documented Gradle build and runtime commands.
   and client/consumer compilation; it does not automatically execute every HTTP route.
 - Maven customer client tests exercise generated calls against MockWebServer. Canonical Gradle
   acceptance additionally starts both real apps and calls consumer HTTP endpoints through the full chain.
-- Transport producer `TransportControllerIT` requires explicit selection; the default POM does not bind
-  Failsafe for that class. See its README before interpreting `clean verify` as transport runtime proof.
+- Maven `verify` runs [transport HTTP acceptance](transport-coverage/README.md#build-and-test-scope)
+  for multipart, binary and form requests through the consumer, generated client and producer.
 - Plugin fixture-based wiring, real-codegen E2E and application HTTP tests are different evidence layers.
 
 BYOE is producer envelope ownership; BYOC is optional client-side DTO reuse. The shared
