@@ -30,7 +30,8 @@ The producer's `TransportControllerIT` is **not** selected by default Surefire o
 its POM. Run its server-side HTTP checks explicitly:
 
 ```bash
-mvn -f samples/transport-coverage/producer/pom.xml -Dtest=TransportControllerIT test
+mvn -f samples/pom.xml -pl transport-coverage/producer -am \
+  -Dtest=TransportControllerIT -Dsurefire.failIfNoSpecifiedTests=false test
 ```
 
 Those tests do not establish a generated-client multipart/form/binary round trip. Use the manual
@@ -39,7 +40,8 @@ direct/page JSON responses, not this transport matrix.
 
 ## Run both applications
 
-From this directory, use separate terminals:
+After [installing the sample artifacts](../README.md#repository-build-and-local-runtime-setup),
+use separate terminals from this directory:
 
 ```bash
 mvn -f producer/pom.xml spring-boot:run

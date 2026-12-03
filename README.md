@@ -74,13 +74,18 @@ The adoption examples use explicit **1.3.0** platform versions. Configure Maven 
 dependencies and Gradle Plugin Portal for plugin ID resolution. Repository samples have a separate
 development setup; local installs and composite builds are not release-consumer requirements.
 
-### 1. Project the contract from your service
+If you already have an OpenAPI document, start with [client setup](docs/adoption/client-side-adoption.md#before-you-start).
+A document carrying the wrapper extensions can drive reconstruction directly, regardless of how it was
+published. Schemas without wrapper metadata use ordinary Java model generation unless explicitly
+suppressed or mapped for DTO reuse.
+
+### Project the contract from your service
 
 Add `io.github.blueprint-platform:openapi-generics-server-starter:1.3.0` alongside your selected Springdoc
 WebMVC dependency. Keep supported controller signatures unchanged; the built-in `ServiceResponse<T>`
 needs no envelope configuration. [Server setup →](docs/adoption/server-side-adoption.md)
 
-### 2. Generate the client with your build tool
+### Generate the client with your build tool
 
 | Maven | Gradle |
 | --- | --- |

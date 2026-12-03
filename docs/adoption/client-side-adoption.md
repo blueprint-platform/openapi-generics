@@ -27,11 +27,16 @@ application configuration and ownership choices.
 
 ## Before you start
 
-You need the producer's [projected OpenAPI document](server-side-adoption.md#check-the-projected-document),
-the shared envelope/container dependencies, and the dependencies required by your selected upstream
-client library. Generation reads the spec; it does not need a running producer or Springdoc in the client.
-An externally maintained spec can supply the same reconstruction metadata directly; Java contracts
-retain authority.
+Start with an OpenAPI document and the dependencies for your selected upstream client library.
+If you already have a spec, point the generator at it directly. Use the
+[projected document](server-side-adoption.md#check-the-projected-document) from a Spring MVC producer
+or supply the same metadata in an independently maintained spec. Generation can run without a live
+producer, Springdoc or the server starter in the client build.
+
+Schemas with no wrapper metadata follow upstream Java model generation, even in a spec that also
+contains contract-aware wrappers. Explicit model suppression and optional BYOC mappings still apply.
+To reconstruct a wrapper, supply its complete metadata and the shared Java types on the compile
+classpath. A partial wrapper declaration is a validation error.
 
 Examples use explicit platform **1.3.0** versions. Configure Maven Central for platform dependencies
 and Gradle Plugin Portal for plugin ID resolution; plugin discovery and project dependency resolution
@@ -106,8 +111,10 @@ and [multi-spec example](https://github.com/blueprint-platform/openapi-generics/
 
 ## Gradle
 
-Use the standard plugin repositories (`gradlePluginPortal()` / `mavenCentral()` in plugin management)
-and apply both plugins in `build.gradle.kts`:
+Use a wrapper for your [selected Gradle version](../compatibility.md#current-references-and-integration-edges).
+Configure plugin repositories in `settings.gradle.kts` as shown in the
+[standalone example](https://github.com/blueprint-platform/openapi-generics/blob/main/openapi-generics-gradle-plugin/README.md#standalone-consumer-example).
+Apply both plugins in `build.gradle.kts`:
 
 ```kotlin
 plugins {
@@ -150,8 +157,10 @@ for settings/dependencies and [custom task configuration](https://github.com/blu
 
 ## Add the client dependencies
 
-For both build tools, put shared `openapi-generics-contract:1.3.0` and application-owned envelope/container
-contracts on the compile classpath. Add DTO contracts only when using BYOC or when your adapter requires them.
+For either build tool, add the Java dependencies that supply the types used by the generated bindings.
+The examples use `openapi-generics-contract:1.3.0` for `ServiceResponse` and `Page`. Add any
+application-owned envelope or container referenced by the spec, and any DTO contracts required by
+BYOC or your adapter.
 
 The Maven example uses **Boot 3.5 RestClient / Jackson 2**; the Gradle reference uses
 **Boot 4 RestClient / Jackson 3**. Match dependencies to the selected generation profile.
@@ -206,10 +215,10 @@ dependency requirements.
 
 ```kotlin
 dependencies {
-    api(platform("org.springframework.boot:spring-boot-dependencies:4.1.2"))
+    implementation(platform("org.springframework.boot:spring-boot-dependencies:4.1.2"))
     api("io.github.blueprint-platform:openapi-generics-contract:1.3.0")
-    api("org.springframework:spring-web")
-    api("tools.jackson.core:jackson-databind")
+    implementation("org.springframework:spring-web")
+    implementation("tools.jackson.core:jackson-databind")
     implementation("jakarta.annotation:jakarta.annotation-api")
 }
 ```

@@ -6,7 +6,7 @@ specific projection, reconstruction or build behavior; they are not alternative 
 | Goal | Sample | What it demonstrates |
 | --- | --- | --- |
 | Run a Gradle Boot 4 application | [Canonical customer stack](gradle/customer-service/README.md) | Two real web apps, reusable client adapter, shared BYOC (Bring Your Own Contract) DTO, direct/page HTTP, errors and cache replay |
-| Use Maven with Boot 3 or Boot 4 | [Boot 3 client](spring-boot-3/customer-service-client/README.md) / [Boot 4 client](spring-boot-4/customer-service-client/README.md) | Producer → committed spec → client library/adapter → consumer service/controller |
+| Use Maven with Boot 3 or Boot 4 | [Boot 3 client](spring-boot-3/customer-service-client/README.md) / [Boot 4 client](spring-boot-4/customer-service-client/README.md) | Producer → committed spec → client adapter → consumer. Boot 3 reuses the DTO through BYOC; Boot 4 maps the generated DTO at the adapter boundary. |
 | Inspect built-in envelope and container shapes | [ServiceResponse coverage](type-coverage/service-response/README.md) | Scalars/value/DTO/List/Set/Page/custom containers and representative MVC async projection |
 | Keep an application-owned envelope | [BYOE (Bring Your Own Envelope) coverage](type-coverage/byoe-response/README.md) | `ApiResponse<T>` ownership, shared containers and generated binding compilation |
 | Check multipart/binary/form interoperability | [Transport coverage](transport-coverage/README.md) | Ordinary upstream RestClient transport alongside generic JSON bindings |

@@ -54,10 +54,10 @@ java {
 }
 
 dependencies {
-    api(platform("org.springframework.boot:spring-boot-dependencies:4.1.2"))
+    implementation(platform("org.springframework.boot:spring-boot-dependencies:4.1.2"))
     api("io.github.blueprint-platform:openapi-generics-contract:1.3.0")
-    api("org.springframework:spring-web")
-    api("tools.jackson.core:jackson-databind")
+    implementation("org.springframework:spring-web")
+    implementation("tools.jackson.core:jackson-databind")
     implementation("jakarta.annotation:jakarta.annotation-api")
 }
 
@@ -82,7 +82,7 @@ openApiGenerate {
 This profile generates `jakarta.annotation.Generated`, `Nonnull` and `Nullable`, supplied by
 `jakarta.annotation-api` above.
 
-Place the producer's projected OpenAPI document at `spec/customer.yaml`, then run:
+Place the OpenAPI document at `spec/customer.yaml`. With a Gradle 9.x wrapper in the project, run:
 
 ```bash
 ./gradlew build --configuration-cache

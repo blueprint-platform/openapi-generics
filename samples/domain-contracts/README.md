@@ -4,10 +4,10 @@
 producer and its client library's stable adapter API. It is a sample application contract, not the
 platform's envelope/container authority.
 
-The Maven client currently generates an ordinary transport DTO and maps it with `CustomerDtoMapper`
-into this shared type. Adding the dependency alone does **not** tell codegen to reuse a DTO. Optional
-BYOC (Bring Your Own Contract) additionally requires an explicit schema-name → Java-type mapping; the multi-spec Maven and
-canonical Gradle examples demonstrate that path.
+The Boot 3 Maven client binds `CustomerDto` directly through a BYOC (Bring Your Own Contract)
+mapping. The Boot 4 Maven client generates a transport DTO and maps it to this shared type in
+`CustomerDtoMapper`. BYOC requires both the dependency and an explicit schema-name → Java-type
+mapping. The multi-spec Maven harness and canonical Gradle stack also demonstrate that path.
 
 ```xml
 <dependency>
