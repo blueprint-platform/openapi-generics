@@ -24,7 +24,9 @@ import java.util.Set;
 public final class OpenApiGeneratorTemplateArtifactLocator {
 
     /** Creates a locator for the artifact that owns a generator resource. */
-    public OpenApiGeneratorTemplateArtifactLocator() {}
+    public OpenApiGeneratorTemplateArtifactLocator() {
+        // Artifact lookup uses the classloader supplied for each request.
+    }
 
     /**
      * Finds the unique artifact containing a resource visible to the plugin classloader.

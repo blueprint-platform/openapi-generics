@@ -24,7 +24,9 @@ import java.util.Set;
 public final class ConfiguredContainerTypesResolver {
 
   /** Creates a resolver for application container configuration. */
-  public ConfiguredContainerTypesResolver() {}
+  public ConfiguredContainerTypesResolver() {
+    // Application container declarations are resolved when configuration is supplied.
+  }
 
   /** Prefix used in validation messages for configured item properties. */
   public static final String ITEM_PROPERTY = "item-property '";

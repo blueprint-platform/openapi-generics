@@ -13,7 +13,9 @@ import org.slf4j.LoggerFactory;
 public class EnvelopeMetadataResolver {
 
   /** Creates a resolver for canonical wrapper metadata. */
-  public EnvelopeMetadataResolver() {}
+  public EnvelopeMetadataResolver() {
+    // Each call derives envelope metadata from the wrapper model it receives.
+  }
 
   private static final Logger log = LoggerFactory.getLogger(EnvelopeMetadataResolver.class);
 

@@ -11,7 +11,9 @@ import java.util.Map;
 public class WrapperPayloadArraySchemaResolver implements ContainerSchemaResolver {
 
   /** Creates a resolver for arrays embedded in wrapper payload properties. */
-  public WrapperPayloadArraySchemaResolver() {}
+  public WrapperPayloadArraySchemaResolver() {
+    // Each resolution uses the wrapper schema supplied by the caller.
+  }
 
   @SuppressWarnings("rawtypes")
   @Override

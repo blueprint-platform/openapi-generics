@@ -11,7 +11,9 @@ import org.openapitools.codegen.CodegenModel;
 public final class WrapperMetadataValidator {
 
   /** Creates a validator for canonical wrapper extensions. */
-  public WrapperMetadataValidator() {}
+  public WrapperMetadataValidator() {
+    // Validation uses the vendor extensions on the model supplied for each call.
+  }
 
   private static final List<String> WRAPPER_DETAIL_KEYS =
       List.of(
@@ -31,7 +33,8 @@ public final class WrapperMetadataValidator {
    * Validates wrapper markers and their envelope and container metadata.
    *
    * @param model model to validate
-   * @throws OpenApiGenericsContractException if wrapper metadata is missing, contradictory, or invalid
+   * @throws OpenApiGenericsContractException if wrapper metadata is missing, contradictory, or
+   *     invalid
    */
   public void validate(CodegenModel model) {
     Objects.requireNonNull(model, "model must not be null");

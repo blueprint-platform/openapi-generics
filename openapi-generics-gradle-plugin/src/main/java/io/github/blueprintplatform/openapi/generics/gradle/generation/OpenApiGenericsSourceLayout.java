@@ -18,7 +18,9 @@ import org.openapitools.generator.gradle.plugin.tasks.GenerateTask;
 public final class OpenApiGenericsSourceLayout {
 
     /** Creates a resolver for the Java source layout of generation tasks. */
-    public OpenApiGenericsSourceLayout() {}
+    public OpenApiGenericsSourceLayout() {
+        // Source layout is derived from the generation task supplied by the caller.
+    }
 
     /**
      * Upstream option that specifies the Java source folder relative to the generator output.

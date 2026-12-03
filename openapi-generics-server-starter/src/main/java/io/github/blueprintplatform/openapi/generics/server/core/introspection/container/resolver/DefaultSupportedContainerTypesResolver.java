@@ -17,7 +17,9 @@ public final class DefaultSupportedContainerTypesResolver
     implements SupportedContainerTypesResolver {
 
   /** Creates a resolver for the built-in container descriptors. */
-  public DefaultSupportedContainerTypesResolver() {}
+  public DefaultSupportedContainerTypesResolver() {
+    // Built-in descriptors are assembled for each resolve call.
+  }
 
   @Override
   public Set<SupportedContainerDescriptor> resolve() {

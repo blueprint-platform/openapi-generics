@@ -21,7 +21,9 @@ import org.slf4j.LoggerFactory;
 public class ExternalModelRegistry {
 
   /** Creates an empty external model registry. */
-  public ExternalModelRegistry() {}
+  public ExternalModelRegistry() {
+    // The field initializer creates an empty map for registrations made during generator setup.
+  }
 
   private static final Logger log = LoggerFactory.getLogger(ExternalModelRegistry.class);
 

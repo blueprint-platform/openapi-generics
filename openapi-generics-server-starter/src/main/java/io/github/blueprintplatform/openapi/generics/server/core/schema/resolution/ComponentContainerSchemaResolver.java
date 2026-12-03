@@ -14,7 +14,9 @@ import java.util.Set;
 public class ComponentContainerSchemaResolver implements ContainerSchemaResolver {
 
   /** Creates a resolver for containers defined in OpenAPI components. */
-  public ComponentContainerSchemaResolver() {}
+  public ComponentContainerSchemaResolver() {
+    // Component lookups use the schemas supplied for each resolution.
+  }
 
   @SuppressWarnings("rawtypes")
   @Override

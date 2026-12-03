@@ -8,6 +8,7 @@ public final class SchemaConstants {
 
   /** OpenAPI type name for an object schema. */
   public static final String TYPE_OBJECT = "object";
+
   /** OpenAPI type name for an array schema. */
   public static final String TYPE_ARRAY = "array";
 

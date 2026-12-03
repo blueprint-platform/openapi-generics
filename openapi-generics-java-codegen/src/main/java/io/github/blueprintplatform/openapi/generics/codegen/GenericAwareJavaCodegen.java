@@ -35,7 +35,9 @@ import org.slf4j.LoggerFactory;
 public class GenericAwareJavaCodegen extends JavaClientCodegen {
 
   /** Creates the contract-aware Java generator with the upstream Java generator defaults. */
-  public GenericAwareJavaCodegen() {}
+  public GenericAwareJavaCodegen() {
+    // OpenAPI Generator discovers this public no-arg constructor through the CodegenConfig SPI.
+  }
 
   private static final Logger log = LoggerFactory.getLogger(GenericAwareJavaCodegen.class);
 

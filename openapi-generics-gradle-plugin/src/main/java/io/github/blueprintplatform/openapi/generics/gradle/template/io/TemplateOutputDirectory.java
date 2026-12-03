@@ -13,7 +13,9 @@ import java.util.List;
 public final class TemplateOutputDirectory {
 
     /** Creates a manager for prepared template output files. */
-    public TemplateOutputDirectory() {}
+    public TemplateOutputDirectory() {
+        // Filesystem changes require an explicit operation on a supplied output path.
+    }
 
     /**
      * Removes any existing output tree and creates an empty directory.

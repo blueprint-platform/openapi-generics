@@ -25,7 +25,9 @@ import org.springframework.context.annotation.Bean;
 public class OpenApiGenericsSchemaAutoConfiguration {
 
   /** Creates the schema projection configuration. */
-  public OpenApiGenericsSchemaAutoConfiguration() {}
+  public OpenApiGenericsSchemaAutoConfiguration() {
+    // Spring creates and wires the schema collaborators through the bean factory methods.
+  }
 
   /**
    * Provides the extractor for array item component references.

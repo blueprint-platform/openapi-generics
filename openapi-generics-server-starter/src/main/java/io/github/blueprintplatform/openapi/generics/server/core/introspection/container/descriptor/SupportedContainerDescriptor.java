@@ -34,8 +34,8 @@ public record SupportedContainerDescriptor(
    * @param schemaName canonical OpenAPI schema identifier
    * @param containerName semantic name used in vendor extensions
    * @param shape OpenAPI container shape
-   * @param itemPropertyName item collection property for object containers, or
-   *     {@code null} for direct arrays
+   * @param itemPropertyName item collection property for object containers, or {@code null} for
+   *     direct arrays
    * @param source descriptor source
    * @param matchMode Java type matching policy
    * @throws OpenApiDescriptorValidationException if the descriptor fields are inconsistent

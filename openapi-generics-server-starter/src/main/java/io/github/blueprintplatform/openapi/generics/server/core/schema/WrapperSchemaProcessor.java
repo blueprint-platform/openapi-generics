@@ -11,8 +11,8 @@ import org.slf4j.LoggerFactory;
 /**
  * Processes wrapper schemas during OpenAPI projection.
  *
- * <p>Applies wrapper metadata for the given response descriptor and enriches
- * container responses with container metadata.
+ * <p>Applies wrapper metadata for the given response descriptor and enriches container responses
+ * with container metadata.
  */
 public class WrapperSchemaProcessor {
 

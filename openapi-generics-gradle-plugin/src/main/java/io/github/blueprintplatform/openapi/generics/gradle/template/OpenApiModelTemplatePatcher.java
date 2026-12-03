@@ -19,7 +19,9 @@ import java.util.regex.Pattern;
 public final class OpenApiModelTemplatePatcher {
 
     /** Creates a patcher for upstream Java model templates. */
-    public OpenApiModelTemplatePatcher() {}
+    public OpenApiModelTemplatePatcher() {
+        // Each patch is derived from the upstream template supplied by the caller.
+    }
 
     private static final String WRAPPER_EXTENSION =
             "vendorExtensions.x-api-wrapper";

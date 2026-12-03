@@ -38,7 +38,9 @@ import java.util.Set;
 public class ContractSchemaExclusionApplier {
 
   /** Creates an applier for schema generation exclusions. */
-  public ContractSchemaExclusionApplier() {}
+  public ContractSchemaExclusionApplier() {
+    // Exclusions are computed from the schemas and contracts supplied for each projection.
+  }
 
   private static final String SCHEMA_REF_PREFIX = "#/components/schemas/";
 

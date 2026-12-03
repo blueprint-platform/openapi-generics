@@ -36,7 +36,9 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingClas
 public class OpenApiGenericsMissingDependencyAutoConfiguration {
 
   /** Creates the missing-Springdoc diagnostic configuration. */
-  public OpenApiGenericsMissingDependencyAutoConfiguration() {}
+  public OpenApiGenericsMissingDependencyAutoConfiguration() {
+    // Spring emits the missing-dependency diagnostic during bean initialization.
+  }
 
   private static final Logger log =
       LoggerFactory.getLogger(OpenApiGenericsMissingDependencyAutoConfiguration.class);

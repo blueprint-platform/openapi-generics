@@ -9,7 +9,9 @@ import org.gradle.api.artifacts.Configuration;
 public final class OpenApiGenericsFormattingClasspath {
 
     /** Creates a registrar for the internal formatting classpath. */
-    public OpenApiGenericsFormattingClasspath() {}
+    public OpenApiGenericsFormattingClasspath() {
+        // The formatter configuration is registered on the project supplied by the caller.
+    }
 
     /** Name of the internal resolvable formatter configuration. */
     public static final String CONFIGURATION_NAME = "openApiGenericsFormatter";

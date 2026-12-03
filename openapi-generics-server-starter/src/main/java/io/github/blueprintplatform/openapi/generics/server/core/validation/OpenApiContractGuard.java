@@ -35,7 +35,9 @@ import org.slf4j.LoggerFactory;
 public class OpenApiContractGuard {
 
   /** Creates a guard for projected wrapper contracts. */
-  public OpenApiContractGuard() {}
+  public OpenApiContractGuard() {
+    // Validation uses the schemas and response shapes supplied for each projection.
+  }
 
   private static final Logger log = LoggerFactory.getLogger(OpenApiContractGuard.class);
 

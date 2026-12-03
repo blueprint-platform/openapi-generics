@@ -33,7 +33,9 @@ import org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandl
 public class OpenApiGenericsAutoConfiguration {
 
   /** Creates the Spring MVC projection configuration. */
-  public OpenApiGenericsAutoConfiguration() {}
+  public OpenApiGenericsAutoConfiguration() {
+    // Spring supplies projection dependencies through the bean factory methods.
+  }
 
   /**
    * Provides the MVC response discovery strategy.

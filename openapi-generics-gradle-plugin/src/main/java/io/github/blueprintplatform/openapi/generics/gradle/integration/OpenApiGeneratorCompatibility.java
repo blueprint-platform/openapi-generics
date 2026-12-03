@@ -10,7 +10,9 @@ import org.gradle.api.artifacts.Configuration;
 public final class OpenApiGeneratorCompatibility {
 
     /** Creates a checker for the official Gradle plugin capability. */
-    public OpenApiGeneratorCompatibility() {}
+    public OpenApiGeneratorCompatibility() {
+        // Capability checks use the configuration supplied by the calling project.
+    }
 
     /** Minimum OpenAPI Generator version verified for the Gradle integration. */
     public static final String MINIMUM_SUPPORTED_VERSION = "7.25.0";

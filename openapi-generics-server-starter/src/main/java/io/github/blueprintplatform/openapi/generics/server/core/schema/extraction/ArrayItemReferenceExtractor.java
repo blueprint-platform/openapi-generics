@@ -11,7 +11,9 @@ import io.swagger.v3.oas.models.media.Schema;
 public class ArrayItemReferenceExtractor {
 
   /** Creates an extractor for component references on array items. */
-  public ArrayItemReferenceExtractor() {}
+  public ArrayItemReferenceExtractor() {
+    // Each extraction uses the array schema supplied by the caller.
+  }
 
   /**
    * Extracts the component name referenced by the array items.

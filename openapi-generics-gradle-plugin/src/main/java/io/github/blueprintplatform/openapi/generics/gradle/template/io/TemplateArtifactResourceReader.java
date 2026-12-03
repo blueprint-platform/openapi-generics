@@ -18,7 +18,9 @@ import java.util.jar.JarFile;
 public final class TemplateArtifactResourceReader {
 
     /** Creates a reader for template resources in artifact directories and JARs. */
-    public TemplateArtifactResourceReader() {}
+    public TemplateArtifactResourceReader() {
+        // Each read uses the artifact paths supplied by the caller.
+    }
 
     /**
      * Reads the unique UTF-8 resource matching the requested path.
