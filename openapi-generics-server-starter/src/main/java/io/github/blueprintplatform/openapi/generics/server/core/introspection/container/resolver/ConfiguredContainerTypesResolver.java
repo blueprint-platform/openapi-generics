@@ -23,8 +23,19 @@ import java.util.Set;
  */
 public final class ConfiguredContainerTypesResolver {
 
+  /** Creates a resolver for application container configuration. */
+  public ConfiguredContainerTypesResolver() {}
+
+  /** Prefix used in validation messages for configured item properties. */
   public static final String ITEM_PROPERTY = "item-property '";
 
+  /**
+   * Resolves and validates container declarations supplied by the application.
+   *
+   * @param properties configured container declarations
+   * @return descriptors for the configured containers
+   * @throws OpenApiGenericsConfigurationException if a container declaration is invalid
+   */
   public Set<SupportedContainerDescriptor> resolve(List<ContainerProperties> properties) {
     if (properties == null || properties.isEmpty()) {
       return Set.of();

@@ -37,8 +37,17 @@ import java.util.Set;
  */
 public class ContractSchemaExclusionApplier {
 
+  /** Creates an applier for schema generation exclusions. */
+  public ContractSchemaExclusionApplier() {}
+
   private static final String SCHEMA_REF_PREFIX = "#/components/schemas/";
 
+  /**
+   * Marks projected shared contract schemas for exclusion from client model generation.
+   *
+   * @param openApi OpenAPI document whose schemas are updated
+   * @param descriptors discovered response shapes
+   */
   @SuppressWarnings("rawtypes")
   public void apply(OpenAPI openApi, Set<ResponseTypeDescriptor> descriptors) {
     if (openApi == null

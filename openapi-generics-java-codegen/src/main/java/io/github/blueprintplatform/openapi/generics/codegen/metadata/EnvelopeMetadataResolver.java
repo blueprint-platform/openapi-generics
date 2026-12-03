@@ -12,8 +12,16 @@ import org.slf4j.LoggerFactory;
  */
 public class EnvelopeMetadataResolver {
 
+  /** Creates a resolver for canonical wrapper metadata. */
+  public EnvelopeMetadataResolver() {}
+
   private static final Logger log = LoggerFactory.getLogger(EnvelopeMetadataResolver.class);
 
+  /**
+   * Adds the envelope import and simple type name to a wrapper model.
+   *
+   * @param model model whose wrapper metadata has been validated
+   */
   public void apply(CodegenModel model) {
     if (!isWrapperModel(model)) {
       return;

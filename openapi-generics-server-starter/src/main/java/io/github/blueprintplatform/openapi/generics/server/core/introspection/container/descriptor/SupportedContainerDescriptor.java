@@ -27,6 +27,19 @@ public record SupportedContainerDescriptor(
     ContainerSource source,
     ContainerMatchMode matchMode) {
 
+  /**
+   * Creates a descriptor and validates the item property against the selected shape.
+   *
+   * @param type raw Java container type
+   * @param schemaName canonical OpenAPI schema identifier
+   * @param containerName semantic name used in vendor extensions
+   * @param shape OpenAPI container shape
+   * @param itemPropertyName item collection property for object containers, or
+   *     {@code null} for direct arrays
+   * @param source descriptor source
+   * @param matchMode Java type matching policy
+   * @throws OpenApiDescriptorValidationException if the descriptor fields are inconsistent
+   */
   public SupportedContainerDescriptor {
     requireNonNull(type, "type");
     requireNonBlank(schemaName, "schemaName");
@@ -38,10 +51,17 @@ public record SupportedContainerDescriptor(
     validateItemProperty(shape, itemPropertyName);
   }
 
+  /** {@return the binary name of the raw Java container type} */
   public String containerTypeName() {
     return type.getName();
   }
 
+  /**
+   * Checks the candidate against the configured type matching policy.
+   *
+   * @param candidate Java type to test
+   * @return whether a non-null candidate matches exactly or by assignability, as configured
+   */
   public boolean matches(Class<?> candidate) {
     if (candidate == null) {
       return false;

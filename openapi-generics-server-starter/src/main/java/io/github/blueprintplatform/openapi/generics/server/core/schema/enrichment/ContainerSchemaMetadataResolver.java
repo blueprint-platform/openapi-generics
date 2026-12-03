@@ -21,6 +21,13 @@ public class ContainerSchemaMetadataResolver {
   private final ComponentContainerSchemaResolver componentContainerSchemaResolver;
   private final ArrayItemReferenceExtractor arrayItemReferenceExtractor;
 
+  /**
+   * Creates a resolver for array and component container metadata.
+   *
+   * @param wrapperPayloadArraySchemaResolver resolver for inline payload arrays
+   * @param componentContainerSchemaResolver resolver for component-based containers
+   * @param arrayItemReferenceExtractor extractor for the array item component name
+   */
   public ContainerSchemaMetadataResolver(
       WrapperPayloadArraySchemaResolver wrapperPayloadArraySchemaResolver,
       ComponentContainerSchemaResolver componentContainerSchemaResolver,
@@ -30,6 +37,14 @@ public class ContainerSchemaMetadataResolver {
     this.arrayItemReferenceExtractor = arrayItemReferenceExtractor;
   }
 
+  /**
+   * Resolves the metadata needed to describe a container payload on its wrapper.
+   *
+   * @param schemas OpenAPI component schemas
+   * @param wrapperName wrapper component name
+   * @param descriptor discovered response shape
+   * @return the container metadata, or {@code null} if the wrapper or item cannot be resolved
+   */
   @SuppressWarnings("rawtypes")
   public ContainerSchemaMetadata resolve(
       Map<String, Schema> schemas, String wrapperName, ResponseTypeDescriptor descriptor) {

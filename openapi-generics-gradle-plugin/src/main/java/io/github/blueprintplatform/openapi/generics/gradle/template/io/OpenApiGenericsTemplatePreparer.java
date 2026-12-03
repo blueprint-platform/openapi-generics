@@ -22,6 +22,7 @@ public final class OpenApiGenericsTemplatePreparer {
     private final TemplateOverlayCopier overlayCopier;
     private final TemplateOutputDirectory outputDirectory;
 
+    /** Creates a preparer with the standard template patcher and file operations. */
     public OpenApiGenericsTemplatePreparer() {
         this(
                 new TemplateArtifactResourceReader(),
@@ -42,6 +43,14 @@ public final class OpenApiGenericsTemplatePreparer {
         this.outputDirectory = outputDirectory;
     }
 
+    /**
+     * Rebuilds the effective template directory from the upstream template and codegen overlays.
+     *
+     * @param generatorArtifacts artifacts containing the upstream model template
+     * @param codegenArtifacts artifacts containing the project overlays
+     * @param effectiveTemplateDirectory output directory to recreate
+     * @throws TemplatePreparationException if the templates cannot be prepared
+     */
     public void prepare(
             List<Path> generatorArtifacts,
             List<Path> codegenArtifacts,

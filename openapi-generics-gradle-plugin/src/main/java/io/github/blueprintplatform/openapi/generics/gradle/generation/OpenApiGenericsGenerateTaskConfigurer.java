@@ -21,12 +21,26 @@ public final class OpenApiGenericsGenerateTaskConfigurer {
 
     private final OpenApiGenericsSourceLayout sourceLayout;
 
+    /**
+     * Creates a configurer for contract-aware generation tasks.
+     *
+     * @param sourceLayout resolver for the effective generated Java directory
+     */
     public OpenApiGenericsGenerateTaskConfigurer(
             OpenApiGenericsSourceLayout sourceLayout) {
 
         this.sourceLayout = sourceLayout;
     }
 
+    /**
+     * Wires the classpath, templates, and normalization for a selected generation task.
+     *
+     * @param project project that owns the task
+     * @param task official generator task to configure
+     * @param templateRuntime prepared template directory and its producer task
+     * @param generatorRuntimeClasspath extra generator runtime files
+     * @param formatterRuntimeClasspath formatter runtime files
+     */
     public void configure(
             Project project,
             GenerateTask task,
@@ -120,6 +134,12 @@ public final class OpenApiGenericsGenerateTaskConfigurer {
                                 selection));
     }
 
+    /**
+     * Supplies the prepared templates and preparation dependency to a selected task.
+     *
+     * @param task official generator task to configure
+     * @param templateRuntime prepared template directory and its producer task
+     */
     public void configureTemplate(
             GenerateTask task,
             OpenApiGenericsTemplateRuntime templateRuntime) {

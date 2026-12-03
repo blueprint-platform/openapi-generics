@@ -19,7 +19,7 @@ public enum SortDirection {
    * Resolves a sorting direction from string input.
    *
    * @param s raw direction value
-   * @return {@link #DESC} when the value is {@code desc}, otherwise {@link #ASC}
+   * @return {@link #DESC} for {@code desc} ignoring case, or {@link #ASC} otherwise
    */
   public static SortDirection from(String s) {
     if (s == null) return ASC;

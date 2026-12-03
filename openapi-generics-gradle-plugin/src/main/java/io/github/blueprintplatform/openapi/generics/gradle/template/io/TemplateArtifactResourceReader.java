@@ -17,6 +17,19 @@ import java.util.jar.JarFile;
  */
 public final class TemplateArtifactResourceReader {
 
+    /** Creates a reader for template resources in artifact directories and JARs. */
+    public TemplateArtifactResourceReader() {}
+
+    /**
+     * Reads the unique UTF-8 resource matching the requested path.
+     *
+     * @param artifacts artifact directories or JARs to search
+     * @param resourcePath resource path to match
+     * @param allowSuffixMatch whether to allow the resource path beneath an extra directory prefix
+     * @return the matching resource text
+     * @throws IOException if an artifact or resource cannot be read
+     * @throws TemplatePreparationException if the resource is missing or ambiguous
+     */
     public String readUniqueTextResource(
             List<Path> artifacts,
             String resourcePath,

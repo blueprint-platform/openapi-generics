@@ -23,6 +23,17 @@ import java.util.Set;
  */
 public final class OpenApiGeneratorTemplateArtifactLocator {
 
+    /** Creates a locator for the artifact that owns a generator resource. */
+    public OpenApiGeneratorTemplateArtifactLocator() {}
+
+    /**
+     * Finds the unique artifact containing a resource visible to the plugin classloader.
+     *
+     * @param classLoader official generator plugin classloader
+     * @param resourcePath classpath resource to locate
+     * @return the owning JAR or classes directory
+     * @throws TemplatePreparationException if the resource has no unique, supported artifact owner
+     */
     public Path locate(
             ClassLoader classLoader,
             String resourcePath) {

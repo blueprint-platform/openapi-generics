@@ -9,6 +9,12 @@ package io.github.blueprintplatform.openapi.generics.gradle.exception;
 public final class OpenApiGeneratorCompatibilityException
         extends OpenApiGenericsGradleException {
 
+    /**
+     * Reports a missing or incompatible official plugin capability.
+     *
+     * @param minimumSupportedVersion minimum OpenAPI Generator version for this Gradle integration
+     * @param detail description of the incompatible capability
+     */
     public OpenApiGeneratorCompatibilityException(
             String minimumSupportedVersion,
             String detail) {

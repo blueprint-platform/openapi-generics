@@ -31,11 +31,28 @@ public final class ResponseTypeDescriptor {
     this.itemRefName = itemRefName;
   }
 
+  /**
+   * Describes an envelope with a direct payload.
+   *
+   * @param envelopeType Java envelope class
+   * @param payloadPropertyName wrapper property holding the payload
+   * @param dataRefName payload schema name
+   * @return the direct-payload response descriptor
+   */
   public static ResponseTypeDescriptor simple(
       Class<?> envelopeType, String payloadPropertyName, String dataRefName) {
     return new ResponseTypeDescriptor(envelopeType, payloadPropertyName, dataRefName, null, null);
   }
 
+  /**
+   * Describes an envelope with a generic container payload.
+   *
+   * @param envelopeType Java envelope class
+   * @param payloadPropertyName wrapper property holding the payload
+   * @param container descriptor for the Java container
+   * @param itemRefName item schema name
+   * @return the container response descriptor with its derived payload schema name
+   */
   public static ResponseTypeDescriptor container(
       Class<?> envelopeType,
       String payloadPropertyName,
@@ -49,34 +66,42 @@ public final class ResponseTypeDescriptor {
         itemRefName);
   }
 
+  /** {@return the Java envelope class} */
   public Class<?> envelopeType() {
     return envelopeType;
   }
 
+  /** {@return the wrapper property holding the payload} */
   public String payloadPropertyName() {
     return payloadPropertyName;
   }
 
+  /** {@return the OpenAPI schema name of the payload} */
   public String dataRefName() {
     return dataRefName;
   }
 
+  /** {@return the Java container descriptor, or {@code null} for a direct payload} */
   public SupportedContainerDescriptor container() {
     return container;
   }
 
+  /** {@return the semantic container name, or {@code null} for a direct payload} */
   public String containerName() {
     return container != null ? container.containerName() : null;
   }
 
+  /** {@return the Java container class name, or {@code null} for a direct payload} */
   public String containerTypeName() {
     return container != null ? container.containerTypeName() : null;
   }
 
+  /** {@return the item schema name, or {@code null} for a direct payload} */
   public String itemRefName() {
     return itemRefName;
   }
 
+  /** {@return whether both a container descriptor and an item schema name are present} */
   public boolean isContainer() {
     return container != null && itemRefName != null;
   }

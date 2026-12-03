@@ -35,6 +35,9 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingClas
 @ConditionalOnMissingClass("org.springdoc.core.customizers.OpenApiCustomizer")
 public class OpenApiGenericsMissingDependencyAutoConfiguration {
 
+  /** Creates the missing-Springdoc diagnostic configuration. */
+  public OpenApiGenericsMissingDependencyAutoConfiguration() {}
+
   private static final Logger log =
       LoggerFactory.getLogger(OpenApiGenericsMissingDependencyAutoConfiguration.class);
 
@@ -58,6 +61,7 @@ public class OpenApiGenericsMissingDependencyAutoConfiguration {
       -------------------------------------------------------------------------
       """;
 
+  /** Logs the missing-Springdoc diagnostic at bean initialization. */
   @PostConstruct
   public void logWarning() {
     log.warn(MESSAGE);

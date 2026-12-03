@@ -8,6 +8,12 @@ package io.github.blueprintplatform.openapi.generics.gradle.exception;
 public final class PluginVersionResolutionException
         extends OpenApiGenericsGradleException {
 
+    /**
+     * Reports missing version metadata for a plugin component.
+     *
+     * @param component component name used in the diagnostic
+     * @param implementationType class inspected for implementation version metadata
+     */
     public PluginVersionResolutionException(
             String component,
             Class<?> implementationType) {

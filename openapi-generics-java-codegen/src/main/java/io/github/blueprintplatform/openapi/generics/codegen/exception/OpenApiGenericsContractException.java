@@ -6,6 +6,11 @@ package io.github.blueprintplatform.openapi.generics.codegen.exception;
  */
 public final class OpenApiGenericsContractException extends RuntimeException {
 
+  /**
+   * Reports invalid code generation metadata.
+   *
+   * @param message diagnostic message
+   */
   public OpenApiGenericsContractException(String message) {
     super(message);
   }

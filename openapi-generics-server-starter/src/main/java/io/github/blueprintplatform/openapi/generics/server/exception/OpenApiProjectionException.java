@@ -9,10 +9,21 @@ package io.github.blueprintplatform.openapi.generics.server.exception;
  */
 public final class OpenApiProjectionException extends OpenApiGenericsServerException {
 
+  /**
+   * Reports an OpenAPI projection failure.
+   *
+   * @param message diagnostic message
+   */
   public OpenApiProjectionException(String message) {
     super(message);
   }
 
+  /**
+   * Reports an OpenAPI projection failure and retains its cause.
+   *
+   * @param message diagnostic message
+   * @param cause underlying failure
+   */
   public OpenApiProjectionException(String message, Throwable cause) {
     super(message, cause);
   }

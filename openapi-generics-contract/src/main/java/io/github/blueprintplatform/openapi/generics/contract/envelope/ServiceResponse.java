@@ -29,10 +29,10 @@ public class ServiceResponse<T> {
   }
 
   /**
-   * Creates a response with payload and explicit metadata.
+   * Creates a response with payload and optional metadata.
    *
    * @param data response payload
-   * @param meta response metadata
+   * @param meta response metadata, defaults to {@link Meta#now()} when {@code null}
    * @param <T> payload type
    * @return response instance
    */

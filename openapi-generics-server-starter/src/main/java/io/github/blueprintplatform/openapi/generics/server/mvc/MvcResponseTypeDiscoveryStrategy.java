@@ -26,6 +26,11 @@ public class MvcResponseTypeDiscoveryStrategy implements ResponseTypeDiscoverySt
 
   private final ListableBeanFactory beanFactory;
 
+  /**
+   * Creates a discovery strategy backed by Spring MVC handler mappings.
+   *
+   * @param beanFactory bean factory used to locate the mappings
+   */
   public MvcResponseTypeDiscoveryStrategy(ListableBeanFactory beanFactory) {
     this.beanFactory = beanFactory;
   }

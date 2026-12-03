@@ -20,6 +20,15 @@ public final class OpenApiGeneratorIntegration {
     private final OpenApiGenericsGeneratedSourceRegistrar generatedSourceRegistrar;
     private final OpenApiGenericsGenerateTaskConfigurer taskConfigurer;
 
+    /**
+     * Creates the integration for the official generator plugin.
+     *
+     * @param compatibility checker for the extra generator configuration
+     * @param templateLifecycle template preparation and codegen registration
+     * @param formattingClasspath formatter dependency registration
+     * @param generatedSourceRegistrar Java source registration for selected tasks
+     * @param taskConfigurer configuration for selected generation tasks
+     */
     public OpenApiGeneratorIntegration(
             OpenApiGeneratorCompatibility compatibility,
             OpenApiGenericsTemplateLifecycle templateLifecycle,
@@ -34,6 +43,11 @@ public final class OpenApiGeneratorIntegration {
         this.taskConfigurer = taskConfigurer;
     }
 
+    /**
+     * Wires template preparation, Java source registration, and generation task hooks.
+     *
+     * @param project project receiving the integration
+     */
     public void install(Project project) {
         Configuration generatorRuntimeClasspath =
                 compatibility.requireGeneratorExtraConfiguration(project);

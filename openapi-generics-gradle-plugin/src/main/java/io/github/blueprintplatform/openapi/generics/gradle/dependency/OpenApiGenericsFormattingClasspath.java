@@ -8,12 +8,23 @@ import org.gradle.api.artifacts.Configuration;
 /** Provisions the formatter runtime used by generated-source normalization. */
 public final class OpenApiGenericsFormattingClasspath {
 
+    /** Creates a registrar for the internal formatting classpath. */
+    public OpenApiGenericsFormattingClasspath() {}
+
+    /** Name of the internal resolvable formatter configuration. */
     public static final String CONFIGURATION_NAME = "openApiGenericsFormatter";
+    /** Spotless library version used for generated-source normalization. */
     public static final String SPOTLESS_LIB_VERSION = "4.10.4";
 
     private static final String SPOTLESS_LIB_COORDINATE =
             "com.diffplug.spotless:spotless-lib:" + SPOTLESS_LIB_VERSION;
 
+    /**
+     * Registers the classpath used to normalize generated Java sources.
+     *
+     * @param project project receiving the configuration
+     * @return the formatter configuration
+     */
     public Configuration register(Project project) {
         Configuration configuration =
                 project.getConfigurations().maybeCreate(CONFIGURATION_NAME);

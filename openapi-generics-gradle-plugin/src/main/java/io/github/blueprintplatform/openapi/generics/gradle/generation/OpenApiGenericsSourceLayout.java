@@ -17,12 +17,27 @@ import org.openapitools.generator.gradle.plugin.tasks.GenerateTask;
  */
 public final class OpenApiGenericsSourceLayout {
 
+    /** Creates a resolver for the Java source layout of generation tasks. */
+    public OpenApiGenericsSourceLayout() {}
+
+    /**
+     * Upstream option that specifies the Java source folder relative to the generator output.
+     */
     public static final String SOURCE_FOLDER_OPTION =
             "sourceFolder";
 
+    /** Default Java source folder when the generator options do not specify one. */
     public static final String DEFAULT_JAVA_SOURCE_FOLDER =
             "src/main/java";
 
+    /**
+     * Resolves the generated Java root using the task's effective source folder.
+     *
+     * @param project project used to resolve the output path
+     * @param task generation task supplying output and generator options
+     * @param selection lazy generator selection for the task
+     * @return a provider for the Java source directory of a selected task
+     */
     public Provider<File> generatedJavaDirectory(
             Project project,
             GenerateTask task,

@@ -21,6 +21,7 @@ public final class OpenApiGeneratorTemplateClasspath {
 
     private final OpenApiGeneratorTemplateArtifactLocator artifactLocator;
 
+    /** Creates a classpath resolver for upstream Java templates. */
     public OpenApiGeneratorTemplateClasspath() {
         this(
                 new OpenApiGeneratorTemplateArtifactLocator());
@@ -32,6 +33,12 @@ public final class OpenApiGeneratorTemplateClasspath {
         this.artifactLocator = artifactLocator;
     }
 
+    /**
+     * Exposes the upstream Java template artifact as a lazy file collection.
+     *
+     * @param project project running the official generator plugin
+     * @return files containing the upstream template
+     */
     public FileCollection create(Project project) {
         Path runtimeArtifact =
                 artifactLocator.locate(

@@ -14,10 +14,22 @@ import java.util.Map;
 public class WrapperSchemaEnricher {
   private final ContainerSchemaMetadataResolver metadataResolver;
 
+  /**
+   * Creates an enricher for wrapper container extensions.
+   *
+   * @param metadataResolver resolver for the container and item metadata
+   */
   public WrapperSchemaEnricher(ContainerSchemaMetadataResolver metadataResolver) {
     this.metadataResolver = metadataResolver;
   }
 
+  /**
+   * Adds container extensions when the wrapper and item metadata can be resolved.
+   *
+   * @param openApi OpenAPI document whose wrapper schema is enriched
+   * @param wrapperName wrapper component name
+   * @param descriptor discovered response shape
+   */
   @SuppressWarnings("rawtypes")
   public void enrich(OpenAPI openApi, String wrapperName, ResponseTypeDescriptor descriptor) {
     Map<String, Schema> schemas = getSchemas(openApi);

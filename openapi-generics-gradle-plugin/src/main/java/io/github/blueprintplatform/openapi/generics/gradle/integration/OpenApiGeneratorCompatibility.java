@@ -9,10 +9,22 @@ import org.gradle.api.artifacts.Configuration;
  */
 public final class OpenApiGeneratorCompatibility {
 
+    /** Creates a checker for the official Gradle plugin capability. */
+    public OpenApiGeneratorCompatibility() {}
+
+    /** Minimum OpenAPI Generator version verified for the Gradle integration. */
     public static final String MINIMUM_SUPPORTED_VERSION = "7.25.0";
+    /** Official configuration used to supply additional generator artifacts. */
     public static final String GENERATOR_EXTRA_CONFIGURATION_NAME =
             "openApiGeneratorExtra";
 
+    /**
+     * Requires the resolvable, non-consumable configuration used for extra generator artifacts.
+     *
+     * @param project project applying the official generator plugin
+     * @return the official extra generator configuration
+     * @throws OpenApiGeneratorCompatibilityException if the extra configuration is missing or incompatible
+     */
     public Configuration requireGeneratorExtraConfiguration(
             Project project) {
 

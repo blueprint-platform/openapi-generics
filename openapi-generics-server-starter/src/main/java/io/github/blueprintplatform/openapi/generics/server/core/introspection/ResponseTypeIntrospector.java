@@ -30,12 +30,23 @@ public final class ResponseTypeIntrospector {
   private final Set<SupportedContainerDescriptor> supportedContainers;
   private final String payloadPropertyName;
 
+  /**
+   * Creates an introspector for the configured envelope and containers.
+   *
+   * @param policy envelope and container matching policy
+   */
   public ResponseTypeIntrospector(ResponseIntrospectionPolicy policy) {
     this.envelopeType = policy.envelopeType();
     this.supportedContainers = policy.supportedContainers();
     this.payloadPropertyName = policy.payloadPropertyName();
   }
 
+  /**
+   * Extracts the response shape when the type matches a supported envelope.
+   *
+   * @param type response type to inspect
+   * @return the discovered descriptor, or an empty result if the type cannot be described
+   */
   public Optional<ResponseTypeDescriptor> extract(ResolvableType type) {
     type = unwrap(type);
 

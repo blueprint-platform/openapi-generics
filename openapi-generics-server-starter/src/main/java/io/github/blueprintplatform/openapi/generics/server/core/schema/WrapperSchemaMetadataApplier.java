@@ -16,6 +16,14 @@ public final class WrapperSchemaMetadataApplier {
 
   private WrapperSchemaMetadataApplier() {}
 
+  /**
+   * Applies the wrapper marker, envelope identity, and payload type to a component schema.
+   *
+   * @param schemas OpenAPI component schemas
+   * @param descriptor discovered response shape
+   * @return the updated wrapper schema
+   * @throws OpenApiProjectionException if the expected wrapper schema is missing
+   */
   // Callers consume heterogeneous Swagger schema types through their shared API.
   @SuppressWarnings({"rawtypes", "java:S1452"})
   public static Schema<?> apply(Map<String, Schema> schemas, ResponseTypeDescriptor descriptor) {

@@ -38,6 +38,12 @@ public final class OpenApiGenericsGeneratedSourceNormalizer {
         this.googleJavaFormat = googleJavaFormat;
     }
 
+    /**
+     * Creates the unused-import and formatting steps for generated Java files.
+     *
+     * @param formatterClasspath resolved formatter dependencies
+     * @return the configured normalizer
+     */
     public static OpenApiGenericsGeneratedSourceNormalizer create(
             Set<File> formatterClasspath) {
 
@@ -58,6 +64,12 @@ public final class OpenApiGenericsGeneratedSourceNormalizer {
                 GoogleJavaFormatStep.create(provisioner));
     }
 
+    /**
+     * Normalizes Java files under the output directory when it exists.
+     *
+     * @param generatedJavaDirectory root of the generated Java sources
+     * @throws GeneratedSourceNormalizationException if reading, formatting, or writing a source fails
+     */
     public void normalize(Path generatedJavaDirectory) {
         if (!Files.isDirectory(generatedJavaDirectory)) {
             return;

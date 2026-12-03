@@ -26,10 +26,20 @@ public class ExternalImportResolver {
 
   private final ExternalModelRegistry registry;
 
+  /**
+   * Creates an import resolver backed by the external model registry.
+   *
+   * @param registry mappings for application-owned Java types
+   */
   public ExternalImportResolver(ExternalModelRegistry registry) {
     this.registry = registry;
   }
 
+  /**
+   * Adds an import to a wrapper model when its payload or item type has an external mapping.
+   *
+   * @param model model to inspect and update
+   */
   public void apply(CodegenModel model) {
     if (!isWrapperModel(model)) {
       return;

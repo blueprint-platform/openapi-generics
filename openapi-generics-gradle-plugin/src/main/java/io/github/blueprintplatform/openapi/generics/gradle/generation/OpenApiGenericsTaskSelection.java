@@ -8,6 +8,7 @@ import org.openapitools.generator.gradle.plugin.tasks.GenerateTask;
  */
 public final class OpenApiGenericsTaskSelection {
 
+    /** Generator name that selects contract-aware generation. */
     public static final String OPENAPI_GENERICS_GENERATOR_NAME =
             "java-generics-contract";
 
@@ -31,6 +32,12 @@ public final class OpenApiGenericsTaskSelection {
                         .orElse(false);
     }
 
+    /**
+     * Captures a task's generator selection without resolving its name.
+     *
+     * @param task official generation task
+     * @return the lazy selection state
+     */
     public static OpenApiGenericsTaskSelection from(
             GenerateTask task) {
 
@@ -39,18 +46,22 @@ public final class OpenApiGenericsTaskSelection {
                 task.getGeneratorName());
     }
 
+    /** {@return the Gradle path of the generation task} */
     public String getTaskPath() {
         return taskPath;
     }
 
+    /** {@return a provider that is true when the task selects contract-aware generation} */
     public Provider<Boolean> isSelected() {
         return selected;
     }
 
+    /** {@return the configured generator name provider, which may have no value} */
     public Provider<String> getGeneratorName() {
         return generatorName;
     }
 
+    /** {@return the configured generator name or a placeholder for diagnostics} */
     public String getDisplayGeneratorName() {
         return generatorName.getOrElse(
                 MISSING_GENERATOR_NAME);

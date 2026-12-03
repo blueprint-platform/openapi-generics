@@ -26,12 +26,13 @@ public record Page<T>(
   /**
    * Creates a page instance and derives navigation flags and total page count.
    *
-   * @param content page content
-   * @param page zero-based page index
-   * @param size requested page size
+   * @param content page content, copied to an unmodifiable list, or {@code null} for empty content
+   * @param page zero-based page index, clamped to zero
+   * @param size requested page size, clamped to at least one
    * @param totalElements total number of available elements
    * @param <T> element type
    * @return normalized page instance
+   * @throws NullPointerException if the supplied content contains a null element
    */
   public static <T> Page<T> of(List<T> content, int page, int size, long totalElements) {
     List<T> safeContent = (content == null) ? List.of() : List.copyOf(content);

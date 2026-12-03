@@ -15,16 +15,23 @@ import org.slf4j.LoggerFactory;
  * <p>Configuration format:
  *
  * <pre>
- * "openapi-generics.response-contract.CustomerDto=io.example.contract.CustomerDto
+ * openapi-generics.response-contract.CustomerDto=io.example.contract.CustomerDto
  * </pre>
  */
 public class ExternalModelRegistry {
+
+  /** Creates an empty external model registry. */
+  public ExternalModelRegistry() {}
 
   private static final Logger log = LoggerFactory.getLogger(ExternalModelRegistry.class);
 
   private final Map<String, String> externalModels = new HashMap<>();
 
-  /** Registers external models from generator additionalProperties. */
+  /**
+   * Registers external models from generator additional properties.
+   *
+   * @param additionalProperties generator properties containing external contract mappings
+   */
   public void register(Map<String, Object> additionalProperties) {
     if (additionalProperties == null || additionalProperties.isEmpty()) {
       return;
@@ -74,14 +81,20 @@ public class ExternalModelRegistry {
   }
 
   /**
-   * @return true if model is externally provided
+   * Checks whether a model has a registered Java type.
+   *
+   * @param modelName OpenAPI model name
+   * @return whether an external mapping exists
    */
   public boolean isExternal(String modelName) {
     return externalModels.containsKey(modelName);
   }
 
   /**
-   * @return fully-qualified class name or null
+   * Looks up the Java type for an external model.
+   *
+   * @param modelName OpenAPI model name
+   * @return the fully qualified class name, or {@code null} if unmapped
    */
   public String getFqcn(String modelName) {
     return externalModels.get(modelName);

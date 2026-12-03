@@ -76,18 +76,25 @@ package io.github.blueprintplatform.openapi.generics.server.core.schema.constant
  */
 public final class VendorExtensions {
 
+  /** Marks a response envelope binding. */
   public static final String API_WRAPPER = "x-api-wrapper";
 
+  /** Fully qualified Java envelope type. */
   public static final String API_WRAPPER_TYPE = "x-api-wrapper-type";
 
+  /** OpenAPI schema name of the envelope payload. */
   public static final String API_WRAPPER_DATATYPE = "x-api-wrapper-datatype";
 
+  /** Semantic name of the payload container. */
   public static final String DATA_CONTAINER = "x-data-container";
 
+  /** Fully qualified Java container type. */
   public static final String DATA_CONTAINER_TYPE = "x-data-container-type";
 
+  /** OpenAPI schema name of the container item. */
   public static final String DATA_ITEM = "x-data-item";
 
+  /** Keeps the schema available while suppressing Java model generation. */
   public static final String IGNORE_MODEL = "x-ignore-model";
 
   private VendorExtensions() {}

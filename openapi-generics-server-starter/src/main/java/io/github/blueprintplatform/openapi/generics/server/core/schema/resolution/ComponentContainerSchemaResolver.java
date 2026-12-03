@@ -13,6 +13,9 @@ import java.util.Set;
 /** Resolves component-based container schemas referenced by projected wrapper payloads. */
 public class ComponentContainerSchemaResolver implements ContainerSchemaResolver {
 
+  /** Creates a resolver for containers defined in OpenAPI components. */
+  public ComponentContainerSchemaResolver() {}
+
   @SuppressWarnings("rawtypes")
   @Override
   public Schema<?> resolve(

@@ -16,6 +16,9 @@ import java.util.Set;
 public final class DefaultSupportedContainerTypesResolver
     implements SupportedContainerTypesResolver {
 
+  /** Creates a resolver for the built-in container descriptors. */
+  public DefaultSupportedContainerTypesResolver() {}
+
   @Override
   public Set<SupportedContainerDescriptor> resolve() {
     Set<SupportedContainerDescriptor> containers = new LinkedHashSet<>();

@@ -10,6 +10,9 @@ import java.util.Map;
 /** Resolves array payload schemas defined directly on projected wrapper properties. */
 public class WrapperPayloadArraySchemaResolver implements ContainerSchemaResolver {
 
+  /** Creates a resolver for arrays embedded in wrapper payload properties. */
+  public WrapperPayloadArraySchemaResolver() {}
+
   @SuppressWarnings("rawtypes")
   @Override
   public Schema<?> resolve(

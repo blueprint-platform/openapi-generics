@@ -12,10 +12,21 @@ public abstract class OpenApiGenericsGradleException extends GradleException {
     @Serial
     private static final long serialVersionUID = 1L;
 
+    /**
+     * Reports a Gradle integration failure.
+     *
+     * @param message diagnostic message
+     */
     protected OpenApiGenericsGradleException(String message) {
         super(message);
     }
 
+    /**
+     * Reports a Gradle integration failure and retains its cause.
+     *
+     * @param message diagnostic message
+     * @param cause underlying failure
+     */
     protected OpenApiGenericsGradleException(
             String message,
             Throwable cause) {

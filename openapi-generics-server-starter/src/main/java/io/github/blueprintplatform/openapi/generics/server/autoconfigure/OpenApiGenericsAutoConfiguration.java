@@ -32,6 +32,15 @@ import org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandl
 @EnableConfigurationProperties(OpenApiGenericsProperties.class)
 public class OpenApiGenericsAutoConfiguration {
 
+  /** Creates the Spring MVC projection configuration. */
+  public OpenApiGenericsAutoConfiguration() {}
+
+  /**
+   * Provides the MVC response discovery strategy.
+   *
+   * @param beanFactory bean factory used to locate MVC handler mappings
+   * @return the response discovery strategy
+   */
   @Bean
   @ConditionalOnClass(RequestMappingHandlerMapping.class)
   @ConditionalOnWebApplication(type = ConditionalOnWebApplication.Type.SERVLET)
@@ -40,18 +49,35 @@ public class OpenApiGenericsAutoConfiguration {
     return new MvcResponseTypeDiscoveryStrategy(beanFactory);
   }
 
+  /**
+   * Provides the resolver for built-in containers.
+   *
+   * @return the built-in container resolver
+   */
   @Bean
   @ConditionalOnMissingBean
   public SupportedContainerTypesResolver supportedContainerTypesResolver() {
     return new DefaultSupportedContainerTypesResolver();
   }
 
+  /**
+   * Provides the resolver for application container declarations.
+   *
+   * @return the configured container resolver
+   */
   @Bean
   @ConditionalOnMissingBean
   public ConfiguredContainerTypesResolver configuredContainerTypesResolver() {
     return new ConfiguredContainerTypesResolver();
   }
 
+  /**
+   * Provides the resolver that builds the introspection policy.
+   *
+   * @param supportedContainerTypesResolver source of built-in container descriptors
+   * @param configuredContainerTypesResolver resolver for application container declarations
+   * @return the policy resolver
+   */
   @Bean
   @ConditionalOnMissingBean
   public ResponseIntrospectionPolicyResolver responseIntrospectionPolicyResolver(
@@ -61,6 +87,13 @@ public class OpenApiGenericsAutoConfiguration {
         supportedContainerTypesResolver, configuredContainerTypesResolver);
   }
 
+  /**
+   * Builds the introspection policy from application properties.
+   *
+   * @param properties envelope and container configuration
+   * @param resolver policy resolver
+   * @return the resolved introspection policy
+   */
   @Bean
   @ConditionalOnMissingBean
   public ResponseIntrospectionPolicy responseIntrospectionPolicy(
@@ -68,24 +101,50 @@ public class OpenApiGenericsAutoConfiguration {
     return resolver.resolve(properties);
   }
 
+  /**
+   * Provides an introspector configured for the supported response shapes.
+   *
+   * @param policy envelope and container matching policy
+   * @return the response type introspector
+   */
   @Bean
   @ConditionalOnMissingBean
   public ResponseTypeIntrospector responseTypeIntrospector(ResponseIntrospectionPolicy policy) {
     return new ResponseTypeIntrospector(policy);
   }
 
+  /**
+   * Provides the marker for shared schemas excluded from client generation.
+   *
+   * @return the schema exclusion applier
+   */
   @Bean
   @ConditionalOnMissingBean
   public ContractSchemaExclusionApplier schemaGenerationControlMarker() {
     return new ContractSchemaExclusionApplier();
   }
 
+  /**
+   * Provides the validator for projected wrapper contracts.
+   *
+   * @return the contract guard
+   */
   @Bean
   @ConditionalOnMissingBean
   public OpenApiContractGuard openApiContractGuard() {
     return new OpenApiContractGuard();
   }
 
+  /**
+   * Assembles the OpenAPI projection pipeline.
+   *
+   * @param contractSchemaExclusionApplier marker for shared schemas excluded from generation
+   * @param discoveryStrategy source of MVC response types
+   * @param introspector extractor for supported response shapes
+   * @param wrapperSchemaProcessor processor that writes wrapper extensions
+   * @param contractGuard validator for the projected contract
+   * @return the pipeline orchestrator
+   */
   @Bean
   @ConditionalOnMissingBean
   public OpenApiPipelineOrchestrator openApiPipelineOrchestrator(
@@ -103,6 +162,12 @@ public class OpenApiGenericsAutoConfiguration {
         contractGuard);
   }
 
+  /**
+   * Exposes the projection pipeline to Springdoc.
+   *
+   * @param orchestrator pipeline invoked for the OpenAPI document
+   * @return the Springdoc customizer
+   */
   @Bean
   @ConditionalOnMissingBean(name = "openApiGenericsCustomizer")
   public OpenApiCustomizer openApiGenericsCustomizer(OpenApiPipelineOrchestrator orchestrator) {

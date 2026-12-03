@@ -43,9 +43,9 @@ public record Meta(Instant serverTime, List<Sort> sort) {
   }
 
   /**
-   * Creates metadata with a single sort entry.
+   * Creates metadata with a single sort entry when a field is specified.
    *
-   * @param field field name used for sorting
+   * @param field field name used for sorting, or a null or blank value to omit sorting
    * @param direction sorting direction
    * @return metadata instance with current time
    */

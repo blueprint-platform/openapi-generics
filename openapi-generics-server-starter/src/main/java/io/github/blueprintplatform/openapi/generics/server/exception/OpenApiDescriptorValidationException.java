@@ -9,10 +9,21 @@ package io.github.blueprintplatform.openapi.generics.server.exception;
  */
 public final class OpenApiDescriptorValidationException extends OpenApiGenericsServerException {
 
+  /**
+   * Reports an invalid projection descriptor.
+   *
+   * @param message diagnostic message
+   */
   public OpenApiDescriptorValidationException(String message) {
     super(message);
   }
 
+  /**
+   * Reports an invalid projection descriptor and retains its cause.
+   *
+   * @param message diagnostic message
+   * @param cause underlying failure
+   */
   public OpenApiDescriptorValidationException(String message, Throwable cause) {
     super(message, cause);
   }

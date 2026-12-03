@@ -9,6 +9,13 @@ package io.github.blueprintplatform.openapi.generics.gradle.exception;
 public final class OpenApiGenericsCodegenVersionConflictException
         extends OpenApiGenericsGradleException {
 
+    /**
+     * Reports a direct codegen declaration that conflicts with the platform version.
+     *
+     * @param expectedVersion version required by the platform plugin
+     * @param declaredVersion version declared by the consumer
+     * @param configurationName configuration containing the declaration
+     */
     public OpenApiGenericsCodegenVersionConflictException(
             String expectedVersion,
             String declaredVersion,

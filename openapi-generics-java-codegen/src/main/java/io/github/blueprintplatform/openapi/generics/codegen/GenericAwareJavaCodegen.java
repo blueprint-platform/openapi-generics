@@ -34,6 +34,9 @@ import org.slf4j.LoggerFactory;
  */
 public class GenericAwareJavaCodegen extends JavaClientCodegen {
 
+  /** Creates the contract-aware Java generator with the upstream Java generator defaults. */
+  public GenericAwareJavaCodegen() {}
+
   private static final Logger log = LoggerFactory.getLogger(GenericAwareJavaCodegen.class);
 
   private final ExternalModelRegistry registry = new ExternalModelRegistry();

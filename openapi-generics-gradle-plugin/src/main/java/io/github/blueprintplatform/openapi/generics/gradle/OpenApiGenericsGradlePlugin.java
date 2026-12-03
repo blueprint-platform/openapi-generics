@@ -21,6 +21,9 @@ import org.jspecify.annotations.NonNull;
  */
 public final class OpenApiGenericsGradlePlugin implements Plugin<Project> {
 
+    /** Creates the entry point instantiated by Gradle when the plugin is applied. */
+    public OpenApiGenericsGradlePlugin() {}
+
     static final String OPENAPI_GENERATOR_PLUGIN_ID = "org.openapi.generator";
 
     @Override

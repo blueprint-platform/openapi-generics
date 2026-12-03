@@ -10,6 +10,15 @@ import io.swagger.v3.oas.models.media.Schema;
 /** Extracts the referenced component schema name from OpenAPI array item definitions. */
 public class ArrayItemReferenceExtractor {
 
+  /** Creates an extractor for component references on array items. */
+  public ArrayItemReferenceExtractor() {}
+
+  /**
+   * Extracts the component name referenced by the array items.
+   *
+   * @param arraySchema candidate array schema
+   * @return the item component name, or {@code null} if no component reference is present
+   */
   public String extractItemName(Schema<?> arraySchema) {
     Schema<?> items = resolveItems(arraySchema);
 

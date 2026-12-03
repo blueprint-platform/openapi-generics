@@ -15,6 +15,18 @@ import java.util.jar.JarFile;
  */
 public final class TemplateOverlayCopier {
 
+    /** Creates a copier for template overlays in codegen artifacts. */
+    public TemplateOverlayCopier() {}
+
+    /**
+     * Copies overlay files into the destination while preserving their relative paths.
+     *
+     * @param artifacts artifact directories or JARs to search
+     * @param overlayRootPath root of template resources within each artifact
+     * @param destinationRoot directory receiving the overlay
+     * @return the number of files copied
+     * @throws IOException if an entry is unsafe or a file cannot be copied
+     */
     public int copy(
             List<Path> artifacts,
             String overlayRootPath,

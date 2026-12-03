@@ -24,24 +24,50 @@ import org.springframework.context.annotation.Bean;
 @ConditionalOnWebApplication
 public class OpenApiGenericsSchemaAutoConfiguration {
 
+  /** Creates the schema projection configuration. */
+  public OpenApiGenericsSchemaAutoConfiguration() {}
+
+  /**
+   * Provides the extractor for array item component references.
+   *
+   * @return the array item reference extractor
+   */
   @Bean
   @ConditionalOnMissingBean(ArrayItemReferenceExtractor.class)
   public ArrayItemReferenceExtractor arrayItemReferenceExtractor() {
     return new ArrayItemReferenceExtractor();
   }
 
+  /**
+   * Provides the resolver for containers defined as components.
+   *
+   * @return the component container schema resolver
+   */
   @Bean
   @ConditionalOnMissingBean(ComponentContainerSchemaResolver.class)
   public ComponentContainerSchemaResolver componentContainerSchemaResolver() {
     return new ComponentContainerSchemaResolver();
   }
 
+  /**
+   * Provides the resolver for array schemas defined on wrapper payload properties.
+   *
+   * @return the inline payload array resolver
+   */
   @Bean
   @ConditionalOnMissingBean(WrapperPayloadArraySchemaResolver.class)
   public WrapperPayloadArraySchemaResolver wrapperPayloadArraySchemaResolver() {
     return new WrapperPayloadArraySchemaResolver();
   }
 
+  /**
+   * Provides the resolver for wrapper container metadata.
+   *
+   * @param wrapperPayloadArraySchemaResolver resolver for inline payload arrays
+   * @param componentContainerSchemaResolver resolver for component-based containers
+   * @param arrayItemReferenceExtractor extractor for array item component names
+   * @return the container schema metadata resolver
+   */
   @Bean
   @ConditionalOnMissingBean
   public ContainerSchemaMetadataResolver containerSchemaMetadataResolver(
@@ -54,6 +80,12 @@ public class OpenApiGenericsSchemaAutoConfiguration {
         arrayItemReferenceExtractor);
   }
 
+  /**
+   * Provides the component that adds container extensions to wrapper schemas.
+   *
+   * @param containerSchemaMetadataResolver resolver for wrapper container metadata
+   * @return the wrapper schema enricher
+   */
   @Bean
   @ConditionalOnMissingBean
   public WrapperSchemaEnricher wrapperSchemaEnricher(
@@ -61,6 +93,12 @@ public class OpenApiGenericsSchemaAutoConfiguration {
     return new WrapperSchemaEnricher(containerSchemaMetadataResolver);
   }
 
+  /**
+   * Provides the processor that applies wrapper and container metadata.
+   *
+   * @param enricher component that adds container extensions
+   * @return the wrapper schema processor
+   */
   @Bean
   @ConditionalOnMissingBean
   public WrapperSchemaProcessor wrapperSchemaProcessor(WrapperSchemaEnricher enricher) {

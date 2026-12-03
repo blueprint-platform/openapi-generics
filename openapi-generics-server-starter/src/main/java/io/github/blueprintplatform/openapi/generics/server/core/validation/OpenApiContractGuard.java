@@ -34,8 +34,18 @@ import org.slf4j.LoggerFactory;
  */
 public class OpenApiContractGuard {
 
+  /** Creates a guard for projected wrapper contracts. */
+  public OpenApiContractGuard() {}
+
   private static final Logger log = LoggerFactory.getLogger(OpenApiContractGuard.class);
 
+  /**
+   * Validates the projected wrapper schemas against the discovered response shapes.
+   *
+   * @param openApi OpenAPI document to validate
+   * @param descriptors discovered response shapes
+   * @throws OpenApiContractValidationException if the projection violates the wrapper contract
+   */
   @SuppressWarnings("rawtypes")
   public void validate(OpenAPI openApi, Set<ResponseTypeDescriptor> descriptors) {
     log.debug("OpenAPI contract validation started");

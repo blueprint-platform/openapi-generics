@@ -11,20 +11,34 @@ import org.gradle.api.artifacts.Dependency;
  */
 public final class OpenApiGenericsCodegenClasspath {
 
+    /** Group ID of the custom codegen artifact. */
     public static final String OPENAPI_GENERICS_GROUP =
             "io.github.blueprint-platform";
 
+    /** Artifact ID of the custom codegen artifact. */
     public static final String OPENAPI_GENERICS_CODEGEN_MODULE =
             "openapi-generics-java-codegen";
 
     private final Class<?> pluginImplementationType;
 
+    /**
+     * Creates a codegen dependency registrar aligned with the plugin version.
+     *
+     * @param pluginImplementationType class whose package supplies the plugin implementation version
+     */
     public OpenApiGenericsCodegenClasspath(
             Class<?> pluginImplementationType) {
 
         this.pluginImplementationType = pluginImplementationType;
     }
 
+    /**
+     * Reuses or adds the custom codegen dependency and rejects conflicting direct declarations.
+     *
+     * @param project project supplying the dependency handler
+     * @param generatorExtraClasspath official extra generator configuration
+     * @return the version-aligned codegen dependency
+     */
     public Dependency register(
             Project project,
             Configuration generatorExtraClasspath) {

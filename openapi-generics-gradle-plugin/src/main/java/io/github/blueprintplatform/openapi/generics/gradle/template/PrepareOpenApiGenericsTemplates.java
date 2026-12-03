@@ -22,15 +22,22 @@ import java.util.List;
 @CacheableTask
 public abstract class PrepareOpenApiGenericsTemplates extends DefaultTask {
 
+    /** Creates the base for the Gradle-managed template preparation task. */
+    public PrepareOpenApiGenericsTemplates() {}
+
+    /** {@return the official generator artifacts searched for the upstream template} */
     @Classpath
     public abstract ConfigurableFileCollection getOpenApiGeneratorArtifacts();
 
+    /** {@return the platform codegen artifacts searched for template overlays} */
     @Classpath
     public abstract ConfigurableFileCollection getOpenApiGenericsCodegenArtifacts();
 
+    /** {@return the directory for the prepared templates} */
     @OutputDirectory
     public abstract DirectoryProperty getOutputDirectory();
 
+    /** Builds the effective template directory from the task's resolved artifacts. */
     @TaskAction
     public void prepareTemplates() {
         List<Path> generatorArtifacts =

@@ -28,6 +28,12 @@ public class ResponseIntrospectionPolicyResolver {
   private final SupportedContainerTypesResolver supportedContainerTypesResolver;
   private final ConfiguredContainerTypesResolver configuredContainerTypesResolver;
 
+  /**
+   * Creates a policy resolver with built-in and configurable container support.
+   *
+   * @param supportedContainerTypesResolver source of built-in container descriptors
+   * @param configuredContainerTypesResolver resolver for application container declarations
+   */
   public ResponseIntrospectionPolicyResolver(
       SupportedContainerTypesResolver supportedContainerTypesResolver,
       ConfiguredContainerTypesResolver configuredContainerTypesResolver) {
@@ -35,6 +41,12 @@ public class ResponseIntrospectionPolicyResolver {
     this.configuredContainerTypesResolver = configuredContainerTypesResolver;
   }
 
+  /**
+   * Resolves the envelope and container policy for response introspection.
+   *
+   * @param properties envelope and container configuration
+   * @return the resolved introspection policy
+   */
   public ResponseIntrospectionPolicy resolve(OpenApiGenericsProperties properties) {
     String configuredType = extractConfiguredEnvelopeType(properties);
     Set<SupportedContainerDescriptor> supportedContainers = resolveSupportedContainers(properties);

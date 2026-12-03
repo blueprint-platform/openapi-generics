@@ -31,11 +31,23 @@ public final class OpenApiGenericsNormalizeGeneratedSourcesAction
     private static final Logger LOGGER =
             Logging.getLogger(OpenApiGenericsNormalizeGeneratedSourcesAction.class);
 
+    /** Lazy selection flag for the generation task. */
     private final Provider<Boolean> selected;
+    /** Resolved formatter files supplied during task configuration. */
     private final Provider<Set<FileSystemLocation>> formatterClasspathElements;
+    /** File collection expected to contain one Java output directory for a selected task. */
     private final Provider<Set<FileSystemLocation>> generatedJavaDirectoryElements;
+    /** Path of the generation task for diagnostics. */
     private final String taskPath;
 
+    /**
+     * Captures the state needed to normalize sources during task execution.
+     *
+     * @param selected lazy flag indicating whether the task selects this generator
+     * @param formatterClasspathElements formatter dependency files
+     * @param generatedJavaDirectoryElements file collection for the generated Java directory
+     * @param taskPath path of the generation task for diagnostics
+     */
     public OpenApiGenericsNormalizeGeneratedSourcesAction(
             Provider<Boolean> selected,
             Provider<Set<FileSystemLocation>> formatterClasspathElements,

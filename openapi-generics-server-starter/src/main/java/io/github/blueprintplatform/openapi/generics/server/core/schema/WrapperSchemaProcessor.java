@@ -11,7 +11,7 @@ import org.slf4j.LoggerFactory;
 /**
  * Processes wrapper schemas during OpenAPI projection.
  *
- * <p>Applies wrapper metadata for the given response descriptor and enriches default-envelope
+ * <p>Applies wrapper metadata for the given response descriptor and enriches
  * container responses with container metadata.
  */
 public class WrapperSchemaProcessor {
@@ -20,10 +20,21 @@ public class WrapperSchemaProcessor {
 
   private final WrapperSchemaEnricher enricher;
 
+  /**
+   * Creates a processor for wrapper and container extensions.
+   *
+   * @param enricher component that applies container metadata
+   */
   public WrapperSchemaProcessor(WrapperSchemaEnricher enricher) {
     this.enricher = enricher;
   }
 
+  /**
+   * Applies canonical wrapper metadata and enriches container responses when possible.
+   *
+   * @param openApi OpenAPI document whose wrapper schema is updated
+   * @param descriptor discovered response shape
+   */
   @SuppressWarnings("rawtypes")
   public void process(OpenAPI openApi, ResponseTypeDescriptor descriptor) {
     Map<String, Schema> schemas = openApi.getComponents().getSchemas();

@@ -28,6 +28,11 @@ public final class OpenApiGenericsGeneratedSourceRegistrar {
 
     private final OpenApiGenericsSourceLayout sourceLayout;
 
+    /**
+     * Creates a registrar for generated Java roots.
+     *
+     * @param sourceLayout resolver for each selected task's effective Java output directory
+     */
     public OpenApiGenericsGeneratedSourceRegistrar(
             OpenApiGenericsSourceLayout sourceLayout) {
 
@@ -40,6 +45,8 @@ public final class OpenApiGenericsGeneratedSourceRegistrar {
      *
      * <p>This method must be called from project integration setup, not from a
      * {@code GenerateTask.configureEach(...)} action.
+     *
+     * @param project project whose Java source sets are configured
      */
     public void install(Project project) {
         project.getPluginManager()

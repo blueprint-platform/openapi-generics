@@ -29,11 +29,22 @@ public class ModelIgnoreDecider {
   private final Set<String> ignored = new HashSet<>();
   private final ExternalModelRegistry registry;
 
+  /**
+   * Creates an ignore decider with no models marked as ignored.
+   *
+   * @param registry external model mappings used by the ignore rules
+   */
   public ModelIgnoreDecider(ExternalModelRegistry registry) {
     this.registry = registry;
   }
 
-  /** Evaluates ignore rules for a model. */
+  /**
+   * Evaluates ignore rules for a model.
+   *
+   * @param name OpenAPI model name
+   * @param model schema whose extensions are checked, if available
+   * @return whether the schema is marked for exclusion or has an external mapping
+   */
   @SuppressWarnings("rawtypes")
   public boolean shouldIgnore(String name, Schema model) {
     boolean byExtension = isIgnoredByExtension(model);
@@ -48,14 +59,21 @@ public class ModelIgnoreDecider {
     return byExtension || byExternal;
   }
 
-  /** Marks model as ignored. */
+  /**
+   * Marks the model as ignored for later filtering steps.
+   *
+   * @param name OpenAPI model name
+   */
   public void markIgnored(String name) {
     ignored.add(name);
     log.debug("Marked model as ignored: {}", name);
   }
 
   /**
-   * @return true if model is already marked as ignored
+   * Checks whether the model has been marked as ignored.
+   *
+   * @param name OpenAPI model name
+   * @return whether a prior step marked the model as ignored
    */
   public boolean isIgnored(String name) {
     return ignored.contains(name);

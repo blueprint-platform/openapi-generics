@@ -6,6 +6,9 @@ import org.gradle.api.tasks.TaskProvider;
 
 /**
  * Project-level template preparation handles shared by every OpenAPI Generics generation task.
+ *
+ * @param preparationTask task that prepares the templates
+ * @param effectiveTemplateDirectory directory passed to selected generation tasks
  */
 public record OpenApiGenericsTemplateRuntime(
         TaskProvider<PrepareOpenApiGenericsTemplates> preparationTask,

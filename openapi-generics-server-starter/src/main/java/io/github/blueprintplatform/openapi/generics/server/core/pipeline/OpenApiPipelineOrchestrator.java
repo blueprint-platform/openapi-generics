@@ -34,6 +34,15 @@ public class OpenApiPipelineOrchestrator {
   private final WrapperSchemaProcessor wrapperSchemaProcessor;
   private final OpenApiContractGuard contractGuard;
 
+  /**
+   * Creates the projection pipeline with its discovery, enrichment, and validation stages.
+   *
+   * @param contractSchemaExclusionApplier marker for shared schemas excluded from generation
+   * @param discoveryStrategy source of MVC response types
+   * @param introspector extractor for supported response shapes
+   * @param wrapperSchemaProcessor processor that writes wrapper extensions
+   * @param contractGuard validator for the projected contract
+   */
   public OpenApiPipelineOrchestrator(
       ContractSchemaExclusionApplier contractSchemaExclusionApplier,
       ResponseTypeDiscoveryStrategy discoveryStrategy,
@@ -48,6 +57,11 @@ public class OpenApiPipelineOrchestrator {
     this.contractGuard = contractGuard;
   }
 
+  /**
+   * Discovers response types, enriches their schemas, and validates each document once.
+   *
+   * @param openApi OpenAPI document to process in place
+   */
   public void run(OpenAPI openApi) {
     if (!processed.add(openApi)) {
       log.debug("Pipeline already executed → skipping");

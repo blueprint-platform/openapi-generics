@@ -12,6 +12,15 @@ import java.util.List;
  */
 public final class TemplateOutputDirectory {
 
+    /** Creates a manager for prepared template output files. */
+    public TemplateOutputDirectory() {}
+
+    /**
+     * Removes any existing output tree and creates an empty directory.
+     *
+     * @param directory template output directory
+     * @throws IOException if the directory cannot be reset
+     */
     public void recreate(Path directory)
             throws IOException {
 
@@ -24,6 +33,13 @@ public final class TemplateOutputDirectory {
                 directory);
     }
 
+    /**
+     * Writes UTF-8 template text, creating missing parent directories.
+     *
+     * @param destination template file to write
+     * @param content template text
+     * @throws IOException if the file cannot be written
+     */
     public void writeText(
             Path destination,
             String content)
