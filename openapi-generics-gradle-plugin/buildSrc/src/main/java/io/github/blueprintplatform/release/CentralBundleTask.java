@@ -35,13 +35,13 @@ import org.gradle.api.provider.Property;
 import org.gradle.api.tasks.Input;
 import org.gradle.api.tasks.Internal;
 import org.gradle.api.tasks.TaskAction;
+import org.gradle.api.tasks.UntrackedTask;
 import org.gradle.util.GradleVersion;
-import org.gradle.work.DisableCachingByDefault;
 import org.w3c.dom.Element;
 import org.xml.sax.SAXException;
 
 /** Repository build tooling only; never included in the published plugin. No upload code. */
-@DisableCachingByDefault(because = "Release provenance and signatures must be verified on every invocation")
+@UntrackedTask(because = "Release provenance and signatures must be verified on every invocation")
 public abstract class CentralBundleTask extends DefaultTask {
     private static final String GAV_SEGMENT = "[A-Za-z0-9_.-]+";
     private static final String BUNDLE = "bundle";

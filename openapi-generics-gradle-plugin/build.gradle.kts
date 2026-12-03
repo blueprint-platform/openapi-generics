@@ -351,8 +351,6 @@ val implementationPublication = providers.provider {
     publishing.publications.getByName("pluginMaven") as MavenPublication
 }
 tasks.withType<CentralBundleTask>().configureEach {
-    // Revalidate repository state and signatures on every execution.
-    outputs.upToDateWhen { false }
     coordinates.set("${project.group}:${project.name}:${project.version}")
     releaseEnabled.set(releasePublication)
     validationOnly.set(providers.gradleProperty("releaseValidationOnly").map(String::toBooleanStrict).orElse(false))
