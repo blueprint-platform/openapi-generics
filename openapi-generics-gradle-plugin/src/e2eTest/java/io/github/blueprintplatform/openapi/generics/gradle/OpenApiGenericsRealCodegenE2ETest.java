@@ -500,8 +500,11 @@ class OpenApiGenericsRealCodegenE2ETest {
     private void copyFixture(String relativePath)
             throws IOException {
 
-        String resourcePath =
-                "real-codegen-consumer/" + relativePath;
+        // Treat the scripts as resources until TestKit materializes the consumer build.
+        String resourceName = relativePath.endsWith(".gradle.kts")
+                ? relativePath + ".fixture"
+                : relativePath;
+        String resourcePath = "real-codegen-consumer/" + resourceName;
 
         Path destination =
                 projectDirectory.resolve(
