@@ -1,7 +1,8 @@
 FROM maven:3.9.16-eclipse-temurin-25 AS builder
 WORKDIR /workspace
 
-COPY pom.xml pom.xml
+COPY pom.xml LICENSE ./
+COPY licenses/Apache-2.0.txt licenses/
 
 COPY openapi-generics-contract openapi-generics-contract
 COPY openapi-generics-platform-bom openapi-generics-platform-bom
@@ -67,6 +68,8 @@ COPY --from=builder --chown=10001:0 /layers/dependencies/ ./
 COPY --from=builder --chown=10001:0 /layers/spring-boot-loader/ ./
 COPY --from=builder --chown=10001:0 /layers/snapshot-dependencies/ ./
 COPY --from=builder --chown=10001:0 /layers/application/ ./
+
+COPY samples/docker/http-healthcheck.sh ./
 
 USER 10001
 

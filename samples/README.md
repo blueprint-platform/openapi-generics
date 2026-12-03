@@ -51,8 +51,13 @@ For an independent project, use the [adoption guides](../docs/adoption/index.md)
 From `samples/spring-boot-4` (or `spring-boot-3`), with Docker and Compose v2:
 
 ```bash
-docker compose up --build -d
+docker compose build --pull
+docker compose up --wait
 ```
+
+Compose waits for both apps to answer their OpenAPI endpoints. Published ports bind to loopback.
+Set `APP_PORT` and `CONSUMER_APP_PORT` to change the producer and consumer ports respectively.
+The consumer uses the Compose service name and configured producer port within the stack.
 
 For Boot 4, inspect the producer spec and call the consumer:
 
@@ -65,6 +70,7 @@ curl -H 'API-Version: 1' 'http://localhost:8095/customer-service-consumer/custom
 Boot 3 uses the corresponding 8084/8085 URLs without a version header. Swagger UI is at
 `<producer-base>/swagger-ui/index.html`. Stop Compose with `docker compose down` in the same directory.
 For local Boot execution and component responsibilities, follow each module README.
+The Gradle customer stack uses its documented Gradle build and runtime commands.
 
 ## What verification proves
 

@@ -1,0 +1,22 @@
+# The Maven sample Dockerfiles use the repository root as their build context.
+**
+!pom.xml
+!LICENSE
+!licenses/Apache-2.0.txt
+!openapi-generics-contract/**
+!openapi-generics-platform-bom/**
+!openapi-generics-server-starter/**
+!openapi-generics-java-codegen/**
+!openapi-generics-java-codegen-parent/**
+!samples/pom.xml
+!samples/domain-contracts/**
+!samples/spring-boot-3/**
+!samples/spring-boot-4/**
+!samples/docker/http-healthcheck.sh
+
+**/target
+**/.flattened-pom.xml
+**/.env
+**/.env.*
+**/.git
+**/.DS_Store

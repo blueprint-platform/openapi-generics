@@ -1,6 +1,5 @@
 services:
   customer-service:
-    container_name: customer-service-sb4
     build:
       context: ../..
       dockerfile: samples/spring-boot-4/customer-service/Dockerfile
@@ -9,21 +8,33 @@ services:
     environment:
       APP_PORT: ${APP_PORT:-8094}
       SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-local}
+    healthcheck:
+      test: ["CMD", "bash", "/app/http-healthcheck.sh", "/customer-service/v3/api-docs"]
+      interval: 5s
+      timeout: 3s
+      start_period: 30s
+      retries: 6
     ports:
-      - "${APP_PORT:-8094}:${APP_PORT:-8094}"
+      - "127.0.0.1:${APP_PORT:-8094}:${APP_PORT:-8094}"
 
   customer-service-consumer:
-    container_name: customer-service-consumer-sb4
     build:
       context: ../..
       dockerfile: samples/spring-boot-4/customer-service-consumer/Dockerfile
     image: customer-service-consumer-sb4:latest
     restart: on-failure
     depends_on:
-      - customer-service
+      customer-service:
+        condition: service_healthy
     environment:
       APP_PORT: ${CONSUMER_APP_PORT:-8095}
       SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-local}
-      CUSTOMER_API_BASE_URL: "http://customer-service-sb4:8094/customer-service"
+      CUSTOMER_API_BASE_URL: "http://customer-service:${APP_PORT:-8094}/customer-service"
+    healthcheck:
+      test: ["CMD", "bash", "/app/http-healthcheck.sh", "/customer-service-consumer/v3/api-docs"]
+      interval: 5s
+      timeout: 3s
+      start_period: 30s
+      retries: 6
     ports:
-      - "${CONSUMER_APP_PORT:-8095}:${CONSUMER_APP_PORT:-8095}"
+      - "127.0.0.1:${CONSUMER_APP_PORT:-8095}:${CONSUMER_APP_PORT:-8095}"

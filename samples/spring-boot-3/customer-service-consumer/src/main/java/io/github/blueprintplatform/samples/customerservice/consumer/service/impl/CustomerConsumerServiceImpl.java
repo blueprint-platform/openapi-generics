@@ -49,6 +49,6 @@ public class CustomerConsumerServiceImpl implements CustomerConsumerService {
 
   @Override
   public void deleteCustomer(Integer customerId) {
-    deleteCustomer(customerId);
+    customerServiceClient.deleteCustomer(customerId);
   }
 }

@@ -1,7 +1,8 @@
 FROM maven:3.9.12-eclipse-temurin-21-noble AS builder
 WORKDIR /workspace
 
-COPY pom.xml pom.xml
+COPY pom.xml LICENSE ./
+COPY licenses/Apache-2.0.txt licenses/
 
 COPY openapi-generics-contract openapi-generics-contract
 COPY openapi-generics-platform-bom openapi-generics-platform-bom
@@ -43,12 +44,15 @@ openapi-generics-java-codegen-parent \
         -name 'customer-service-*.jar' \
         ! -name '*.original' \
         | head -n 1)" && \
+    cp "$JAR" /workspace/application.jar && \
     mkdir -p /layers && \
-    cd /layers && \
-    java -Djarmode=layertools \
-        -jar "/workspace/$JAR" extract
+    java -Djarmode=tools \
+        -jar /workspace/application.jar \
+        extract \
+        --layers \
+        --destination /layers
 
-FROM eclipse-temurin:21.0.10_7-jre-noble
+FROM eclipse-temurin:21-jre-noble
 WORKDIR /app
 
 RUN useradd -r -u 10001 -g root -s /bin/false -d /app appuser && \
@@ -65,10 +69,12 @@ COPY --from=builder --chown=10001:0 /layers/snapshot-dependencies/ ./
 COPY --from=builder --chown=10001:0 /layers/spring-boot-loader/ ./
 COPY --from=builder --chown=10001:0 /layers/application/ ./
 
+COPY samples/docker/http-healthcheck.sh ./
+
 USER 10001
 
 ENV SPRING_PROFILES_ACTIVE=default
 ENV JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=75 -XX:+UseG1GC -Dfile.encoding=UTF-8"
 
 EXPOSE 8084
-ENTRYPOINT ["java","org.springframework.boot.loader.launch.JarLauncher"]
+ENTRYPOINT ["java", "-jar", "application.jar"]
