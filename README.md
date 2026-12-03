@@ -184,7 +184,7 @@ or [design rationale](docs/architecture/rationale.md) for the trade-offs.
 [Contributing](CONTRIBUTING.md) · [Issues](https://github.com/blueprint-platform/openapi-generics/issues) ·
 [Discussions](https://github.com/blueprint-platform/openapi-generics/discussions)
 
-MIT — see [LICENSE](LICENSE). **Barış Saylı** · [GitHub](https://github.com/bsayli)
+Project code is licensed under [MIT](LICENSE). See the [third-party licenses](licenses/README.md) for the bundled wrappers and adapted template. **Barış Saylı** · [GitHub](https://github.com/bsayli)
 
 Documentation measurement: this README and the docs home use Scarf page-view pixels, not library runtime telemetry. [Details](docs/index.md#documentation-measurement).
 

@@ -1,0 +1,8 @@
+The RestClient model_doc.mustache template includes material from OpenAPI
+Generator's Java/model_doc.mustache (v7.27.0), under the Apache License,
+Version 2.0. OpenAPI Generics added a branch for generic wrapper documentation.
+
+Copyright 2018 OpenAPI-Generator Contributors (https://openapi-generator.tech)
+Copyright 2018 SmartBear Software
+
+https://github.com/OpenAPITools/openapi-generator/blob/v7.27.0/LICENSE

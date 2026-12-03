@@ -49,6 +49,14 @@ val jacocoVersion = "0.8.16" // Same reporting tool version as the Maven reactor
 
 val repositoryRoot = rootProject.projectDir.parentFile
 
+tasks.withType<Jar>().matching {
+    it.name in listOf("jar", "sourcesJar", "javadocJar")
+}.configureEach {
+    from(repositoryRoot.resolve("LICENSE")) {
+        into("META-INF")
+    }
+}
+
 // Isolated repositories for TestKit consumers.
 val functionalTestPluginRepository =
     layout.buildDirectory.dir("functional-test-plugin-repository")
@@ -485,6 +493,8 @@ val prepareRealCodegenRepository =
         val contractModule = repositoryRoot.resolve("openapi-generics-contract")
 
         inputs.file(repositoryPom)
+        inputs.file(repositoryRoot.resolve("LICENSE"))
+        inputs.file(repositoryRoot.resolve("licenses/Apache-2.0.txt"))
         inputs.file(codegenModule.resolve("pom.xml"))
         inputs.dir(codegenModule.resolve("src"))
         inputs.file(contractModule.resolve("pom.xml"))

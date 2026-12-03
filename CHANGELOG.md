@@ -19,6 +19,10 @@ This project follows a contract-first release discipline:
 - Clarified supported Spring Boot lines for the Maven and Gradle integrations.
 - Removed Google Analytics from the documentation site and disabled referrer forwarding for Scarf pixels.
 
+### Fixed
+
+- Include the project's MIT license in binary, sources, and Javadoc JARs. The Java codegen JARs also carry the Apache 2.0 license and attribution for the adapted RestClient documentation template.
+
 ### Security & Maintenance
 
 - Hardened Gradle Plugin Portal release validation with an explicit upload opt-in, complete source-cleanliness checks and structured provenance.
