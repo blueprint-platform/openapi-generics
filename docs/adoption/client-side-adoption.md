@@ -169,7 +169,7 @@ These are representative verified examples, not build-tool-specific support limi
 dependency requirements.
 
 <details markdown="1">
-<summary>Maven dependencies — Boot 3.5 / Jackson 2</summary>
+<summary>Maven dependencies — standalone Boot 3.5 / Jackson 2 generated client</summary>
 
 ```xml
 <dependencyManagement>
@@ -208,6 +208,21 @@ dependency requirements.
 </dependencies>
 ```
 
+The standalone client declares its framework dependencies with Maven's default `compile` scope,
+which makes them available transitively on downstream compile and runtime classpaths. The imported
+Boot BOM manages versions in this client POM. It adds no libraries by itself, and the consuming
+application configures its own dependency management. [Maven scopes and dependency management](https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html#dependency-scope)
+
+The canonical Spring Boot 3 and 4 Maven adapters use `provided` for app-supplied framework
+dependencies. These are available to the adapter at compile and test time and stay out of its
+transitive dependency graph. The consumer gets its
+framework dependencies from its own Boot starters and version management from its Boot parent.
+A consumer calling the generated API directly also needs the framework types used in those
+signatures on its compile classpath. Shared contracts stay in `compile`, as does `httpclient5`
+because the Maven adapter constructs and configures that transport.
+[Boot 3 client POM](https://github.com/blueprint-platform/openapi-generics/blob/main/samples/spring-boot-3/customer-service-client/pom.xml) ·
+[Boot 4 client POM](https://github.com/blueprint-platform/openapi-generics/blob/main/samples/spring-boot-4/customer-service-client/pom.xml)
+
 </details>
 
 <details markdown="1">
@@ -215,11 +230,21 @@ dependency requirements.
 
 ```kotlin
 dependencies {
-    implementation(platform("org.springframework.boot:spring-boot-dependencies:4.1.2"))
+    compileOnly(platform("org.springframework.boot:spring-boot-dependencies:4.1.2"))
     api("io.github.blueprint-platform:openapi-generics-contract:1.3.0")
-    implementation("org.springframework:spring-web")
-    implementation("tools.jackson.core:jackson-databind")
-    implementation("jakarta.annotation:jakarta.annotation-api")
+    compileOnly("org.springframework.boot:spring-boot-starter-restclient")
+    compileOnly("jakarta.annotation:jakarta.annotation-api")
+}
+```
+
+In the Spring Boot application that consumes the adapter, declare the application dependencies.
+
+```kotlin
+dependencies {
+    implementation(platform("org.springframework.boot:spring-boot-dependencies:4.1.2"))
+    implementation(project(":client"))
+    implementation("org.springframework.boot:spring-boot-starter-web")
+    implementation("org.springframework.boot:spring-boot-starter-restclient")
 }
 ```
 
@@ -232,6 +257,9 @@ see the [canonical Gradle stack](https://github.com/blueprint-platform/openapi-g
 
 Choose scopes based on the library's public signatures and which project supplies the runtime.
 Keep shared contracts in `api` when the library returns them to callers.
+In the canonical Spring Boot samples, the application owns framework version management and
+provides the Spring and Jackson runtime. The adapter uses the application's Spring context and
+Boot-configured HTTP client builder and mapper.
 
 | Library boundary | Library supplies the framework runtime | Application supplies the framework runtime |
 | --- | --- | --- |
@@ -244,15 +272,15 @@ generated API and invoker directly. [Gradle Java Library scopes](https://docs.gr
 
 When the library supplies the framework, place its BOM in `implementation(platform(...))` for the
 adapter or `api(platform(...))` when exposing versionless API dependencies. The latter shares
-constraints on both downstream classpaths. [Standalone Gradle example](https://github.com/blueprint-platform/openapi-generics/blob/main/openapi-generics-gradle-plugin/README.md#standalone-consumer-example)
+constraints on both downstream classpaths.
 
 When the application supplies the framework, the library can use `compileOnly(platform(...))` for
 its own compilation. The application declares compatible runtime dependencies and supplies a BOM or
 explicit versions to resolve them. If it also consumes versionless `compileOnlyApi` dependencies,
 it needs matching versions or constraints on its compile classpath. The library can share compile
-constraints with `compileOnlyApi(platform(...))`. Any other versionless library dependencies on
-the runtime classpath also need version constraints there. The Maven customer clients use
-`provided` where their applications supply the framework dependencies. [Gradle BOMs](https://docs.gradle.org/current/userguide/platforms.html)
+constraints with `compileOnlyApi(platform(...))`. Use `implementation` for a library-owned transport
+whose types stay internal, and make its version resolvable on the runtime classpath.
+[Gradle BOMs](https://docs.gradle.org/current/userguide/platforms.html)
 
 ## Envelope and container identity come from the producer
 

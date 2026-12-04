@@ -22,7 +22,7 @@ Current references are verification inputs, not universal consumer pins. See the
 ## Standalone consumer example
 
 The Gradle plugin supports the platform’s documented Spring Boot compatibility range, including
-**Boot 3.5.x and 4.x**. Boot 4/Jackson 3 below is the canonical/reference example, not a Gradle support limit.
+**Boot 3.5.x and 4.x**. This direct-consumption example uses Boot 4 and Jackson 3.
 
 `settings.gradle.kts`:
 
@@ -36,7 +36,7 @@ pluginManagement {
 rootProject.name = "customer-client"
 ```
 
-`build.gradle.kts` (Boot 4 RestClient/Jackson 3 library that exposes the generated API):
+`build.gradle.kts` for a library that exposes the generated API to a Spring Boot 4 application with Jackson 3.
 
 ```kotlin
 plugins {
@@ -54,11 +54,11 @@ java {
 }
 
 dependencies {
-    api(platform("org.springframework.boot:spring-boot-dependencies:4.1.2"))
+    compileOnly(platform("org.springframework.boot:spring-boot-dependencies:4.1.2"))
     api("io.github.blueprint-platform:openapi-generics-contract:1.3.0")
-    api("org.springframework:spring-web")
-    api("tools.jackson.core:jackson-databind")
-    implementation("jakarta.annotation:jakarta.annotation-api")
+    compileOnlyApi("org.springframework:spring-web")
+    compileOnlyApi("tools.jackson.core:jackson-databind")
+    compileOnly("jakarta.annotation:jakarta.annotation-api")
 }
 
 openApiGenerate {
@@ -83,9 +83,20 @@ This profile generates `jakarta.annotation.Generated`, `Nonnull` and `Nullable`,
 `jakarta.annotation-api` above.
 
 The generated API exposes Spring response types, and `ApiClient` exposes `RestClient` and
-`JsonMapper`. This example supplies those libraries to downstream consumers and exports the BOM
-constraints that resolve their versionless declarations. For a shared-contract adapter or an
-application-owned runtime, see [Gradle dependency exposure and runtime ownership](../docs/adoption/client-side-adoption.md#gradle-dependency-exposure-and-runtime-ownership).
+`JsonMapper`. The application provides their runtime dependencies and the BOM constraints that
+resolve the versionless `compileOnlyApi` declarations on its compile classpath. For example, a
+Boot application in the same build can declare the following dependencies.
+
+```kotlin
+dependencies {
+    implementation(platform("org.springframework.boot:spring-boot-dependencies:4.1.2"))
+    implementation(project(":customer-client"))
+    implementation("org.springframework.boot:spring-boot-starter-restclient")
+}
+```
+
+The canonical Spring Boot sample uses the same application-owned runtime with a shared-contract
+adapter. See [Gradle dependency exposure and runtime ownership](../docs/adoption/client-side-adoption.md#gradle-dependency-exposure-and-runtime-ownership).
 
 Place the OpenAPI document at `spec/customer.yaml`. With a Gradle 9.x wrapper in the project, run:
 
