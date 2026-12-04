@@ -14,27 +14,20 @@ This project follows a contract-first release discipline:
 
 ### Added
 
-- Added real HTTP acceptance tests for multipart uploads, binary downloads, and form submissions through the generated RestClient.
+- Added [public Maven and Gradle quickstarts](quickstart/README.md) with bundled wrappers to generate and compile a first client without a global build-tool installation.
 
 ### Changed
 
-- Removed the unused `openapi-generics-contract` dependency from `openapi-generics-java-codegen`. Generated clients that use the platform contracts still require them on the application classpath. The Maven codegen parent supplies them, and Gradle consumers declare them in their application dependencies.
-- Added public Maven and Gradle quickstarts with bundled wrappers to generate and compile a first client without a global build-tool installation.
-- Clarified Maven and Gradle adoption paths for existing OpenAPI documents, ordinary generated DTOs, application-owned envelopes, and optional shared DTO reuse.
-- Aligned the canonical Gradle client adapter with the Maven samples. The consuming Boot application supplies the Spring/Jackson runtime and manages its versions.
-- Completed production Javadoc across published modules.
-- Removed Google Analytics from the documentation site and disabled referrer forwarding for Scarf pixels.
+- `openapi-generics-java-codegen` drops its direct dependency on `openapi-generics-contract`. Generated clients still need the shared contract types they use. The Maven codegen parent supplies the platform contract. Gradle consumers declare it as an application dependency.
+- Clarified [Maven and Gradle adoption](docs/adoption/client-side-adoption.md) for existing OpenAPI specs, generated DTOs, and shared Java contracts. Added guidance on dependency scopes and BOM ownership.
+- Updated the [Gradle customer sample](samples/gradle/customer-service/README.md) so the Boot application supplies and versions the Spring/Jackson runtime. Its client adapter continues to expose the shared Java contracts.
+- Completed Javadoc across the published Java modules.
+- Removed Google Analytics from the documentation site and stopped sending referrers with Scarf pixel requests.
 
 ### Fixed
 
 - Restored Docker Compose builds for the Boot 3 and Boot 4 customer samples and fixed recursive delete calls in the Boot 3 consumer.
-- Include the project's MIT license in binary, sources, and Javadoc JARs. The Java codegen JARs also carry the Apache 2.0 license and attribution for the adapted RestClient documentation template.
-
-### Security & Maintenance
-
-- Hardened Gradle Plugin Portal release validation with an explicit upload opt-in, complete source-cleanliness checks and structured provenance. Central bundle verification rechecks source state and signatures on every invocation.
-- Reused downloaded Maven and Gradle dependencies in CI while keeping real-codegen and public quickstart verification isolated.
-- Updated the documentation site's GitHub Pages dependencies to use patched rubyzip 3.7.0.
+- Packaged the project's MIT license in binary, sources, and Javadoc JARs. The Java codegen binary and sources JARs also include the Apache 2.0 license and attribution for the adapted RestClient documentation template.
 
 ---
 

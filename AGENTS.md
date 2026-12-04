@@ -112,6 +112,9 @@ local verification and remote workflow results separately.
 
 ## Release and publication
 
+- Write [Unreleased notes](CHANGELOG.md#unreleased) for developers evaluating, adopting or upgrading
+  the product. State the affected surface, user impact and any required action. Record internal CI,
+  test and publication details in the development plan or Git history.
 - Treat published versions, tags and artifacts as immutable. Obtain explicit authorization for
   production uploads, publication and release tagging. An upload pending manual approval is still an upload.
 - Keep credentials, signing secrets and raw credential-bearing invocation data out of logs, Git and
