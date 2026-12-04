@@ -211,7 +211,7 @@ dependency requirements.
 </details>
 
 <details markdown="1">
-<summary>Gradle dependencies — Boot 4 / Jackson 3</summary>
+<summary>Gradle dependencies — Boot 4 / Jackson 3 behind a shared-contract adapter</summary>
 
 ```kotlin
 dependencies {
@@ -227,6 +227,32 @@ dependencies {
 
 For the complete Boot 4/Jackson 3 application boundary and runtime verification,
 see the [canonical Gradle stack](https://github.com/blueprint-platform/openapi-generics/blob/main/samples/gradle/customer-service/README.md).
+
+### Gradle dependency exposure and runtime ownership
+
+Choose scopes based on the library's public signatures and which project supplies the runtime.
+Keep shared contracts in `api` when the library returns them to callers.
+
+| Library boundary | Library supplies the framework runtime | Application supplies the framework runtime |
+| --- | --- | --- |
+| Shared-contract adapter | `implementation` | `compileOnly` |
+| Generated API and invoker exposed directly | `api` | `compileOnlyApi` |
+
+The generated RestClient API exposes Spring types such as `ResponseEntity`. Its invoker also exposes
+`RestClient` and Jackson 3's `JsonMapper`. These signatures matter when downstream code uses the
+generated API and invoker directly. [Gradle Java Library scopes](https://docs.gradle.org/current/userguide/java_library_plugin.html#sec:java_library_configurations)
+
+When the library supplies the framework, place its BOM in `implementation(platform(...))` for the
+adapter or `api(platform(...))` when exposing versionless API dependencies. The latter shares
+constraints on both downstream classpaths. [Standalone Gradle example](https://github.com/blueprint-platform/openapi-generics/blob/main/openapi-generics-gradle-plugin/README.md#standalone-consumer-example)
+
+When the application supplies the framework, the library can use `compileOnly(platform(...))` for
+its own compilation. The application declares compatible runtime dependencies and supplies a BOM or
+explicit versions to resolve them. If it also consumes versionless `compileOnlyApi` dependencies,
+it needs matching versions or constraints on its compile classpath. The library can share compile
+constraints with `compileOnlyApi(platform(...))`. Any other versionless library dependencies on
+the runtime classpath also need version constraints there. The Maven customer clients use
+`provided` where their applications supply the framework dependencies. [Gradle BOMs](https://docs.gradle.org/current/userguide/platforms.html)
 
 ## Envelope and container identity come from the producer
 

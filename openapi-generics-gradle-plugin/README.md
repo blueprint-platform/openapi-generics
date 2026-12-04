@@ -3,8 +3,8 @@
 Generate Java clients that preserve shared Java envelope and container contracts. The plugin connects the official OpenAPI Generator Gradle plugin to the shared `java-generics-contract` specialization; it manages the reconstruction build lifecycle, while ordinary API/model/authentication/transport generation remains upstream-owned.
 
 For a response such as `ServiceResponse<Page<CustomerDto>>`, the client binds a generated subclass to
-the shared generic contract. Keep generated API/invoker/wrapper classes behind a library adapter; the
-[canonical web stack](../samples/gradle/customer-service/README.md) shows the application boundary.
+the shared generic contract. The [canonical web stack](../samples/gradle/customer-service/README.md)
+keeps the generated API, invoker and wrappers behind a shared-contract adapter.
 Ordinary DTO/API/transport generation stays upstream-owned; DTO reuse through BYOC (Bring Your Own Contract) is optional.
 
 The standalone consumer example uses platform **1.3.0**. Configure Gradle Plugin Portal for plugin ID resolution and Maven Central for the matching codegen/contract dependencies.
@@ -36,7 +36,7 @@ pluginManagement {
 rootProject.name = "customer-client"
 ```
 
-`build.gradle.kts` (Boot 4 RestClient/Jackson 3 reference example):
+`build.gradle.kts` (Boot 4 RestClient/Jackson 3 library that exposes the generated API):
 
 ```kotlin
 plugins {
@@ -54,10 +54,10 @@ java {
 }
 
 dependencies {
-    implementation(platform("org.springframework.boot:spring-boot-dependencies:4.1.2"))
+    api(platform("org.springframework.boot:spring-boot-dependencies:4.1.2"))
     api("io.github.blueprint-platform:openapi-generics-contract:1.3.0")
-    implementation("org.springframework:spring-web")
-    implementation("tools.jackson.core:jackson-databind")
+    api("org.springframework:spring-web")
+    api("tools.jackson.core:jackson-databind")
     implementation("jakarta.annotation:jakarta.annotation-api")
 }
 
@@ -81,6 +81,11 @@ openApiGenerate {
 
 This profile generates `jakarta.annotation.Generated`, `Nonnull` and `Nullable`, supplied by
 `jakarta.annotation-api` above.
+
+The generated API exposes Spring response types, and `ApiClient` exposes `RestClient` and
+`JsonMapper`. This example supplies those libraries to downstream consumers and exports the BOM
+constraints that resolve their versionless declarations. For a shared-contract adapter or an
+application-owned runtime, see [Gradle dependency exposure and runtime ownership](../docs/adoption/client-side-adoption.md#gradle-dependency-exposure-and-runtime-ownership).
 
 Place the OpenAPI document at `spec/customer.yaml`. With a Gradle 9.x wrapper in the project, run:
 
