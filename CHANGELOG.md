@@ -12,20 +12,28 @@ This project follows a contract-first release discipline:
 
 ## [Unreleased]
 
+### Added
+
+- Added real HTTP acceptance tests for multipart uploads, binary downloads, and form submissions through the generated RestClient.
+
 ### Changed
 
 - Removed the unused `openapi-generics-contract` dependency from `openapi-generics-java-codegen`. Generated clients that use the platform contracts still require them on the application classpath. The Maven codegen parent supplies them, and Gradle consumers declare them in their application dependencies.
 - Added public Maven and Gradle quickstarts with bundled wrappers to generate and compile a first client without a global build-tool installation.
-- Clarified supported Spring Boot lines for the Maven and Gradle integrations.
+- Clarified Maven and Gradle adoption paths for existing OpenAPI documents, ordinary generated DTOs, application-owned envelopes, and optional shared DTO reuse.
+- Aligned the canonical Gradle client adapter with the Maven samples. The consuming Boot application supplies the Spring/Jackson runtime and manages its versions.
+- Completed production Javadoc across published modules.
 - Removed Google Analytics from the documentation site and disabled referrer forwarding for Scarf pixels.
 
 ### Fixed
 
+- Restored Docker Compose builds for the Boot 3 and Boot 4 customer samples and fixed recursive delete calls in the Boot 3 consumer.
 - Include the project's MIT license in binary, sources, and Javadoc JARs. The Java codegen JARs also carry the Apache 2.0 license and attribution for the adapted RestClient documentation template.
 
 ### Security & Maintenance
 
-- Hardened Gradle Plugin Portal release validation with an explicit upload opt-in, complete source-cleanliness checks and structured provenance.
+- Hardened Gradle Plugin Portal release validation with an explicit upload opt-in, complete source-cleanliness checks and structured provenance. Central bundle verification rechecks source state and signatures on every invocation.
+- Reused downloaded Maven and Gradle dependencies in CI while keeping real-codegen and public quickstart verification isolated.
 - Updated the documentation site's GitHub Pages dependencies to use patched rubyzip 3.7.0.
 
 ---

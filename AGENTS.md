@@ -1,6 +1,13 @@
 # Repository operating contract
 
-Preserve Java contract ownership, projection/reconstruction boundaries, and deterministic integration behavior.
+OpenAPI Generics preserves Java response envelope and container identity across Spring MVC projection
+and generated Java client reconstruction. Extend the product for concrete contract-preservation needs
+or demonstrated integration defects. Require a current use case before adding integrations, abstractions
+or sample variants.
+
+Use the [architecture](docs/architecture/architecture.md) for design, [compatibility](docs/compatibility.md)
+for support policy, the [adoption guides](docs/adoption/index.md) for consumer setup, and
+[CONTRIBUTING.md](CONTRIBUTING.md#testing) for verification commands.
 
 ## Contract authority and module boundaries
 
@@ -11,30 +18,28 @@ Preserve Java contract ownership, projection/reconstruction boundaries, and dete
 | Module | Ownership boundary |
 |---|---|
 | `openapi-generics-server-starter` | Spring MVC projection; keep `OpenApiPipelineOrchestrator` idempotent |
-| `openapi-generics-java-codegen` | Shared `java-generics-contract` reconstruction semantics and template overlay |
+| `openapi-generics-java-codegen` | Shared `java-generics-contract` reconstruction semantics and template overlay. Resolve envelope/container identities from metadata without a direct dependency on the platform contract artifact. Generated clients still need the shared types they use. |
 | `openapi-generics-java-codegen-parent` | Maven generation lifecycle and selected-toolchain coherence |
 | `openapi-generics-gradle-plugin` | Official Gradle plugin integration; independent of the Maven reactor |
 | `openapi-generics-platform-bom` | Internal platform dependency alignment, not consumer framework/tool version selection |
 
-`java-generics-contract` specializes upstream `JavaClientCodegen`; it is not a fork. Maven and Gradle must not redefine its contract semantics. Ordinary OpenAPI Generator model/API/authentication/transport behavior remains upstream-owned; interoperability tests do not transfer that ownership to this platform.
+`java-generics-contract` extends upstream `JavaClientCodegen`. Keep reconstruction semantics in the shared
+generator and Maven and Gradle lifecycles independent. Ordinary model, API, authentication and transport
+behavior remains upstream-owned. RestClient is the canonical sample choice. Add library-specific examples
+or checks when a concrete contract-preservation or interoperability regression warrants them.
 
 ## Compatibility and version ownership
 
 Consumers choose concrete framework/tool versions within supported policy. The platform owns its integration coherence, not that choice.
 
-| Role | Meaning |
-|---|---|
-| Supported line | Declared framework/tool support policy |
-| Minimum compatibility edge | Integration-specific lower API/capability or tested runtime edge |
-| Current verified/reference | Single current verification/default input for a surface; neither consumer requirement nor support minimum |
-| Negative boundary | Explicit unsupported capability regression case for an integration, not automatically a platform-wide exclusion |
-| Temporary candidate | Verification stage before reference promotion, not permanent repository state |
-
-- Verify a new upstream release against the existing implementation as a candidate. Pass replaces the current reference; failure requires investigating the concrete break.
-- Do not accumulate previous currents in the permanent matrix. Removal from the matrix does not make a version unsupported. Change minimum/negative boundaries only when the actual compatibility boundary changes.
-- Springdoc references follow the Boot line: Boot 3.5 uses 2.10.0 and Boot 4 uses 3.2.0; Boot 3.4 remains supported on 2.8.x. These references do not impose consumer-wide pins.
-- Read exact role values from build configuration and executable tests. Independently maintained surfaces may have different references. Sample pins, starter compile/test baselines, internal BOM values and wrapper versions are not universal consumer constraints; representative verification is not exhaustive support-line testing.
-- General OpenAPI Generator support is **7.x**; Gradle support is **9.x**. The Gradle integration's OAG minimum/negative boundary must not narrow platform-wide 7.x support.
+- Keep supported lines, current references, minimum edges and negative cases distinct. Consult
+  [compatibility](docs/compatibility.md) for declared support and build configuration and executable tests
+  for exact values. Sample pins, compile baselines, internal BOM values and wrappers are surface-specific.
+  A current reference is a verification input or default, independent of the support minimum.
+- Verify new upstream releases as candidates on the existing implementation. Promote a passing candidate
+  in place of the previous reference and investigate concrete failures. Change a compatibility edge
+  only when the underlying API or capability boundary changes. The Gradle integration's OpenAPI Generator
+  edge applies to that integration. A line can remain supported without a dedicated reference stack.
 
 ### Maven coherence
 
@@ -53,6 +58,22 @@ The consumer-selected `openapi-generator.version` stays aligned across the offic
 - With the Java plugin, register roots and compilation dependencies from each selected task's output and effective `sourceFolder`, including upstream `configFile` binding/option precedence. Generation, registration and normalization must use the same root; consumers must not need manual source-set or compile dependency workarounds.
 - Keep providers lazy/configuration-cache safe. Install project-level Java/source-set wiring outside `GenerateTask.configureEach` mutation scope. Track config-file contents; avoid output-provider dependencies that create task cycles.
 - Capture normalization state during configuration; do not access Project/task extensions during execution. Normalize as the generation task's final action, before output snapshots. Consumers do not need the Spotless Gradle plugin.
+
+## Client libraries and samples
+
+- Canonical adapters expose stable Java contracts and contain generated transport details. Export shared
+  types used in public signatures (Maven compile scope or Gradle `api`). Canonical Boot applications
+  supply their framework runtime and version management. Adapters compile against it with Maven
+  `provided` or Gradle `compileOnly`, using local BOM constraints as needed. Declare adapter-owned
+  runtime dependencies where the adapter configures them, such as Apache HttpClient in the Maven samples.
+- If a Gradle library exposes generated signatures with application-supplied framework types, use
+  `compileOnlyApi` for those types and ensure the downstream compile classpath can resolve versions.
+  Match BOM scope to the classpath that needs the constraints. See the
+  [dependency ownership guide](docs/adoption/client-side-adoption.md#gradle-dependency-exposure-and-runtime-ownership).
+- [Application stacks and focused harnesses](samples/README.md) serve different purposes. Application
+  stacks show adoption boundaries. Harnesses isolate shape, generation or HTTP interoperability and may
+  use generated types directly. The [public quickstart](quickstart/README.md) verifies first-client
+  generation and compilation with released artifacts and public repositories.
 
 ## Projection protocol and supported shapes
 
@@ -82,22 +103,18 @@ BYOE identifies an application-owned envelope on the **producer** (`openapi-gene
 - Verify at the affected layer. Unit tests establish deterministic component behavior; fixture-based TestKit tests establish integration wiring, not real codegen. Real-codegen E2E establishes generation/compilation/cache behavior; it does not imply runtime HTTP interoperability. Use application runtime tests for that claim.
 - Generated/build outputs are not source authority and are not committed by default. Committed sample OpenAPI snapshots are deliberate validation artifacts: review intentional updates and make drift visible in verification/CI.
 
-## Verification commands
+Use the [CI workflows](.github/workflows) for execution details. Preserve core-before-samples ordering and
+committed spec drift checks. Run Gradle real-codegen E2E explicitly against freshly staged artifacts
+in its isolated repository. Canonical Gradle stack verification requires two clean builds with build
+cache disabled and an explicit configuration-cache reuse assertion. Keep public quickstart resolution
+isolated from reactor artifacts. Report the tested revision, commands and observed results. Record
+local verification and remote workflow results separately.
 
-From repository root:
+## Release and publication
 
-```bash
-mvn clean install
-mvn -f samples/pom.xml clean verify
-```
-
-From `openapi-generics-gradle-plugin/`:
-
-```bash
-./gradlew check
-./gradlew e2eTest
-```
-
-`check` includes unit + functional TestKit tests. `e2eTest` is explicit and builds real Maven codegen into an isolated repository. The root Maven reactor does not run Gradle plugin/sample verification.
-
-CI preserves Maven core → samples and spec drift checks. Plugin `check` and explicit `e2eTest` run on JDK 21; the canonical Gradle stack runs two clean builds on JDK 25 with build cache disabled and an explicit configuration-cache reuse assertion. Workflow wiring/local success is distinct from a verified remote workflow result.
+- Treat published versions, tags and artifacts as immutable. Obtain explicit authorization for
+  production uploads, publication and release tagging. An upload pending manual approval is still an upload.
+- Keep credentials, signing secrets and raw credential-bearing invocation data out of logs, Git and
+  provenance. Preserve verification evidence for the exact candidate, including source identity,
+  artifact hashes/signatures and channel consistency. Keep candidate-specific procedures and status
+  in the release execution record.
