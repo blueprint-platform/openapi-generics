@@ -54,7 +54,7 @@ java {
 }
 
 dependencies {
-    compileOnly(platform("org.springframework.boot:spring-boot-dependencies:4.1.2"))
+    compileOnly(platform("org.springframework.boot:spring-boot-dependencies:4.2.0"))
     api("io.github.blueprint-platform:openapi-generics-contract:1.3.0")
     compileOnlyApi("org.springframework:spring-web")
     compileOnlyApi("tools.jackson.core:jackson-databind")
@@ -89,7 +89,7 @@ Boot application in the same build can declare the following dependencies.
 
 ```kotlin
 dependencies {
-    implementation(platform("org.springframework.boot:spring-boot-dependencies:4.1.2"))
+    implementation(platform("org.springframework.boot:spring-boot-dependencies:4.2.0"))
     implementation(project(":customer-client"))
     implementation("org.springframework.boot:spring-boot-starter-restclient")
 }

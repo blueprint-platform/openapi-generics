@@ -19,6 +19,7 @@ This project follows a contract-first release discipline:
 ### Changed
 
 - Updated the Maven codegen parent's default OpenAPI Generator to 7.28.0 and aligned Gradle verification and examples with that reference. Consumers still select their generator version within the supported range.
+- Updated the Boot 4 customer samples and public quickstart BOMs to Spring Boot 4.1.3 for Maven and 4.2.0 for Gradle. Both customer stacks use Springdoc 3.2.0.
 - `openapi-generics-java-codegen` drops its direct dependency on `openapi-generics-contract`. Generated clients still need the shared contract types they use. The Maven codegen parent supplies the platform contract. Gradle consumers declare it as an application dependency.
 - Clarified [Maven and Gradle adoption](docs/adoption/client-side-adoption.md) for existing OpenAPI specs, generated DTOs, and shared Java contracts. Added guidance on dependency scopes and BOM ownership.
 - Updated the [Gradle customer sample](samples/gradle/customer-service/README.md) so the Boot application supplies and versions the Spring/Jackson runtime. Its client adapter continues to expose the shared Java contracts.

@@ -230,7 +230,7 @@ because the Maven adapter constructs and configures that transport.
 
 ```kotlin
 dependencies {
-    compileOnly(platform("org.springframework.boot:spring-boot-dependencies:4.1.2"))
+    compileOnly(platform("org.springframework.boot:spring-boot-dependencies:4.2.0"))
     api("io.github.blueprint-platform:openapi-generics-contract:1.3.0")
     compileOnly("org.springframework.boot:spring-boot-starter-restclient")
     compileOnly("jakarta.annotation:jakarta.annotation-api")
@@ -241,7 +241,7 @@ In the Spring Boot application that consumes the adapter, declare the applicatio
 
 ```kotlin
 dependencies {
-    implementation(platform("org.springframework.boot:spring-boot-dependencies:4.1.2"))
+    implementation(platform("org.springframework.boot:spring-boot-dependencies:4.2.0"))
     implementation(project(":client"))
     implementation("org.springframework.boot:spring-boot-starter-web")
     implementation("org.springframework.boot:spring-boot-starter-restclient")

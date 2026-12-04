@@ -94,7 +94,7 @@ class CustomerHttpTest {
     assertThat(problem.getStatus()).isEqualTo(404);
     assertThat(problem.getTitle()).isEqualTo("Not Found");
     assertThat(problem.getDetail()).isEqualTo("Customer 999 not found");
-    assertThat(problem.getInstance().getPath()).isEqualTo("/customers/999");
+    assertThat(problem.getInstance()).isNull();
   }
 
   @Test

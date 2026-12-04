@@ -15,8 +15,8 @@ From `quickstart/`, choose one:
 On Windows, use `.\mvnw.cmd clean verify` inside `maven/` or `.\gradlew.bat clean build` inside `gradle/`.
 
 No root reactor install, live producer, composite build or local repository is required. All platform
-inputs are released 1.3.0 artifacts. The Boot 4.1.2 / Jackson 3 RestClient dependency profile is one
-consumer choice. This example proves generation and compilation, not an HTTP round trip.
+inputs are released 1.3.0 artifacts. The RestClient examples use Jackson 3 with the Boot 4.1.3 BOM
+in Maven and the Boot 4.2.0 BOM in Gradle. This example verifies generation and compilation.
 
 For application architecture, real HTTP verification and coverage harnesses, use the
 [sample catalog](../samples/README.md). Those repository development builds have their own bootstrap.

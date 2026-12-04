@@ -61,7 +61,8 @@ In an existing supported Spring MVC application, add:
 </dependency>
 ```
 
-The Springdoc pin above is the **Boot 3.5** reference. Use **3.2.0** for the Boot 4 reference.
+The Springdoc pin above is the **Boot 3.5** reference. The Maven and Gradle Boot 4 stacks
+both use Springdoc **3.2.0**. See [verified combinations](../compatibility.md#current-references-and-integration-edges).
 Your application chooses its framework versions within the
 [compatibility policy](../compatibility.md#supported-lines); the starter does not select a UI/runtime
 for you. The platform dependency example uses **1.3.0**.

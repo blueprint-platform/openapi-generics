@@ -7,7 +7,7 @@ plugins {
 }
 val platformVersion = providers.gradleProperty("platformVersion").get()
 val generatedPackage = "io.github.blueprintplatform.samples.gradle.customer.generated"
-val bootBom = "org.springframework.boot:spring-boot-dependencies:4.1.2"
+val bootBom = "org.springframework.boot:spring-boot-dependencies:4.2.0"
 val restClientStarter = "org.springframework.boot:spring-boot-starter-restclient"
 dependencies {
     compileOnly(platform(bootBom))

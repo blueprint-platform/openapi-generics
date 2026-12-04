@@ -5,7 +5,7 @@ plugins {
 val platformVersion = providers.gradleProperty("platformVersion").get()
 
 dependencies {
-    implementation(platform("org.springframework.boot:spring-boot-dependencies:4.1.2"))
+    implementation(platform("org.springframework.boot:spring-boot-dependencies:4.2.0"))
     implementation(project(":contract"))
     implementation("io.github.blueprint-platform:openapi-generics-server-starter:$platformVersion")
     implementation("org.springframework.boot:spring-boot-starter-web")
