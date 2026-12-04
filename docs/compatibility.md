@@ -40,11 +40,12 @@ or support minimum. **Minimum edge** and **negative boundary** describe a specif
 | --- | --- | --- | --- |
 | Boot 3.5 compatibility/type coverage | 21 | 3.5.16 | **2.10.0** |
 | Boot 4 Maven stack | 25 | 4.1.3 | **3.2.0** |
-| Boot 4 canonical Gradle stack | 25 | 4.2.0 | **3.2.0** |
+| Boot 4 canonical Gradle stack | 25 | 4.2.0 | **3.2.1** |
 
 The existing Maven and Gradle application stacks exercise different Boot 4 minor lines. The public
-consumer examples use their corresponding Boot BOMs with Jackson 3 for RestClient. Springdoc 3.2.0
-is the server projection reference verified by these stacks.
+consumer examples use their corresponding Boot BOMs with Jackson 3 for RestClient. The Maven Boot 4
+producer exercises Springdoc 3.2.0 with Swagger Core 2.x, and the canonical Gradle producer exercises
+Springdoc 3.2.1 with Swagger Core 3.0.0 and Jackson 3 for projection.
 Boot 3.5 compatibility remains verified through Maven application/type-coverage builds. Model-only
 Gradle E2E verifies reconstruction/compilation, not a Spring Boot runtime; its Jakarta annotation
 selection does not establish framework compatibility.

@@ -61,8 +61,14 @@ In an existing supported Spring MVC application, add:
 </dependency>
 ```
 
-The Springdoc pin above is the **Boot 3.5** reference. The Maven and Gradle Boot 4 stacks
-both use Springdoc **3.2.0**. See [verified combinations](../compatibility.md#current-references-and-integration-edges).
+The Springdoc pin above is the **Boot 3.5** reference. The Maven Boot 4.1 stack uses
+Springdoc **3.2.0** and the canonical Gradle Boot 4.2 stack uses **3.2.1**. See [verified combinations](../compatibility.md#current-references-and-integration-edges).
+
+Springdoc 3.2.1 uses Swagger Core 3 and Jackson 3 for OpenAPI projection. If your Boot 4 application
+declares Swagger artifacts directly, use `swagger-annotations`, `swagger-models`, and `swagger-core`
+in place of their `-jakarta` variants. If you customize the Swagger mapper, migrate to
+`ObjectMapperFactory.addCustomizer`. Springdoc supplies these dependencies transitively for the
+standard starter setup. [Springdoc 3.2.1 upgrade notes](https://github.com/springdoc/springdoc-openapi/releases/tag/v3.2.1)
 Your application chooses its framework versions within the
 [compatibility policy](../compatibility.md#supported-lines); the starter does not select a UI/runtime
 for you. The platform dependency example uses **1.3.0**.

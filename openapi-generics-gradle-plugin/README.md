@@ -104,7 +104,7 @@ Place the OpenAPI document at `spec/customer.yaml`. With a Gradle 9.x wrapper in
 ./gradlew build --configuration-cache
 ```
 
-The library, dependency platform and other dependencies above are one application choice, not platform-wide requirements. The matching Boot 4/Jackson 3 application architecture is demonstrated by the [canonical stack](../samples/gradle/customer-service/README.md). The producer selects Springdoc: Boot 3.5 reference **2.10.0**, Boot 4 reference **3.2.0**. A client generation build does not need Springdoc or a running producer.
+The library, dependency platform and other dependencies above are one application choice, not platform-wide requirements. The matching Boot 4/Jackson 3 application architecture is demonstrated by the [canonical stack](../samples/gradle/customer-service/README.md). The producer selects Springdoc: Boot 3.5 reference **2.10.0**, Maven Boot 4.1 reference **3.2.0**, and canonical Gradle Boot 4.2 reference **3.2.1**. A client generation build does not need Springdoc or a running producer.
 
 ## Configuration and generated-source wiring
 

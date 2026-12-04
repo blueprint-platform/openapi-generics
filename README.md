@@ -156,9 +156,10 @@ Built-in containers are `List<T>`, `Set<T>` and the platform's `Page<T>` (distin
 ## Compatibility and 1.3.0
 
 Supported lines are **Java 17+**, Spring MVC on **Boot 3.5.x / 4.x**, **OpenAPI Generator 7.x**, Maven and
-**Gradle 9.x**. The current development OpenAPI Generator reference is **7.28.0**. See the
-[compatibility reference](docs/compatibility.md) for verified combinations, supported shapes and
-integration-specific edges. Consumers select versions within the supported lines.
+**Gradle 9.x**. The current development OpenAPI Generator reference is **7.28.0**. The Boot 4
+references use Springdoc **3.2.0** with Maven and **3.2.1** with canonical Gradle.
+See the [compatibility reference](docs/compatibility.md) for verified combinations, supported shapes
+and integration-specific edges. Consumers select versions within the supported lines.
 
 1.3.0 adds first-class Gradle integration, stricter wrapper metadata validation and broader
 async/multi-spec verification.
