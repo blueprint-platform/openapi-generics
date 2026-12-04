@@ -7,12 +7,16 @@ plugins {
 }
 val platformVersion = providers.gradleProperty("platformVersion").get()
 val generatedPackage = "io.github.blueprintplatform.samples.gradle.customer.generated"
+val bootBom = "org.springframework.boot:spring-boot-dependencies:4.1.2"
+val restClientStarter = "org.springframework.boot:spring-boot-starter-restclient"
 dependencies {
-    implementation(platform("org.springframework.boot:spring-boot-dependencies:4.1.2"))
+    compileOnly(platform(bootBom))
     api(project(":contract"))
     api("io.github.blueprint-platform:openapi-generics-contract:$platformVersion")
-    implementation("org.springframework.boot:spring-boot-starter-restclient")
-    implementation("jakarta.annotation:jakarta.annotation-api")
+    compileOnly(restClientStarter)
+    compileOnly("jakarta.annotation:jakarta.annotation-api")
+    testImplementation(platform(bootBom))
+    testImplementation(restClientStarter)
     testImplementation("org.springframework.boot:spring-boot-starter-test")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }

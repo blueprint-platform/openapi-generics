@@ -66,6 +66,10 @@ Your application chooses its framework versions within the
 [compatibility policy](../compatibility.md#supported-lines); the starter does not select a UI/runtime
 for you. The platform dependency example uses **1.3.0**.
 
+For a Gradle producer, declare both dependencies in `dependencies` with `implementation`.
+See the [Boot 4 Gradle producer](https://github.com/blueprint-platform/openapi-generics/blob/main/samples/gradle/customer-service/producer/build.gradle.kts)
+for the equivalent dependency layout and the Boot 4 Springdoc selection.
+
 Keep supported controller methods unchanged. No OpenAPI Generics-specific controller annotation or
 runtime response adapter is needed. `ServiceResponse<T>` is the default envelope and needs no setting.
 
@@ -88,6 +92,11 @@ The envelope must be a concrete class with exactly one type parameter and one di
 of that parameter's type. Record envelopes, multiple type parameters and nested payload slots are
 unsupported. Define `T data`, then use `ApiResponse<List<CustomerDto>>` at the endpoint; do not define
 a payload slot such as `List<T> data` inside the envelope itself.
+
+The generated Java wrapper extends the envelope and declares no constructor. For client
+reconstruction, use a subclassable envelope with a no-argument constructor accessible to the
+generated subclass, such as a public or protected constructor. The client must be able to
+deserialize the inherited properties with its chosen serialization configuration.
 
 BYOC (Bring Your Own Contract) is a separate, optional [client-side DTO mapping](client-side-adoption.md#optional-reuse-existing-dtos-with-byoc).
 It does not establish producer envelope identity.

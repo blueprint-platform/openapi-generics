@@ -23,6 +23,7 @@ Consumer examples target the public **1.3.0** release. This site is built from `
 | Generate and compile your first client | [Quickstart](first-client.md) | One payload, public dependencies, Maven or Gradle |
 | Publish generic contracts from a Spring MVC service | [Server adoption](adoption/server-side-adoption.md) | Springdoc output carries envelope, container and payload metadata |
 | Keep an existing application-owned envelope | [Choose the envelope](adoption/server-side-adoption.md#choose-the-envelope) | BYOE (Bring Your Own Envelope) preserves ownership without duplicate client configuration |
+| Generate from an existing OpenAPI document | [Client prerequisites](adoption/client-side-adoption.md#before-you-start) | Use the spec directly, with reconstruction for schemas carrying wrapper metadata |
 | Generate a Maven client | [Maven setup](adoption/client-side-adoption.md#maven) | Prepared templates, reconstructed wrappers and registered Java sources |
 | Generate a Gradle client | [Gradle setup](adoption/client-side-adoption.md#gradle) | Official-plugin integration and automatic selected-task source wiring |
 | Reuse existing Java DTOs | [Optional BYOC (Bring Your Own Contract) mappings](adoption/client-side-adoption.md#optional-reuse-existing-dtos-with-byoc) | Existing DTOs satisfy selected schemas instead of duplicate generation |

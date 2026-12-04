@@ -48,7 +48,16 @@ jobs:
         with:
           java-version: '21'
           distribution: 'temurin'
-          cache: maven
+
+      - name: Restore Maven dependencies
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: ${{ runner.temp }}/maven-dependencies
+          key: maven-dependencies-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('pom.xml', 'openapi-generics-*/pom.xml', 'samples/**/pom.xml', '.mvn/**') }}
+          restore-keys: maven-dependencies-v1-${{ runner.os }}-${{ runner.arch }}-
+
+      - name: Set up Gradle dependency caching
+        uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c # v5
 
       - name: Initialize CodeQL
         uses: github/codeql-action/init@v4
@@ -58,7 +67,7 @@ jobs:
           queries: +security-and-quality
 
       - name: Build core modules
-        run: mvn -B -ntp -DskipTests clean verify
+        run: mvn -B -ntp -Dmaven.repo.local="$RUNNER_TEMP/maven-dependencies" -DskipTests clean verify
 
       # Outside the Maven reactor: compile production sources under the same CodeQL tracer.
       - name: Compile Gradle plugin production sources

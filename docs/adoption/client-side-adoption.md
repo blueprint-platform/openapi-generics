@@ -27,11 +27,16 @@ application configuration and ownership choices.
 
 ## Before you start
 
-You need the producer's [projected OpenAPI document](server-side-adoption.md#check-the-projected-document),
-the shared envelope/container dependencies, and the dependencies required by your selected upstream
-client library. Generation reads the spec; it does not need a running producer or Springdoc in the client.
-An externally maintained spec can supply the same reconstruction metadata directly; Java contracts
-retain authority.
+Start with an OpenAPI document and the dependencies for your selected upstream client library.
+If you already have a spec, point the generator at it directly. Use the
+[projected document](server-side-adoption.md#check-the-projected-document) from a Spring MVC producer
+or supply the same metadata in an independently maintained spec. Generation can run without a live
+producer, Springdoc or the server starter in the client build.
+
+Schemas with no wrapper metadata follow upstream Java model generation, even in a spec that also
+contains contract-aware wrappers. Explicit model suppression and optional BYOC mappings still apply.
+To reconstruct a wrapper, supply its complete metadata and the shared Java types on the compile
+classpath. A partial wrapper declaration is a validation error.
 
 Examples use explicit platform **1.3.0** versions. Configure Maven Central for platform dependencies
 and Gradle Plugin Portal for plugin ID resolution; plugin discovery and project dependency resolution
@@ -106,8 +111,10 @@ and [multi-spec example](https://github.com/blueprint-platform/openapi-generics/
 
 ## Gradle
 
-Use the standard plugin repositories (`gradlePluginPortal()` / `mavenCentral()` in plugin management)
-and apply both plugins in `build.gradle.kts`:
+Use a wrapper for your [selected Gradle version](../compatibility.md#current-references-and-integration-edges).
+Configure plugin repositories in `settings.gradle.kts` as shown in the
+[standalone example](https://github.com/blueprint-platform/openapi-generics/blob/main/openapi-generics-gradle-plugin/README.md#standalone-consumer-example).
+Apply both plugins in `build.gradle.kts`:
 
 ```kotlin
 plugins {
@@ -150,8 +157,10 @@ for settings/dependencies and [custom task configuration](https://github.com/blu
 
 ## Add the client dependencies
 
-For both build tools, put shared `openapi-generics-contract:1.3.0` and application-owned envelope/container
-contracts on the compile classpath. Add DTO contracts only when using BYOC or when your adapter requires them.
+For either build tool, add the Java dependencies that supply the types used by the generated bindings.
+The examples use `openapi-generics-contract:1.3.0` for `ServiceResponse` and `Page`. Add any
+application-owned envelope or container referenced by the spec, and any DTO contracts required by
+BYOC or your adapter.
 
 The Maven example uses **Boot 3.5 RestClient / Jackson 2**; the Gradle reference uses
 **Boot 4 RestClient / Jackson 3**. Match dependencies to the selected generation profile.
@@ -160,7 +169,7 @@ These are representative verified examples, not build-tool-specific support limi
 dependency requirements.
 
 <details markdown="1">
-<summary>Maven dependencies — Boot 3.5 / Jackson 2</summary>
+<summary>Maven dependencies — standalone Boot 3.5 / Jackson 2 generated client</summary>
 
 ```xml
 <dependencyManagement>
@@ -199,18 +208,43 @@ dependency requirements.
 </dependencies>
 ```
 
+The standalone client declares its framework dependencies with Maven's default `compile` scope,
+which makes them available transitively on downstream compile and runtime classpaths. The imported
+Boot BOM manages versions in this client POM. It adds no libraries by itself, and the consuming
+application configures its own dependency management. [Maven scopes and dependency management](https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html#dependency-scope)
+
+The canonical Spring Boot 3 and 4 Maven adapters use `provided` for app-supplied framework
+dependencies. These are available to the adapter at compile and test time and stay out of its
+transitive dependency graph. The consumer gets its
+framework dependencies from its own Boot starters and version management from its Boot parent.
+A consumer calling the generated API directly also needs the framework types used in those
+signatures on its compile classpath. Shared contracts stay in `compile`, as does `httpclient5`
+because the Maven adapter constructs and configures that transport.
+[Boot 3 client POM](https://github.com/blueprint-platform/openapi-generics/blob/main/samples/spring-boot-3/customer-service-client/pom.xml) ·
+[Boot 4 client POM](https://github.com/blueprint-platform/openapi-generics/blob/main/samples/spring-boot-4/customer-service-client/pom.xml)
+
 </details>
 
 <details markdown="1">
-<summary>Gradle dependencies — Boot 4 / Jackson 3</summary>
+<summary>Gradle dependencies — Boot 4 / Jackson 3 behind a shared-contract adapter</summary>
 
 ```kotlin
 dependencies {
-    api(platform("org.springframework.boot:spring-boot-dependencies:4.1.2"))
+    compileOnly(platform("org.springframework.boot:spring-boot-dependencies:4.1.2"))
     api("io.github.blueprint-platform:openapi-generics-contract:1.3.0")
-    api("org.springframework:spring-web")
-    api("tools.jackson.core:jackson-databind")
-    implementation("jakarta.annotation:jakarta.annotation-api")
+    compileOnly("org.springframework.boot:spring-boot-starter-restclient")
+    compileOnly("jakarta.annotation:jakarta.annotation-api")
+}
+```
+
+In the Spring Boot application that consumes the adapter, declare the application dependencies.
+
+```kotlin
+dependencies {
+    implementation(platform("org.springframework.boot:spring-boot-dependencies:4.1.2"))
+    implementation(project(":client"))
+    implementation("org.springframework.boot:spring-boot-starter-web")
+    implementation("org.springframework.boot:spring-boot-starter-restclient")
 }
 ```
 
@@ -218,6 +252,35 @@ dependencies {
 
 For the complete Boot 4/Jackson 3 application boundary and runtime verification,
 see the [canonical Gradle stack](https://github.com/blueprint-platform/openapi-generics/blob/main/samples/gradle/customer-service/README.md).
+
+### Gradle dependency exposure and runtime ownership
+
+Choose scopes based on the library's public signatures and which project supplies the runtime.
+Keep shared contracts in `api` when the library returns them to callers.
+In the canonical Spring Boot samples, the application owns framework version management and
+provides the Spring and Jackson runtime. The adapter uses the application's Spring context and
+Boot-configured HTTP client builder and mapper.
+
+| Library boundary | Library supplies the framework runtime | Application supplies the framework runtime |
+| --- | --- | --- |
+| Shared-contract adapter | `implementation` | `compileOnly` |
+| Generated API and invoker exposed directly | `api` | `compileOnlyApi` |
+
+The generated RestClient API exposes Spring types such as `ResponseEntity`. Its invoker also exposes
+`RestClient` and Jackson 3's `JsonMapper`. These signatures matter when downstream code uses the
+generated API and invoker directly. [Gradle Java Library scopes](https://docs.gradle.org/current/userguide/java_library_plugin.html#sec:java_library_configurations)
+
+When the library supplies the framework, place its BOM in `implementation(platform(...))` for the
+adapter or `api(platform(...))` when exposing versionless API dependencies. The latter shares
+constraints on both downstream classpaths.
+
+When the application supplies the framework, the library can use `compileOnly(platform(...))` for
+its own compilation. The application declares compatible runtime dependencies and supplies a BOM or
+explicit versions to resolve them. If it also consumes versionless `compileOnlyApi` dependencies,
+it needs matching versions or constraints on its compile classpath. The library can share compile
+constraints with `compileOnlyApi(platform(...))`. Use `implementation` for a library-owned transport
+whose types stay internal, and make its version resolvable on the runtime classpath.
+[Gradle BOMs](https://docs.gradle.org/current/userguide/platforms.html)
 
 ## Envelope and container identity come from the producer
 

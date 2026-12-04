@@ -17,7 +17,8 @@ behavior; a client adapter should expose those shared contracts to application c
 `GenericAwareJavaCodegen` extends upstream `JavaClientCodegen`. It validates wrapper metadata, derives
 envelope imports/types, reconstructs container bindings, applies optional BYOC (Bring Your Own Contract) payload imports and
 filters suppressed/reused models. Ordinary DTO/API/authentication/transport generation remains
-upstream-owned; this generator does not produce only wrappers or eliminate all generated DTOs.
+upstream-owned. Schemas without wrapper metadata use normal model generation unless explicitly
+suppressed or mapped to a shared DTO.
 
 | Input | Effect |
 | --- | --- |

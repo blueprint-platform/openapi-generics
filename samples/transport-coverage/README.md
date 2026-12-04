@@ -25,21 +25,26 @@ After [platform/sample setup](../README.md#repository-build-and-local-runtime-se
 mvn -f samples/transport-coverage/pom.xml clean verify
 ```
 
-This runs producer snapshot generation and generated client/consumer compilation. Review spec drift.
-The producer's `TransportControllerIT` is **not** selected by default Surefire or bound to Failsafe in
-its POM. Run its server-side HTTP checks explicitly:
+This runs producer snapshot generation, generated client/consumer compilation and the consumer's
+`TransportHttpIT`. Maven Failsafe runs the same test during the full sample `verify` in CI.
+The test launches the packaged producer in a separate JVM, starts the real consumer application
+and calls its HTTP endpoints through the generated RestClient. Both servers bind to loopback and
+let the OS assign their ports. The test stops them after the suite.
+
+The three cases assert multipart file details and JSON metadata, binary content type and bytes,
+and form values including characters that require URL encoding. Review any producer spec drift.
+The producer's separate `TransportControllerIT` uses MockMvc to check request binding directly.
+To run those checks independently:
 
 ```bash
-mvn -f samples/transport-coverage/producer/pom.xml -Dtest=TransportControllerIT test
+mvn -f samples/pom.xml -pl transport-coverage/producer -am \
+  -Dtest=TransportControllerIT -Dsurefire.failIfNoSpecifiedTests=false test
 ```
-
-Those tests do not establish a generated-client multipart/form/binary round trip. Use the manual
-consumer calls below to inspect that runtime route. Dedicated canonical Gradle HTTP acceptance covers
-direct/page JSON responses, not this transport matrix.
 
 ## Run both applications
 
-From this directory, use separate terminals:
+After [installing the sample artifacts](../README.md#repository-build-and-local-runtime-setup),
+use separate terminals from this directory:
 
 ```bash
 mvn -f producer/pom.xml spring-boot:run

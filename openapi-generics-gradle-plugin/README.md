@@ -3,8 +3,8 @@
 Generate Java clients that preserve shared Java envelope and container contracts. The plugin connects the official OpenAPI Generator Gradle plugin to the shared `java-generics-contract` specialization; it manages the reconstruction build lifecycle, while ordinary API/model/authentication/transport generation remains upstream-owned.
 
 For a response such as `ServiceResponse<Page<CustomerDto>>`, the client binds a generated subclass to
-the shared generic contract. Keep generated API/invoker/wrapper classes behind a library adapter; the
-[canonical web stack](../samples/gradle/customer-service/README.md) shows the application boundary.
+the shared generic contract. The [canonical web stack](../samples/gradle/customer-service/README.md)
+keeps the generated API, invoker and wrappers behind a shared-contract adapter.
 Ordinary DTO/API/transport generation stays upstream-owned; DTO reuse through BYOC (Bring Your Own Contract) is optional.
 
 The standalone consumer example uses platform **1.3.0**. Configure Gradle Plugin Portal for plugin ID resolution and Maven Central for the matching codegen/contract dependencies.
@@ -22,7 +22,7 @@ Current references are verification inputs, not universal consumer pins. See the
 ## Standalone consumer example
 
 The Gradle plugin supports the platform’s documented Spring Boot compatibility range, including
-**Boot 3.5.x and 4.x**. Boot 4/Jackson 3 below is the canonical/reference example, not a Gradle support limit.
+**Boot 3.5.x and 4.x**. This direct-consumption example uses Boot 4 and Jackson 3.
 
 `settings.gradle.kts`:
 
@@ -36,7 +36,7 @@ pluginManagement {
 rootProject.name = "customer-client"
 ```
 
-`build.gradle.kts` (Boot 4 RestClient/Jackson 3 reference example):
+`build.gradle.kts` for a library that exposes the generated API to a Spring Boot 4 application with Jackson 3.
 
 ```kotlin
 plugins {
@@ -54,11 +54,11 @@ java {
 }
 
 dependencies {
-    api(platform("org.springframework.boot:spring-boot-dependencies:4.1.2"))
+    compileOnly(platform("org.springframework.boot:spring-boot-dependencies:4.1.2"))
     api("io.github.blueprint-platform:openapi-generics-contract:1.3.0")
-    api("org.springframework:spring-web")
-    api("tools.jackson.core:jackson-databind")
-    implementation("jakarta.annotation:jakarta.annotation-api")
+    compileOnlyApi("org.springframework:spring-web")
+    compileOnlyApi("tools.jackson.core:jackson-databind")
+    compileOnly("jakarta.annotation:jakarta.annotation-api")
 }
 
 openApiGenerate {
@@ -82,7 +82,23 @@ openApiGenerate {
 This profile generates `jakarta.annotation.Generated`, `Nonnull` and `Nullable`, supplied by
 `jakarta.annotation-api` above.
 
-Place the producer's projected OpenAPI document at `spec/customer.yaml`, then run:
+The generated API exposes Spring response types, and `ApiClient` exposes `RestClient` and
+`JsonMapper`. The application provides their runtime dependencies and the BOM constraints that
+resolve the versionless `compileOnlyApi` declarations on its compile classpath. For example, a
+Boot application in the same build can declare the following dependencies.
+
+```kotlin
+dependencies {
+    implementation(platform("org.springframework.boot:spring-boot-dependencies:4.1.2"))
+    implementation(project(":customer-client"))
+    implementation("org.springframework.boot:spring-boot-starter-restclient")
+}
+```
+
+The canonical Spring Boot sample uses the same application-owned runtime with a shared-contract
+adapter. See [Gradle dependency exposure and runtime ownership](../docs/adoption/client-side-adoption.md#gradle-dependency-exposure-and-runtime-ownership).
+
+Place the OpenAPI document at `spec/customer.yaml`. With a Gradle 9.x wrapper in the project, run:
 
 ```bash
 ./gradlew build --configuration-cache

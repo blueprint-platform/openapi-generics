@@ -8,9 +8,9 @@ CustomerConsumerController → CustomerConsumerService
   → CustomerServiceClient → CustomerClientAdapter → generated RestClient → producer
 ```
 
-The consumer owns request DTOs and `CustomerRequestMapper`; the client library owns generated
-API/invoker setup and response DTO mapping. Read responses use shared `ServiceResponse`, `Page` and
-application `CustomerDto` types. This is an application layering example, not permission to use
+The consumer owns request DTOs and `CustomerRequestMapper`. The client library owns generated
+API/invoker setup and binds responses to the shared `ServiceResponse`, `Page` and application
+`CustomerDto` types through BYOC. This is an application layering example, not permission to use
 generated wrapper classes as domain contracts.
 
 ## Run and call

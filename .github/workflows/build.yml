@@ -52,7 +52,20 @@ jobs:
         with:
           java-version: "21"
           distribution: "temurin"
-          cache: maven
+
+      - name: Restore Maven dependencies
+        id: maven-cache
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: ${{ runner.temp }}/maven-dependencies
+          key: maven-dependencies-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('pom.xml', 'openapi-generics-*/pom.xml', 'samples/**/pom.xml', '.mvn/**') }}
+          restore-keys: maven-dependencies-v1-${{ runner.os }}-${{ runner.arch }}-
+
+      - name: Seed Maven local repository
+        if: steps.maven-cache.outputs.cache-matched-key != ''
+        run: |
+          mkdir -p "$HOME/.m2/repository"
+          rsync -a "$RUNNER_TEMP/maven-dependencies/" "$HOME/.m2/repository/"
 
       - name: Build and install core modules
         run: mvn -B -ntp clean install
@@ -98,13 +111,34 @@ jobs:
         with:
           java-version: "25"
           distribution: "temurin"
-          cache: maven
 
       - name: Build samples (end-to-end validation)
         run: mvn -B -ntp -f samples/pom.xml clean verify
 
       - name: Verify generated specs are committed
         run: git diff --exit-code -- samples
+
+      # Save after both Maven builds so a leaner job cannot win the same immutable key.
+      - name: Stage downloaded Maven dependencies
+        if: steps.maven-cache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p "$RUNNER_TEMP/maven-dependencies"
+          rsync -a --exclude='/io/github/blueprint-platform/' --exclude='*-SNAPSHOT/' \
+            --exclude='*.lastUpdated' --exclude='maven-metadata-local.xml' \
+            --exclude='resolver-status.properties' "$HOME/.m2/repository/" "$RUNNER_TEMP/maven-dependencies/"
+
+      - name: Save Maven dependencies
+        if: steps.maven-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: ${{ runner.temp }}/maven-dependencies
+          key: ${{ steps.maven-cache.outputs.cache-primary-key }}
+
+      - name: Set up Gradle dependency caching
+        uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c # v5
+        with:
+          # Same-repository PRs can reuse their own cache on reruns.
+          cache-read-only: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository }}
 
       - name: Build canonical Gradle stack
         working-directory: samples/gradle/customer-service
@@ -141,12 +175,28 @@ jobs:
         with:
           java-version: "21"
           distribution: "temurin"
-          cache: maven
+
+      - name: Restore Maven dependencies for isolated codegen build
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: ${{ runner.temp }}/maven-dependencies
+          key: maven-dependencies-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('pom.xml', 'openapi-generics-*/pom.xml', 'samples/**/pom.xml', '.mvn/**') }}
+          restore-keys: maven-dependencies-v1-${{ runner.os }}-${{ runner.arch }}-
+
+      - name: Set up Gradle dependency caching
+        uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c # v5
+        with:
+          cache-read-only: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository }}
 
       # Keep the Gradle 9.0.0 compatibility edge on JDK 21.
       - name: Verify Gradle plugin and report combined coverage
         working-directory: openapi-generics-gradle-plugin
-        run: ./gradlew check e2eTest jacocoCombinedReport -PcombinedCoverage=true --configuration-cache
+        run: |
+          # Maven can read downloads from the tail while installing this checkout into its own head.
+          if [[ -d "$RUNNER_TEMP/maven-dependencies" ]]; then
+            export MAVEN_ARGS="-Dmaven.repo.local.tail=$RUNNER_TEMP/maven-dependencies -Dmaven.repo.local.tail.ignoreAvailability=false"
+          fi
+          ./gradlew check e2eTest jacocoCombinedReport -PcombinedCoverage=true --configuration-cache
 
       - name: Verify Gradle plugin artifact licenses
         run: python3 scripts/verify-artifact-licenses.py gradle

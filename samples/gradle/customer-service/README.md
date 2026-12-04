@@ -38,8 +38,10 @@ without copying its larger CRUD/search API or transport coverage matrix.
 
 ## Client configuration and errors
 
-Only shared contract dependencies are exported through Gradle `api`. The client library owns its
-RestClient/Jackson 3 implementation dependencies; the consumer selects its own Boot web/runtime stack.
+The client exports the shared contracts through Gradle `api`. It compiles against Boot's RestClient
+starter and the Jakarta annotation API with `compileOnly`, using a compile-only Boot BOM. The consumer
+imports its own Boot BOM and supplies the Web and RestClient starters, including Jackson 3. The
+client's own tests import the BOM and supply the RestClient starter on their test classpaths.
 `CustomerApiClientConfig` clones the Boot-provided RestClient builder and installs a library-local
 status handler. It does not modify the consumer's other RestClient builders.
 
