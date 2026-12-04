@@ -44,7 +44,7 @@ are separate repository settings. Repository `includeBuild`/`mavenLocal` bootstr
 
 | Build | Platform entry point | Who selects upstream OpenAPI Generator (OAG)? |
 | --- | --- | --- |
-| [Maven](#maven) | `openapi-generics-java-codegen-parent` | Consumer `openapi-generator.version`; current default 7.27.0 |
+| [Maven](#maven) | `openapi-generics-java-codegen-parent` | Consumer `openapi-generator.version`; current default 7.28.0 |
 | [Gradle](#gradle) | `io.github.blueprint-platform.openapi-generics` plugin | Consumer applies and versions the official `org.openapi.generator` plugin |
 
 Both paths use the same reconstruction semantics. You retain spec, output, library, package and
@@ -119,7 +119,7 @@ Apply both plugins in `build.gradle.kts`:
 ```kotlin
 plugins {
     `java-library`
-    id("org.openapi.generator") version "7.27.0"
+    id("org.openapi.generator") version "7.28.0"
     id("io.github.blueprint-platform.openapi-generics") version "1.3.0"
 }
 repositories { mavenCentral() }

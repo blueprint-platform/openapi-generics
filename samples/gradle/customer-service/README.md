@@ -2,7 +2,7 @@
 
 A canonical producer → reusable client library → consumer web application, following the
 [Spring Boot 4 Maven stack](../../spring-boot-4/customer-service-client/README.md). References:
-Spring Boot **4.1.2**, Java **25**, Springdoc **3.2.0**, OpenAPI Generator **7.27.0**, Gradle **9.9.1**.
+Spring Boot **4.1.2**, Java **25**, Springdoc **3.2.0**, OpenAPI Generator **7.28.0**, Gradle **9.9.1**.
 These are sample verification inputs, not consumer support minimums.
 
 ## Modules and ownership

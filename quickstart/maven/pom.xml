@@ -13,7 +13,7 @@
   <version>1.0</version>
   <properties>
     <maven.compiler.release>21</maven.compiler.release>
-    <openapi-generator.version>7.27.0</openapi-generator.version>
+    <openapi-generator.version>7.28.0</openapi-generator.version>
   </properties>
   <dependencyManagement>
     <dependencies>

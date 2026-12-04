@@ -48,8 +48,8 @@ selection does not establish framework compatibility.
 
 | Tool surface | Supported line | Minimum edge | Current/reference | Negative boundary |
 | --- | --- | --- | --- | --- |
-| Maven/core OpenAPI Generator (OAG) | 7.x | No additional platform-wide numeric minimum declared here | **7.27.0** | No platform-wide numeric rejection declared here |
-| Gradle OAG integration | 7.x with required capability | **7.25.0** API/verified capability baseline | **7.27.0** verification runtime | **7.24.0**, this integration only |
+| Maven/core OpenAPI Generator (OAG) | 7.x | No additional platform-wide numeric minimum declared here | **7.28.0** | No platform-wide numeric rejection declared here |
+| Gradle OAG integration | 7.x with required capability | **7.25.0** API/verified capability baseline | **7.28.0** verification runtime | **7.24.0**, this integration only |
 | Gradle distribution | 9.x | **9.0.0** minimum tested distribution | **9.9.1** wrapper/reference | No additional negative point declared here |
 
 The Gradle integration requires resolvable, non-consumable `openApiGeneratorExtra`; it is a capability

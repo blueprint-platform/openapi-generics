@@ -194,7 +194,7 @@ This positioning allows organizations to retain their existing investment in Ope
 Upstream upgrade risk depends on the extension boundary. The outer `models → model → isEnum`
 dispatch in `Java/model.mustache` is visible in OAG 3.0.0 and persisted through the addition of
 `oneOf` dispatch in 5.0.0. The dispatch block was byte-identical in the checked 7.20.0, 7.23.0,
-7.24.0, 7.25.0, 7.26.0, and 7.27.0 artifacts.
+7.24.0, 7.25.0, 7.26.0, 7.27.0, and 7.28.0 artifacts.
 [OAG 3.0.0 template](https://github.com/OpenAPITools/openapi-generator/blob/v3.0.0/modules/openapi-generator/src/main/resources/Java/model.mustache) ·
 [OAG 5.0.0 template](https://github.com/OpenAPITools/openapi-generator/blob/v5.0.0/modules/openapi-generator/src/main/resources/Java/model.mustache)
 

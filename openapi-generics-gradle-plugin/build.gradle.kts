@@ -40,7 +40,7 @@ tasks.withType<Sign>().configureEach {
 }
 
 val minimumOpenApiGeneratorApiCompileVersion = "7.25.0"
-val currentOpenApiGeneratorVerificationVersion = "7.27.0"
+val currentOpenApiGeneratorVerificationVersion = "7.28.0"
 val selectedOpenApiGeneratorTestRuntimeVersion =
     providers.gradleProperty("openApiGeneratorTestRuntimeVersion")
         .orElse(currentOpenApiGeneratorVerificationVersion)

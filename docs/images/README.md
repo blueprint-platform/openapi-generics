@@ -30,7 +30,7 @@ there is no separate HTML/draw.io source to synchronize.
 
 ## Proof verification
 
-Last verified: **OpenAPI Generator 7.27.0**, **RestClient**, **Boot 4/Jackson 3**, no external DTO mappings.
+Last verified: **OpenAPI Generator 7.28.0**, **RestClient**, **Boot 4/Jackson 3**, no external DTO mappings.
 Input: [canonical customer snapshot](https://github.com/blueprint-platform/openapi-generics/blob/main/samples/gradle/customer-service/spec/customer-api-docs.json).
 Options: `useSpringBoot4=true`, `useJackson3=true`, `serializationLibrary=jackson`, `openApiNullable=false`.
 
