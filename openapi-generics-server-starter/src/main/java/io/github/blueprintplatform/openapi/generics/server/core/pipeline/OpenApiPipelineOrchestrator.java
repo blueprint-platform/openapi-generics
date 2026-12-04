@@ -7,8 +7,6 @@ import io.github.blueprintplatform.openapi.generics.server.core.schema.ContractS
 import io.github.blueprintplatform.openapi.generics.server.core.schema.WrapperSchemaProcessor;
 import io.github.blueprintplatform.openapi.generics.server.core.validation.OpenApiContractGuard;
 import io.swagger.v3.oas.models.OpenAPI;
-import java.util.Collections;
-import java.util.IdentityHashMap;
 import java.util.LinkedHashSet;
 import java.util.Set;
 import org.slf4j.Logger;
@@ -20,13 +18,11 @@ import org.slf4j.LoggerFactory;
  * <p>Coordinates response type discovery, generic type introspection, wrapper schema processing,
  * contract schema exclusion, and final OpenAPI validation.
  *
- * <p>The pipeline is executed once per OpenAPI instance.
+ * <p>Repeating the pipeline with the same document and response shapes preserves the projection.
  */
 public class OpenApiPipelineOrchestrator {
 
   private static final Logger log = LoggerFactory.getLogger(OpenApiPipelineOrchestrator.class);
-
-  private final Set<OpenAPI> processed = Collections.newSetFromMap(new IdentityHashMap<>());
 
   private final ContractSchemaExclusionApplier contractSchemaExclusionApplier;
   private final ResponseTypeDiscoveryStrategy discoveryStrategy;
@@ -58,16 +54,11 @@ public class OpenApiPipelineOrchestrator {
   }
 
   /**
-   * Discovers response types, enriches their schemas, and validates each document once.
+   * Discovers response types, enriches their schemas, and validates the supplied document.
    *
    * @param openApi OpenAPI document to process in place
    */
   public void run(OpenAPI openApi) {
-    if (!processed.add(openApi)) {
-      log.debug("Pipeline already executed → skipping");
-      return;
-    }
-
     log.debug("OpenAPI pipeline started");
 
     Set<ResponseTypeDescriptor> descriptors = discoverDescriptors();

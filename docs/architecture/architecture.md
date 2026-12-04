@@ -75,9 +75,8 @@ Java contract ownership to that spec.
 resolution determine the supported envelope/payload/container descriptors. Schema processing enriches
 concrete wrappers, marks duplicate infrastructure for exclusion and runs the contract guard.
 
-The orchestrator processes an OpenAPI instance idempotently by identity. This prevents repeat
-customization of the same document; it is not a global schema cache or a runtime request interceptor.
-The starter runs when publishing OpenAPI, not while normal controller responses are serialized.
+The orchestrator can enrich and validate the same document again without changing a valid projection.
+Springdoc owns document creation and caching. The starter runs during OpenAPI publication.
 
 Envelope/container descriptors are explicit boundaries:
 

@@ -1,6 +1,8 @@
 package io.github.blueprintplatform.openapi.generics.server.core.pipeline;
 
 import static io.github.blueprintplatform.openapi.generics.server.core.schema.constant.ContainerNames.PAGE;
+import static io.github.blueprintplatform.openapi.generics.server.core.schema.constant.VendorExtensions.DATA_ITEM;
+import static io.github.blueprintplatform.openapi.generics.server.core.schema.constant.VendorExtensions.IGNORE_MODEL;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
@@ -15,9 +17,20 @@ import io.github.blueprintplatform.openapi.generics.server.core.introspection.co
 import io.github.blueprintplatform.openapi.generics.server.core.introspection.container.descriptor.SupportedContainerDescriptor;
 import io.github.blueprintplatform.openapi.generics.server.core.schema.ContractSchemaExclusionApplier;
 import io.github.blueprintplatform.openapi.generics.server.core.schema.WrapperSchemaProcessor;
+import io.github.blueprintplatform.openapi.generics.server.core.schema.enrichment.ContainerSchemaMetadataResolver;
+import io.github.blueprintplatform.openapi.generics.server.core.schema.enrichment.WrapperSchemaEnricher;
+import io.github.blueprintplatform.openapi.generics.server.core.schema.extraction.ArrayItemReferenceExtractor;
+import io.github.blueprintplatform.openapi.generics.server.core.schema.resolution.ComponentContainerSchemaResolver;
+import io.github.blueprintplatform.openapi.generics.server.core.schema.resolution.WrapperPayloadArraySchemaResolver;
 import io.github.blueprintplatform.openapi.generics.server.core.validation.OpenApiContractGuard;
+import io.github.blueprintplatform.openapi.generics.server.exception.OpenApiContractValidationException;
 import io.github.blueprintplatform.openapi.generics.server.exception.OpenApiProjectionException;
+import io.swagger.v3.core.util.Json;
+import io.swagger.v3.oas.models.Components;
 import io.swagger.v3.oas.models.OpenAPI;
+import io.swagger.v3.oas.models.media.ArraySchema;
+import io.swagger.v3.oas.models.media.ObjectSchema;
+import io.swagger.v3.oas.models.media.Schema;
 import java.util.Optional;
 import java.util.Set;
 import org.junit.jupiter.api.DisplayName;
@@ -142,34 +155,71 @@ class OpenApiPipelineOrchestratorTest {
   }
 
   @Test
-  @DisplayName("run -> should execute pipeline only once per OpenAPI instance")
-  void run_shouldExecuteOnlyOncePerOpenApiInstance() {
-    ContractSchemaExclusionApplier marker = mock(ContractSchemaExclusionApplier.class);
-    ResponseTypeDiscoveryStrategy discoveryStrategy = mock(ResponseTypeDiscoveryStrategy.class);
-    ResponseTypeIntrospector introspector = mock(ResponseTypeIntrospector.class);
-    WrapperSchemaProcessor wrapperSchemaProcessor = mock(WrapperSchemaProcessor.class);
-    OpenApiContractGuard contractGuard = mock(OpenApiContractGuard.class);
-
-    OpenApiPipelineOrchestrator orchestrator =
-        new OpenApiPipelineOrchestrator(
-            marker, discoveryStrategy, introspector, wrapperSchemaProcessor, contractGuard);
-
-    OpenAPI openApi = new OpenAPI();
-    ResolvableType type = ResolvableType.forClass(String.class);
-    ResponseTypeDescriptor descriptor =
-        ResponseTypeDescriptor.simple(ServiceResponse.class, "data", "CustomerDto");
-
-    when(discoveryStrategy.discover()).thenReturn(Set.of(type));
-    when(introspector.extract(type)).thenReturn(Optional.of(descriptor));
+  @DisplayName("run -> should preserve and reapply the projection on the same document")
+  void run_shouldPreserveAndReapplyProjection() throws Exception {
+    var descriptor =
+        ResponseTypeDescriptor.container(
+            ServiceResponse.class,
+            "data",
+            new SupportedContainerDescriptor(
+                Page.class,
+                PAGE,
+                PAGE,
+                ContainerShape.OBJECT_WITH_ITEM_ARRAY,
+                "content",
+                ContainerSource.BUILT_IN,
+                ContainerMatchMode.EXACT),
+            "CustomerDto");
+    var orchestrator = realProjectionFor(descriptor);
+    var wrapper =
+        new ObjectSchema()
+            .addProperty("data", new Schema<>().$ref("#/components/schemas/PageCustomerDto"));
+    wrapper.setName("ServiceResponsePageCustomerDto");
+    var page =
+        new ObjectSchema()
+            .addProperty(
+                "content",
+                new ArraySchema().items(new Schema<>().$ref("#/components/schemas/CustomerDto")));
+    var openApi =
+        new OpenAPI()
+            .components(
+                new Components()
+                    .addSchemas("ServiceResponsePageCustomerDto", wrapper)
+                    .addSchemas("PageCustomerDto", page)
+                    .addSchemas("CustomerDto", new ObjectSchema()));
 
     orchestrator.run(openApi);
-    orchestrator.run(openApi);
+    assertEquals("CustomerDto", wrapper.getExtensions().get(DATA_ITEM));
+    assertEquals(Boolean.TRUE, page.getExtensions().get(IGNORE_MODEL));
+    var projected = Json.mapper().valueToTree(openApi);
 
-    verify(discoveryStrategy, times(1)).discover();
-    verify(introspector, times(1)).extract(type);
-    verify(wrapperSchemaProcessor, times(1)).process(openApi, descriptor);
-    verify(marker, times(1)).apply(openApi, Set.of(descriptor));
-    verify(contractGuard, times(1)).validate(openApi, Set.of(descriptor));
+    orchestrator.run(openApi);
+    assertEquals(projected, Json.mapper().valueToTree(openApi));
+
+    wrapper.getExtensions().remove(DATA_ITEM);
+    orchestrator.run(openApi);
+    assertEquals(projected, Json.mapper().valueToTree(openApi));
+  }
+
+  @Test
+  @DisplayName("run -> should validate the same document again after a failed projection")
+  void run_shouldValidateAgainAfterFailure() {
+    var orchestrator =
+        realProjectionFor(
+            ResponseTypeDescriptor.simple(ServiceResponse.class, "data", "CustomerDto"));
+    var wrapper = new ObjectSchema();
+    var openApi =
+        new OpenAPI()
+            .components(new Components().addSchemas("ServiceResponseCustomerDto", wrapper));
+
+    var first =
+        assertThrows(OpenApiContractValidationException.class, () -> orchestrator.run(openApi));
+    var second =
+        assertThrows(OpenApiContractValidationException.class, () -> orchestrator.run(openApi));
+    assertEquals(first.getMessage(), second.getMessage());
+
+    wrapper.addProperty("data", new ObjectSchema());
+    assertDoesNotThrow(() -> orchestrator.run(openApi));
   }
 
   @Test
@@ -241,5 +291,22 @@ class OpenApiPipelineOrchestratorTest {
 
     verify(wrapperSchemaProcessor).process(openApi, descriptor);
     verifyNoInteractions(marker, contractGuard);
+  }
+
+  private static OpenApiPipelineOrchestrator realProjectionFor(ResponseTypeDescriptor descriptor) {
+    var type = ResolvableType.forClass(ServiceResponse.class);
+    var introspector = mock(ResponseTypeIntrospector.class);
+    when(introspector.extract(type)).thenReturn(Optional.of(descriptor));
+    var resolver =
+        new ContainerSchemaMetadataResolver(
+            new WrapperPayloadArraySchemaResolver(),
+            new ComponentContainerSchemaResolver(),
+            new ArrayItemReferenceExtractor());
+    return new OpenApiPipelineOrchestrator(
+        new ContractSchemaExclusionApplier(),
+        () -> Set.of(type),
+        introspector,
+        new WrapperSchemaProcessor(new WrapperSchemaEnricher(resolver)),
+        new OpenApiContractGuard());
   }
 }
