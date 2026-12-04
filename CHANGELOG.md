@@ -18,6 +18,7 @@ This project follows a contract-first release discipline:
 
 ### Changed
 
+- Updated the Java codegen artifact's SLF4J API dependency to 2.0.20. The host build continues to supply the logging provider.
 - Updated the Maven codegen parent's default OpenAPI Generator to 7.28.0 and aligned Gradle verification and examples with that reference. Consumers still select their generator version within the supported range.
 - Updated the Boot 4 customer samples and public quickstart BOMs to Spring Boot 4.1.3 for Maven and 4.2.0 for Gradle. The Maven sample uses Springdoc 3.2.0 with Swagger Core 2.x. The Gradle sample uses Springdoc 3.2.1 with Swagger Core 3 and Jackson 3 for OpenAPI projection.
 - `openapi-generics-java-codegen` drops its direct dependency on `openapi-generics-contract`. Generated clients still need the shared contract types they use. The Maven codegen parent supplies the platform contract. Gradle consumers declare it as an application dependency.
