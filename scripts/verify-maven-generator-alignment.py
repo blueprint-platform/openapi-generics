@@ -97,9 +97,7 @@ def main():
         pom_file = project / "pom.xml"
         pom = ET.parse(pom_file)
         parent = pom.find("m:parent", NS)
-        contract = pom.find("./m:dependencies/m:dependency[m:artifactId='openapi-generics-contract']", NS)
-        for node in (parent, contract):
-            node.find("m:version", NS).text = platform
+        parent.find("m:version", NS).text = platform
         pom.find("m:properties/m:openapi-generator.version", NS).text = version
         ET.register_namespace("", NS["m"])
         pom.write(pom_file, encoding="utf-8", xml_declaration=True)

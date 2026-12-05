@@ -52,9 +52,10 @@ cd maven
 On Windows, run `.\mvnw.cmd clean verify` from `quickstart/maven/`.
 
 The [complete POM](https://github.com/blueprint-platform/openapi-generics/blob/main/quickstart/maven/pom.xml)
-inherits the public codegen parent, declares the generator execution and includes shared contract and
-RestClient dependencies. Maven Central is Maven's default repository. If your organization requires a
-corporate parent, read the [parent decision](adoption/client-side-adoption.md#maven) before adapting it.
+inherits the shared contract from the public codegen parent and declares the generator execution and
+Boot-managed `spring-boot-starter-restclient`. Maven Central is Maven's default repository. If your
+organization requires a corporate parent, read the
+[parent decision](adoption/client-side-adoption.md#maven) before adapting it.
 
 Expected wrapper:
 `maven/target/generated-sources/openapi/src/gen/java/example/generated/model/ServiceResponseGreeting.java`.
@@ -75,13 +76,18 @@ resolve plugin markers through the public Plugin Portal. Content filters keep th
 implementation and dependency graph on Maven Central; the official OAG Gradle implementation is
 resolved from the Portal normally. This is channel selection, not a dependency/version override.
 The [build](https://github.com/blueprint-platform/openapi-generics/blob/main/quickstart/gradle/build.gradle.kts)
-applies both plugins and lets the platform register generated sources automatically.
+applies both plugins and lets the platform register generated sources automatically. The
+`platformVersion` property in `gradle.properties` keeps the published OpenAPI Generics plugin and
+shared contract on the same release.
 
 Expected wrapper:
 `gradle/build/generated/openapi/src/gen/java/example/generated/model/ServiceResponseGreeting.java`.
 
 For repeatable builds in your own project, add a wrapper for your selected supported Gradle version.
 The example does not use the repository's development composite build or `mavenLocal()`.
+
+Both standalone examples import a Spring Boot BOM and use the RestClient starter to supply
+Spring Web, Jackson 3 and Jakarta annotations on their compile and runtime classpaths.
 
 ## Verify the result
 

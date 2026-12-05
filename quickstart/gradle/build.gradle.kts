@@ -1,19 +1,18 @@
 plugins {
     java
     id("org.openapi.generator") version "7.28.0"
-    id("io.github.blueprint-platform.openapi-generics") version "1.3.0"
+    id("io.github.blueprint-platform.openapi-generics")
 }
 repositories { mavenCentral() }
 java { toolchain.languageVersion.set(JavaLanguageVersion.of(21)) }
+val platformVersion = providers.gradleProperty("platformVersion").get()
+
 dependencies {
     implementation(platform("org.springframework.boot:spring-boot-dependencies:4.2.0"))
-    // The contract matches the published OpenAPI Generics plugin release used in this quickstart.
-    @Suppress("kotlin:S6624")
-    implementation("io.github.blueprint-platform:openapi-generics-contract:1.3.0")
-    implementation("org.springframework:spring-web")
-    implementation("tools.jackson.core:jackson-databind")
-    implementation("jakarta.annotation:jakarta.annotation-api")
+    implementation("io.github.blueprint-platform:openapi-generics-contract:$platformVersion")
+    implementation("org.springframework.boot:spring-boot-starter-restclient")
 }
+
 openApiGenerate {
     generatorName.set("java-generics-contract")
     inputSpec.set(file("../spec.yaml").absolutePath)
@@ -26,7 +25,6 @@ openApiGenerate {
         "sourceFolder" to "src/gen/java",
         "useSpringBoot4" to "true",
         "useJackson3" to "true",
-        "serializationLibrary" to "jackson",
         "openApiNullable" to "false"
     ))
 }

@@ -1,4 +1,8 @@
 pluginManagement {
+    plugins {
+        id("io.github.blueprint-platform.openapi-generics")
+            .version(providers.gradleProperty("platformVersion").get())
+    }
     repositories {
         exclusiveContent {
             forRepository { gradlePluginPortal() }

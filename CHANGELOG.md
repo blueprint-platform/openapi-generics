@@ -14,7 +14,7 @@ This project follows a contract-first release discipline:
 
 ### Added
 
-- Added [public Maven and Gradle quickstarts](quickstart/README.md) with bundled wrappers to generate and compile a first client without a global build-tool installation.
+- Added [public Maven and Gradle quickstarts](quickstart/README.md) with bundled wrappers and the Spring Boot RestClient starter to generate and compile a first client without a global build-tool installation.
 
 ### Changed
 

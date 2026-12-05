@@ -158,9 +158,9 @@ for settings/dependencies and [custom task configuration](https://github.com/blu
 ## Add the client dependencies
 
 For either build tool, add the Java dependencies that supply the types used by the generated bindings.
-The examples use `openapi-generics-contract:1.3.0` for `ServiceResponse` and `Page`. Add any
-application-owned envelope or container referenced by the spec, and any DTO contracts required by
-BYOC or your adapter.
+The Maven codegen parent supplies the shared `ServiceResponse` and `Page` types. Gradle consumers
+declare the shared contract at the same version as the platform plugin. Add any application-owned
+envelope or container referenced by the spec, and any DTO contracts required by BYOC or your adapter.
 
 The Maven example uses **Boot 3.5 RestClient / Jackson 2**; the Gradle reference uses
 **Boot 4 RestClient / Jackson 3**. Match dependencies to the selected generation profile.
@@ -184,11 +184,6 @@ dependency requirements.
   </dependencies>
 </dependencyManagement>
 <dependencies>
-  <dependency>
-    <groupId>io.github.blueprint-platform</groupId>
-    <artifactId>openapi-generics-contract</artifactId>
-    <version>1.3.0</version>
-  </dependency>
   <dependency>
     <groupId>org.springframework</groupId>
     <artifactId>spring-web</artifactId>
