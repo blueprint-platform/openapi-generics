@@ -70,6 +70,9 @@ jobs:
       - name: Build and install core modules
         run: mvn -B -ntp clean install
 
+      - name: Verify consumer-selected Maven generator alignment
+        run: python3 scripts/verify-maven-generator-alignment.py "$HOME/.m2/repository" 7.27.0
+
       - name: Verify Maven artifact licenses
         run: python3 scripts/verify-artifact-licenses.py maven
 
