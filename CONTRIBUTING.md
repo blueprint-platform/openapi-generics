@@ -77,8 +77,9 @@ BUNDLE_GEMFILE=docs/Gemfile bundle exec ruby scripts/check-docs.rb --site _site
 
 The link checker reads tracked Markdown, so stage new documentation files before running it. It checks
 local files/anchors and the rendered site; external URL availability is deliberately outside the gate.
-The Pages workflow still deploys only from main. The public-client fixture uses released dependencies,
-not a reactor install: [quickstart instructions](quickstart/README.md).
+The Pages workflow still deploys only from main. The public-client fixture resolves released
+dependencies into fresh, isolated caches on every run. Documentation CI reuses only the Maven and
+Gradle wrapper distributions. See the [quickstart instructions](quickstart/README.md).
 
 ### Java formatting
 
