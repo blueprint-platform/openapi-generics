@@ -8,59 +8,30 @@ has_toc: false
 
 # Client-side adoption
 
-**Generate transport bindings around the Java contracts your application owns.**
-Given producer metadata for `ServiceResponse<Page<CustomerDto>>`, the shared `java-generics-contract`
-specialization emits:
+Generate a Java client library from an OpenAPI document, then use that library from your application.
+The canonical stacks use a RestClient adapter with three build roles.
 
-```java
-public class ServiceResponsePageCustomerDto
-    extends ServiceResponse<Page<CustomerDto>> {}
-```
-
-The wrapper lives in your generated `modelPackage`; envelope and container types come from shared Java
-contracts. Ordinary DTO/API/authentication/transport generation stays upstream-owned. `CustomerDto`
-is generated normally unless you opt into BYOC (Bring Your Own Contract). Treat the wrapper as a transport binding: expose a
-stable adapter API and keep generated API/invoker classes inside the client library.
-
-New to the platform? Start with the [quickstart](../first-client.md), then return here for
-application configuration and ownership choices.
+| Role | Responsibility |
+| --- | --- |
+| [Producer](server-side-adoption.md) | Owns the HTTP API and publishes its OpenAPI document. Manages its own Spring Boot and Springdoc versions. |
+| Client library | Generates and compiles the transport bindings, then packages them in a JAR. Exposes an adapter API with shared Java types. Inherits the codegen parent in Maven or applies the generation plugins in Gradle. |
+| Consumer application | Uses the client JAR as a normal Maven or Gradle dependency and supplies the Spring Boot runtime. Manages its own framework versions and, in Maven, uses its own application parent. |
 
 ## Before you start
 
-Start with an OpenAPI document and the dependencies for your selected upstream client library.
-If you already have a spec, point the generator at it directly. Use the
-[projected document](server-side-adoption.md#check-the-projected-document) from a Spring MVC producer
-or supply the same metadata in an independently maintained spec. Generation can run without a live
-producer, Springdoc or the server starter in the client build.
+Save the producer’s OpenAPI document as `spec/customer.yaml` in the client library. For a
+hand-maintained document, use the same [wrapper metadata](server-side-adoption.md#check-the-projected-document). Schemas without wrapper
+metadata follow ordinary upstream Java generation.
 
-Schemas with no wrapper metadata follow upstream Java model generation, even in a spec that also
-contains contract-aware wrappers. Explicit model suppression and optional BYOC mappings still apply.
-To reconstruct a wrapper, supply its complete metadata and the shared Java types on the compile
-classpath. A partial wrapper declaration is a validation error.
-
-Examples use explicit platform **1.3.0** versions. Configure Maven Central for platform dependencies
-and Gradle Plugin Portal for plugin ID resolution; plugin discovery and project dependency resolution
-are separate repository settings. Repository `includeBuild`/`mavenLocal` bootstrap is for development.
-
-| Build | Platform entry point | Who selects upstream OpenAPI Generator (OAG)? |
-| --- | --- | --- |
-| [Maven](#maven) | `openapi-generics-java-codegen-parent` | Consumer `openapi-generator.version`; current default 7.28.0 |
-| [Gradle](#gradle) | `io.github.blueprint-platform.openapi-generics` plugin | Consumer applies and versions the official `org.openapi.generator` plugin |
-
-Both paths use the same reconstruction semantics. You retain spec, output, library, package and
-ordinary generator options. [Supported lines and integration edges →](../compatibility.md)
+The examples use OpenAPI Generics 1.3.0, OpenAPI Generator 7.28.0 and the Spring Boot 4 / Jackson 3
+RestClient profile. Choose a framework and generator combination from the
+[compatibility guide](../compatibility.md). To compile a first client with released artifacts, follow
+the [standalone quickstart](../first-client.md). Use its Java 21 configuration for a first build.
 
 ## Maven
 
-Maven allows only one parent. This client module must inherit the codegen parent, so it cannot also
-inherit a corporate parent or `spring-boot-starter-parent`. A separate client module can use this
-parent while sibling applications keep theirs; aggregation does not require parent inheritance.
-Use a framework dependency BOM in that client module when needed. The platform BOM supplies dependency
-alignment, **not** template preparation, generation or normalization. No separately packaged,
-parent-free Maven lifecycle is currently documented or verified; do not replace the parent with a BOM
-and expect equivalent generation.
-
-Inherit the parent:
+In the client library POM, set the codegen parent to manage the build and generation lifecycle.
+The module packages the compiled client as a JAR.
 
 ```xml
 <parent>
@@ -71,7 +42,7 @@ Inherit the parent:
 </parent>
 ```
 
-Declare the official generator in `<build><plugins>`:
+Add the official generator under `<build><plugins>`.
 
 ```xml
 <plugin>
@@ -89,8 +60,8 @@ Declare the official generator in `<build><plugins>`:
         <modelPackage>com.example.client.generated.model</modelPackage>
         <invokerPackage>com.example.client.generated.invoker</invokerPackage>
         <configOptions>
-          <useSpringBoot3>true</useSpringBoot3>
-          <serializationLibrary>jackson</serializationLibrary>
+          <useSpringBoot4>true</useSpringBoot4>
+          <useJackson3>true</useJackson3>
           <openApiNullable>false</openApiNullable>
         </configOptions>
       </configuration>
@@ -99,22 +70,14 @@ Declare the official generator in `<build><plugins>`:
 </plugin>
 ```
 
-The parent prepares upstream templates and the wrapper overlay, registers sources, and normalizes
-generated Java. Its `openapi-generator.version` keeps the official plugin, `openapi-generator-core`,
-`openapi-generator` and upstream `Java/model.mustache` extraction aligned. Change that property rather
-than independently versioning these pieces; the platform bill of materials (BOM) does not manage them.
-
-With [client dependencies](#add-the-client-dependencies) in place, run `mvn clean verify`.
-Default generated sources are under `target/generated-sources/openapi/src/gen/java`.
-For lifecycle details and multiple outputs, see the [Maven parent](https://github.com/blueprint-platform/openapi-generics/blob/main/openapi-generics-java-codegen-parent/README.md)
-and [multi-spec example](https://github.com/blueprint-platform/openapi-generics/blob/main/samples/generation-coverage/multi-spec-maven-client/README.md).
+The parent manages the official plugin and its matching generator and templates. To select another
+supported generator version, set `openapi-generator.version` in this module. Add the
+[client dependencies](#add-the-client-dependencies) and run `mvn clean verify` in the client library.
 
 ## Gradle
 
-Use a wrapper for your [selected Gradle version](../compatibility.md#current-references-and-integration-edges).
-Configure plugin repositories in `settings.gradle.kts` as shown in the
-[standalone example](https://github.com/blueprint-platform/openapi-generics/blob/main/openapi-generics-gradle-plugin/README.md#standalone-consumer-example).
-Apply both plugins in `build.gradle.kts`:
+Apply both plugins in the client library. Plugin IDs resolve through the Gradle Plugin Portal.
+Project dependencies resolve through Maven Central.
 
 ```kotlin
 plugins {
@@ -122,6 +85,7 @@ plugins {
     id("org.openapi.generator") version "7.28.0"
     id("io.github.blueprint-platform.openapi-generics") version "1.3.0"
 }
+
 repositories { mavenCentral() }
 
 openApiGenerate {
@@ -136,156 +100,52 @@ openApiGenerate {
         "sourceFolder" to "src/gen/java",
         "useSpringBoot4" to "true",
         "useJackson3" to "true",
-        "serializationLibrary" to "jackson",
         "openApiNullable" to "false"
     ))
 }
 ```
 
-With [client dependencies](#add-the-client-dependencies) in place, run
-`./gradlew build --configuration-cache`. With the Java plugin, selected `GenerateTask` outputs and
-effective `sourceFolder` are registered automatically; compilation depends on generation. Custom and
-multiple tasks get the same wiring, and non-selected tasks retain upstream behavior and consumer templates.
-
-The platform integrates through `withPlugin`, discovers templates from the **running official plugin
-classloader**, and provisions matching platform codegen. It does not apply/replace the official plugin
-or resolve a second upstream template runtime. Effective upstream `configFile`/option precedence is
-respected, and normalization runs before generation output snapshots; no consumer Spotless plugin is needed.
-
-See the [complete Gradle consumer build](https://github.com/blueprint-platform/openapi-generics/blob/main/openapi-generics-gradle-plugin/README.md#standalone-consumer-example)
-for settings/dependencies and [custom task configuration](https://github.com/blueprint-platform/openapi-generics/blob/main/openapi-generics-gradle-plugin/README.md#configuration-and-generated-source-wiring).
+Add the [client dependencies](#add-the-client-dependencies) and run
+`./gradlew build --configuration-cache`. The Java plugin integration compiles the selected
+generation task’s output automatically. The canonical stack uses a named generation task for its
+customer API. [Canonical Gradle client build](https://github.com/blueprint-platform/openapi-generics/blob/main/samples/gradle/customer-service/client/build.gradle.kts)
 
 ## Add the client dependencies
 
-For either build tool, add the Java dependencies that supply the types used by the generated bindings.
-The Maven codegen parent supplies the shared `ServiceResponse` and `Page` types. Gradle consumers
-declare the shared contract at the same version as the platform plugin. Add any application-owned
-envelope or container referenced by the spec, and any DTO contracts required by BYOC or your adapter.
+Add the Java contracts used by the generated source and the adapter API. The Maven codegen parent supplies
+`openapi-generics-contract`. In Gradle, declare it with `api` at the same version as the platform
+plugin. Give any application-owned contracts exposed by the adapter Maven compile scope or Gradle
+`api` scope.
 
-The Maven example uses **Boot 3.5 RestClient / Jackson 2**; the Gradle reference uses
-**Boot 4 RestClient / Jackson 3**. Match dependencies to the selected generation profile.
-Both Maven and Gradle support the [documented Spring Boot compatibility range](../compatibility.md).
-These are representative verified examples, not build-tool-specific support limits or platform-wide
-dependency requirements.
+In the canonical stacks, the client library compiles against the application’s framework. Import
+the corresponding Spring Boot BOM in the client library and scope the RestClient starter and Jakarta
+annotations for compilation.
 
-<details markdown="1">
-<summary>Maven dependencies — standalone Boot 3.5 / Jackson 2 generated client</summary>
+| Dependency or version management | Maven | Gradle |
+| --- | --- | --- |
+| Boot BOM in the library | Import in `dependencyManagement` | `compileOnly(platform(...))` |
+| `spring-boot-starter-restclient` and `jakarta.annotation-api` in the library | `provided` | `compileOnly` |
 
-```xml
-<dependencyManagement>
-  <dependencies>
-    <dependency>
-      <groupId>org.springframework.boot</groupId>
-      <artifactId>spring-boot-dependencies</artifactId>
-      <version>3.5.16</version>
-      <type>pom</type>
-      <scope>import</scope>
-    </dependency>
-  </dependencies>
-</dependencyManagement>
-<dependencies>
-  <dependency>
-    <groupId>org.springframework</groupId>
-    <artifactId>spring-web</artifactId>
-  </dependency>
-  <dependency>
-    <groupId>com.fasterxml.jackson.core</groupId>
-    <artifactId>jackson-databind</artifactId>
-  </dependency>
-  <dependency>
-    <groupId>com.fasterxml.jackson.datatype</groupId>
-    <artifactId>jackson-datatype-jsr310</artifactId>
-  </dependency>
-  <dependency>
-    <groupId>jakarta.annotation</groupId>
-    <artifactId>jakarta.annotation-api</artifactId>
-  </dependency>
-</dependencies>
-```
-
-The standalone client declares its framework dependencies with Maven's default `compile` scope,
-which makes them available transitively on downstream compile and runtime classpaths. The imported
-Boot BOM manages versions in this client POM. It adds no libraries by itself, and the consuming
-application configures its own dependency management. [Maven scopes and dependency management](https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html#dependency-scope)
-
-The canonical Spring Boot 3 and 4 Maven adapters use `provided` for app-supplied framework
-dependencies. These are available to the adapter at compile and test time and stay out of its
-transitive dependency graph. The consumer gets its
-framework dependencies from its own Boot starters and version management from its Boot parent.
-A consumer calling the generated API directly also needs the framework types used in those
-signatures on its compile classpath. Shared contracts stay in `compile`, as does `httpclient5`
-because the Maven adapter constructs and configures that transport.
-[Boot 3 client POM](https://github.com/blueprint-platform/openapi-generics/blob/main/samples/spring-boot-3/customer-service-client/pom.xml) ·
-[Boot 4 client POM](https://github.com/blueprint-platform/openapi-generics/blob/main/samples/spring-boot-4/customer-service-client/pom.xml)
-
-</details>
-
-<details markdown="1">
-<summary>Gradle dependencies — Boot 4 / Jackson 3 behind a shared-contract adapter</summary>
-
-```kotlin
-dependencies {
-    compileOnly(platform("org.springframework.boot:spring-boot-dependencies:4.2.0"))
-    api("io.github.blueprint-platform:openapi-generics-contract:1.3.0")
-    compileOnly("org.springframework.boot:spring-boot-starter-restclient")
-    compileOnly("jakarta.annotation:jakarta.annotation-api")
-}
-```
-
-In the Spring Boot application that consumes the adapter, declare the application dependencies.
-
-```kotlin
-dependencies {
-    implementation(platform("org.springframework.boot:spring-boot-dependencies:4.2.0"))
-    implementation(project(":client"))
-    implementation("org.springframework.boot:spring-boot-starter-web")
-    implementation("org.springframework.boot:spring-boot-starter-restclient")
-}
-```
-
-</details>
-
-For the complete Boot 4/Jackson 3 application boundary and runtime verification,
-see the [canonical Gradle stack](https://github.com/blueprint-platform/openapi-generics/blob/main/samples/gradle/customer-service/README.md).
+Use a regular runtime-capable dependency for transport components the adapter itself owns. For
+example, the Maven adapter configures Apache HttpClient and declares `httpclient5` at compile scope.
+[Canonical Maven library POM](https://github.com/blueprint-platform/openapi-generics/blob/main/samples/spring-boot-4/customer-service-client/pom.xml) ·
+[Canonical Gradle library build](https://github.com/blueprint-platform/openapi-generics/blob/main/samples/gradle/customer-service/client/build.gradle.kts)
 
 ### Gradle dependency exposure and runtime ownership
 
-Choose scopes based on the library's public signatures and which project supplies the runtime.
-Keep shared contracts in `api` when the library returns them to callers.
-In the canonical Spring Boot samples, the application owns framework version management and
-provides the Spring and Jackson runtime. The adapter uses the application's Spring context and
-Boot-configured HTTP client builder and mapper.
-
-| Library boundary | Library supplies the framework runtime | Application supplies the framework runtime |
-| --- | --- | --- |
-| Shared-contract adapter | `implementation` | `compileOnly` |
-| Generated API and invoker exposed directly | `api` | `compileOnlyApi` |
-
-The generated RestClient API exposes Spring types such as `ResponseEntity`. Its invoker also exposes
-`RestClient` and Jackson 3's `JsonMapper`. These signatures matter when downstream code uses the
-generated API and invoker directly. [Gradle Java Library scopes](https://docs.gradle.org/current/userguide/java_library_plugin.html#sec:java_library_configurations)
-
-When the library supplies the framework, place its BOM in `implementation(platform(...))` for the
-adapter or `api(platform(...))` when exposing versionless API dependencies. The latter shares
-constraints on both downstream classpaths.
-
-When the application supplies the framework, the library can use `compileOnly(platform(...))` for
-its own compilation. The application declares compatible runtime dependencies and supplies a BOM or
-explicit versions to resolve them. If it also consumes versionless `compileOnlyApi` dependencies,
-it needs matching versions or constraints on its compile classpath. The library can share compile
-constraints with `compileOnlyApi(platform(...))`. Use `implementation` for a library-owned transport
-whose types stay internal, and make its version resolvable on the runtime classpath.
-[Gradle BOMs](https://docs.gradle.org/current/userguide/platforms.html)
+If the adapter exposes generated signatures containing Spring or Jackson types and the app supplies
+those libraries at runtime, use `compileOnlyApi` for those types. Make their versions resolvable on
+the app’s compile classpath through its Boot BOM or matching constraints. A standalone library that
+supplies its own framework runtime uses `implementation` for internal types and `api` for types in
+public signatures. [Gradle Java Library scopes](https://docs.gradle.org/current/userguide/java_library_plugin.html#sec:java_library_configurations)
 
 ## Envelope and container identity come from the producer
 
-**BYOE (Bring Your Own Envelope) is an envelope ownership choice**, configured on the [producer](server-side-adoption.md#choose-the-envelope).
-For metadata `x-api-wrapper-type: com.example.contract.ApiResponse`, codegen reconstructs
-`extends ApiResponse<Page<CustomerDto>>`; do not repeat an envelope setting on the client.
-
-The same applies to registered application containers: `x-data-container-type` and item metadata select
-the shared Java type. An `ApiResponse<Window<CustomerDto>>` binding requires those envelope/container
-classes on the client classpath, not another client-side container registry.
+The spec identifies the Java envelope and any shared container. For example, the platform page
+metadata generates a wrapper that extends `ServiceResponse<Page<CustomerDto>>`. If the producer
+uses an [application envelope](server-side-adoption.md#choose-the-envelope) or a
+[registered container](server-side-adoption.md#register-an-application-container), add the
+corresponding shared Java dependency to the client library.
 
 ## Optional: reuse existing DTOs with BYOC
 
@@ -293,7 +153,7 @@ If a DTO already belongs to a shared Java module, map its OpenAPI schema name to
 the actual shared dependency. This suppresses duplicate model generation and imports the shared type
 into reconstructed wrappers. Without a mapping, ordinary DTO generation remains upstream-owned.
 
-Maven, inside the generator execution's `<configuration>`:
+In Maven, add the mapping inside the generator execution’s `<configuration>`.
 
 ```xml
 <additionalProperties>
@@ -301,7 +161,7 @@ Maven, inside the generator execution's `<configuration>`:
 </additionalProperties>
 ```
 
-Gradle, inside the selected `GenerateTask`:
+In Gradle, add the same mapping inside the generation task.
 
 ```kotlin
 additionalProperties.put(
@@ -310,45 +170,34 @@ additionalProperties.put(
 )
 ```
 
-The key is `openapi-generics.response-contract.<OpenAPI model name>`. A mapping does not provide the
-classpath dependency and does not identify the envelope. BYOC and BYOE are independent choices.
+Use the OpenAPI schema name in the key. Add the shared DTO dependency to the client library.
 
 ## Keep generated types behind the client boundary
 
-Follow the same layering for Maven and Gradle:
+Expose an adapter operation that returns a stable type such as
+`ServiceResponse<Page<CustomerDto>>`. Keep the generated API, invoker and concrete wrappers in the
+client library. Map generated DTOs to application types in the adapter, or use BYOC when a shared
+DTO already defines the contract.
 
-```text
-Application controller → service → remote-client interface
-  → client library adapter → generated API/invoker → HTTP producer
-```
+## Use the library in the consumer application
 
-Expose a stable adapter API with shared contract types such as `ServiceResponse<Page<CustomerDto>>`.
-Keep concrete generated wrappers and API/invoker setup inside the client module. If an ordinary
-generated DTO should not cross that API, map it to an application-owned type there; BYOC can avoid
-that translation when an existing shared DTO is already the right contract.
+Add the client JAR as a compile dependency in Maven or an `implementation` dependency in Gradle.
+The canonical Gradle application uses `implementation(project(":client"))` because the library is
+in the same build. Use the published library coordinates when the JAR comes from an artifact repository.
 
-See the [Maven client adapter](https://github.com/blueprint-platform/openapi-generics/blob/main/samples/spring-boot-4/customer-service-client/README.md) and
-[canonical Gradle web stack](https://github.com/blueprint-platform/openapi-generics/blob/main/samples/gradle/customer-service/README.md). Generated wrapper
-inheritance enables transport/deserialization; it does not make generated source the contract owner.
+Declare `spring-boot-starter-restclient` in the application and manage its version through the
+application’s Boot parent or BOM. Configure the producer URL and call the adapter from the
+application’s service layer.
+[Canonical Maven application POM](https://github.com/blueprint-platform/openapi-generics/blob/main/samples/spring-boot-4/customer-service-consumer/pom.xml) ·
+[Canonical Gradle application build](https://github.com/blueprint-platform/openapi-generics/blob/main/samples/gradle/customer-service/consumer/build.gradle.kts)
 
 ## Verify the result
 
-Check that wrappers extend the intended envelope and generic container, shared infrastructure/BYOC
-models are not duplicated, and generated sources compile against the declared shared types. Run
-application tests for actual HTTP/deserialization claims; successful generation or fixture-based
-plugin tests alone do not establish runtime interoperability. See [verification layers](../compatibility.md#verification-evidence).
+Compile the client library and check that the wrapper extends the expected envelope with the
+expected payload. For BYOC, check that the generated code uses the shared DTO. Run an application
+test that calls the producer over HTTP and verifies deserialization. The
+[canonical Maven stack](https://github.com/blueprint-platform/openapi-generics/tree/main/samples/spring-boot-4)
+and [canonical Gradle stack](https://github.com/blueprint-platform/openapi-generics/blob/main/samples/gradle/customer-service/README.md)
+show this boundary end to end.
 
-Invalid wrapper metadata and required template patch drift fail explicitly. Do not work around these
-failures by inventing envelope/container identity or hand-editing generated source.
-
-For build failures, use the [troubleshooting table](troubleshooting.md).
-
-## Compare with stock generation
-
-For Maven, `openapi.generics.skip=true` skips platform extraction/patch/overlay **and normalization**;
-it does not change the generator name. A stock comparison also requires `generatorName=java`.
-For Gradle, select upstream `java` on the task; Maven's skip property is not a Gradle opt-out API.
-Normal upstream choices and template settings on non-selected Gradle tasks remain consumer-owned.
-
-[Server adoption](server-side-adoption.md) · [Compatibility](../compatibility.md) ·
-[Architecture](../architecture/architecture.md)
+[Troubleshooting](troubleshooting.md) · [Compatibility](../compatibility.md)

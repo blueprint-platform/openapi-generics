@@ -1,13 +1,12 @@
 # OpenAPI Generics Gradle Plugin
 
-Generate Java clients that preserve shared Java envelope and container contracts. The plugin connects the official OpenAPI Generator Gradle plugin to the shared `java-generics-contract` specialization; it manages the reconstruction build lifecycle, while ordinary API/model/authentication/transport generation remains upstream-owned.
+Apply this plugin alongside the official OpenAPI Generator plugin in the Gradle client library.
+The library generates and compiles the bindings into a JAR. The consumer application uses that JAR
+as a dependency. The canonical stack exposes a shared-contract adapter and keeps the generated API
+and invoker in the library. [Canonical web stack](../samples/gradle/customer-service/README.md)
 
-For a response such as `ServiceResponse<Page<CustomerDto>>`, the client binds a generated subclass to
-the shared generic contract. The [canonical web stack](../samples/gradle/customer-service/README.md)
-keeps the generated API, invoker and wrappers behind a shared-contract adapter.
-Ordinary DTO/API/transport generation stays upstream-owned; DTO reuse through BYOC (Bring Your Own Contract) is optional.
-
-The standalone consumer example uses platform **1.3.0**. Configure Gradle Plugin Portal for plugin ID resolution and Maven Central for the matching codegen/contract dependencies.
+The standalone example uses platform **1.3.0**. Resolve plugin IDs through the Gradle Plugin Portal
+and library dependencies through Maven Central.
 
 ## Prerequisites and version roles
 

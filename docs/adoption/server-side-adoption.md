@@ -8,45 +8,20 @@ has_toc: false
 
 # Server-side adoption
 
-**Keep your controller contract; publish the Java identity needed by generated clients.**
-The starter participates when Springdoc produces OpenAPI, leaving normal request handling and
-serialization with Spring MVC and your application.
-
-## What changes in the output?
-
-Your endpoint still returns:
-
-```java
-ResponseEntity<ServiceResponse<Page<CustomerDto>>> getCustomers() { ... }
-```
-
-Its projected wrapper schema carries:
-
-```yaml
-x-api-wrapper: true
-x-api-wrapper-type: io.github.blueprintplatform.openapi.generics.contract.envelope.ServiceResponse
-x-api-wrapper-datatype: PageCustomerDto
-x-data-container: Page
-x-data-container-type: io.github.blueprintplatform.openapi.generics.contract.paging.Page
-x-data-item: CustomerDto
-```
-
-The [Java client generator](client-side-adoption.md) can then emit:
-
-```java
-public class ServiceResponsePageCustomerDto
-    extends ServiceResponse<Page<CustomerDto>> {}
-```
-
-The Java contracts own behavior and fields. OpenAPI is their projection and the protocol between
-producer and client reconstruction; the generated subclass binds a concrete transport response.
-
-[Dependencies](#add-the-projection-dependencies) · [Envelope choice](#choose-the-envelope) ·
-[Containers](#register-an-application-container) · [Verification](#check-the-projected-document)
+The producer is the Spring MVC application that owns the HTTP API and publishes its OpenAPI
+document. The server starter adds Java envelope and container identities to the Springdoc output.
+The [client library build](client-side-adoption.md) uses that document to generate and package the
+Java client. Your producer keeps its application build and framework version management.
 
 ## Add the projection dependencies
 
-In an existing supported Spring MVC application, add:
+Add the starter and Springdoc to your existing Spring MVC application. The Maven example follows
+the Boot 4.1 producer and the Gradle example follows the Boot 4.2 producer. Both use the released
+platform version 1.3.0. [Supported Spring Boot and Springdoc combinations](../compatibility.md#current-references-and-integration-edges)
+
+### Maven
+
+Add these entries under `dependencies` in the producer POM.
 
 ```xml
 <dependency>
@@ -57,33 +32,32 @@ In an existing supported Spring MVC application, add:
 <dependency>
   <groupId>org.springdoc</groupId>
   <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
-  <version>2.10.0</version>
+  <version>3.2.0</version>
 </dependency>
 ```
 
-The Springdoc pin above is the **Boot 3.5** reference. The Maven Boot 4.1 stack uses
-Springdoc **3.2.0** and the canonical Gradle Boot 4.2 stack uses **3.2.1**. See [verified combinations](../compatibility.md#current-references-and-integration-edges).
+[Canonical Maven producer POM](https://github.com/blueprint-platform/openapi-generics/blob/main/samples/spring-boot-4/customer-service/pom.xml)
 
-Springdoc 3.2.1 uses Swagger Core 3 and Jackson 3 for OpenAPI projection. If your Boot 4 application
-declares Swagger artifacts directly, use `swagger-annotations`, `swagger-models`, and `swagger-core`
-in place of their `-jakarta` variants. If you customize the Swagger mapper, migrate to
-`ObjectMapperFactory.addCustomizer`. Springdoc supplies these dependencies transitively for the
-standard starter setup. [Springdoc 3.2.1 upgrade notes](https://github.com/springdoc/springdoc-openapi/releases/tag/v3.2.1)
-Your application chooses its framework versions within the
-[compatibility policy](../compatibility.md#supported-lines); the starter does not select a UI/runtime
-for you. The platform dependency example uses **1.3.0**.
+### Gradle
 
-For a Gradle producer, declare both dependencies in `dependencies` with `implementation`.
-See the [Boot 4 Gradle producer](https://github.com/blueprint-platform/openapi-generics/blob/main/samples/gradle/customer-service/producer/build.gradle.kts)
-for the equivalent dependency layout and the Boot 4 Springdoc selection.
+Add these entries to the producer’s `build.gradle.kts`.
 
-Keep supported controller methods unchanged. No OpenAPI Generics-specific controller annotation or
-runtime response adapter is needed. `ServiceResponse<T>` is the default envelope and needs no setting.
+```kotlin
+dependencies {
+    implementation("io.github.blueprint-platform:openapi-generics-server-starter:1.3.0")
+    implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.1")
+}
+```
+
+[Canonical Gradle producer build](https://github.com/blueprint-platform/openapi-generics/blob/main/samples/gradle/customer-service/producer/build.gradle.kts)
 
 ## Choose the envelope
 
-**BYOE — Bring Your Own Envelope** keeps an application-owned generic envelope authoritative instead
-of requiring adoption of the platform's `ServiceResponse<T>`:
+Use `ServiceResponse<T>` as the default envelope with no extra configuration. An endpoint can
+return `ResponseEntity<ServiceResponse<Page<CustomerDto>>>` using its normal Spring MVC mapping.
+
+To use an application-owned envelope (BYOE, Bring Your Own Envelope), configure its Java class in
+the producer’s application configuration.
 
 ```yaml
 openapi-generics:
@@ -91,22 +65,11 @@ openapi-generics:
     type: com.example.contract.ApiResponse
 ```
 
-For an endpoint returning `ApiResponse<Page<CustomerDto>>`, the producer emits the fully qualified Java class name (FQCN) of the envelope in
-`x-api-wrapper-type`. The client derives `extends ApiResponse<Page<CustomerDto>>` from it and needs
-**no duplicate envelope configuration**. Supply the shared envelope dependency to the client.
-
-The envelope must be a concrete class with exactly one type parameter and one direct payload field
-of that parameter's type. Record envelopes, multiple type parameters and nested payload slots are
-unsupported. Define `T data`, then use `ApiResponse<List<CustomerDto>>` at the endpoint; do not define
-a payload slot such as `List<T> data` inside the envelope itself.
-
-The generated Java wrapper extends the envelope and declares no constructor. For client
-reconstruction, use a subclassable envelope with a no-argument constructor accessible to the
-generated subclass, such as a public or protected constructor. The client must be able to
-deserialize the inherited properties with its chosen serialization configuration.
-
-BYOC (Bring Your Own Contract) is a separate, optional [client-side DTO mapping](client-side-adoption.md#optional-reuse-existing-dtos-with-byoc).
-It does not establish producer envelope identity.
+The envelope must be a concrete, subclassable class with one generic parameter and one direct
+payload field of that type, such as `T data`. Put collections in the endpoint’s type argument, for
+example `ApiResponse<List<CustomerDto>>`. Give the generated subclass access to a no-argument
+constructor and ensure your client can deserialize the inherited properties. Publish the envelope
+as a shared Java dependency for the client library.
 
 ## Supported response shapes
 
@@ -117,19 +80,17 @@ It does not establish producer envelope identity.
 | Shared platform page | `ServiceResponse<Page<CustomerDto>>` |
 | Registered application container | `ServiceResponse<Window<CustomerDto>>` |
 
-BYOE supports the same payload shapes. Platform `Page<T>` is the shared Java contract, not Spring
-Data's `Page<T>`. Supported MVC wrappers such as `ResponseEntity`, `CompletionStage`/`Future`,
-`DeferredResult` and `WebAsyncTask` are unwrapped during introspection. Enum payloads should use
-`@Schema(enumAsRef = true)`.
+BYOE supports the same payload shapes. Use `Page<T>` from the platform contract module. Spring MVC
+methods can wrap these responses in `ResponseEntity`, `CompletionStage`/`Future`, `DeferredResult`
+or `WebAsyncTask`. Use `@Schema(enumAsRef = true)` for enum payloads.
 
-Component schema names must match the resolved Java simple type names; custom names such as
-`@Schema(name = "...")` are outside scope. See the [full shape boundaries](../compatibility.md#contract-scope)
+Keep component schema names aligned with the Java simple type names. See the [full shape boundaries](../compatibility.md#contract-scope)
 for the limits on nested generic graphs and non-MVC integrations.
 
 ## Register an application container
 
-To project `ServiceResponse<Window<CustomerDto>>` or `ApiResponse<Window<CustomerDto>>`, register the
-container type and its item collection property:
+For `ServiceResponse<Window<CustomerDto>>` or `ApiResponse<Window<CustomerDto>>`, register the
+container type and its item collection property.
 
 ```yaml
 openapi-generics:
@@ -139,17 +100,12 @@ openapi-generics:
 ```
 
 The type must be a concrete class/record with one type parameter and a declared `List<T>` or `Set<T>`
-item property using that parameter directly. Unregistered, inherited or nested generic item structures
-are not inferred. Make this shared container type available on the generated client's classpath.
-
-Container registration is independent of envelope selection. Metadata preserves the container FQCN
-and item type, so reconstruction uses the same path as built-in containers rather than special-casing
-`Window` or `Page`.
+item property using that parameter directly. Add the shared container artifact to the client library.
 
 ## Check the projected document
 
-Start the producer and inspect `/v3/api-docs` or `/v3/api-docs.yaml`. Check the wrapper schema for the
-endpoint you intend to generate; successful application startup alone does not establish shape coverage.
+Start the producer and open `/v3/api-docs` or `/v3/api-docs.yaml`. Follow the target operation’s
+response schema reference and check the wrapper extensions.
 
 | Metadata | Check |
 | --- | --- |
@@ -161,19 +117,10 @@ endpoint you intend to generate; successful application startup alone does not e
 | `x-data-item` | Concrete container item type, e.g. `CustomerDto` |
 | `x-ignore-model` | Retains a schema while suppressing duplicate Java model generation |
 
-Container name/type/item metadata travel together; direct payloads need no container trio.
-`x-envelope-import`, `x-envelope-type` and `x-extra-imports` are derived codegen metadata, not producer inputs.
-Other OpenAPI tooling can ignore the vendor extensions and still consume the document.
+Check all three container fields when the response uses a container. A direct payload uses the
+wrapper fields on their own. Save the verified document as input to client generation and review
+the spec diff whenever the HTTP contract changes.
+[Canonical type and envelope examples](https://github.com/blueprint-platform/openapi-generics/blob/main/samples/type-coverage/README.md)
 
-Configured envelope/container invariants and projected contract inconsistencies fail explicitly through
-the server's configuration, descriptor, projection or contract-validation exceptions. Some unresolved
-introspection paths intentionally skip projection; check that the expected wrapper metadata is present.
-These checks belong to contract publication, not ordinary HTTP request processing.
-
-For maintained evidence, see [type/BYOE coverage](https://github.com/blueprint-platform/openapi-generics/blob/main/samples/type-coverage/README.md) and the
-[canonical web stack](https://github.com/blueprint-platform/openapi-generics/blob/main/samples/gradle/customer-service/README.md). Review snapshot differences
-before accepting producer contract changes; generated Java compilation and runtime HTTP behavior
-are separate verification layers.
-
-Next: [Maven or Gradle client adoption](client-side-adoption.md) ·
+[Maven or Gradle client adoption](client-side-adoption.md) ·
 [Compatibility reference](../compatibility.md) · [Architecture](../architecture/architecture.md)

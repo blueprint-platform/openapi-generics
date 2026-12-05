@@ -1,8 +1,9 @@
 # openapi-generics-java-codegen-parent
 
-Use this Maven parent to generate and compile a contract-aware Java client without assembling the
-platform template lifecycle yourself. You still configure the official OpenAPI Generator (OAG) execution and choose its
-spec, library, packages and normal options. [Complete Maven adoption →](../docs/adoption/client-side-adoption.md#maven)
+Use this parent in the Maven client library that generates Java bindings from an OpenAPI document
+and packages them in a JAR. Configure the official OpenAPI Generator execution in that library.
+The consumer application declares the resulting JAR as a dependency.
+[Complete Maven adoption](../docs/adoption/client-side-adoption.md#maven)
 
 ```xml
 <parent>
@@ -13,18 +14,9 @@ spec, library, packages and normal options. [Complete Maven adoption →](../doc
 </parent>
 ```
 
-In the official generator execution, select `java-generics-contract` and declare the shared-contract
-and selected client-library dependencies. Run `mvn clean verify`.
-
-## Existing corporate or Spring Boot parent
-
-Maven allows only one parent. This client module must inherit the codegen parent, so it cannot also
-inherit a corporate parent or `spring-boot-starter-parent`. A separate client module can use this
-parent while sibling applications keep theirs; aggregation does not require parent inheritance.
-Use a framework dependency BOM in that client module when needed. The platform BOM supplies dependency
-alignment, **not** template preparation, generation or normalization. No separately packaged,
-parent-free Maven lifecycle is currently documented or verified; do not replace the parent with a BOM
-and expect equivalent generation.
+In the official generator execution, select `java-generics-contract`. The parent supplies the
+platform contract dependency. Add dependencies for your chosen client library and any
+application-owned types, then run `mvn clean verify`.
 
 ## What the parent wires
 

@@ -52,10 +52,9 @@ cd maven
 On Windows, run `.\mvnw.cmd clean verify` from `quickstart/maven/`.
 
 The [complete POM](https://github.com/blueprint-platform/openapi-generics/blob/main/quickstart/maven/pom.xml)
-inherits the shared contract from the public codegen parent and declares the generator execution and
-Boot-managed `spring-boot-starter-restclient`. Maven Central is Maven's default repository. If your
-organization requires a corporate parent, read the
-[parent decision](adoption/client-side-adoption.md#maven) before adapting it.
+uses the codegen parent to build the client JAR and declares the generator execution and
+Boot-managed `spring-boot-starter-restclient`. For a separate application that uses the JAR,
+follow the [client adoption guide](adoption/client-side-adoption.md).
 
 Expected wrapper:
 `maven/target/generated-sources/openapi/src/gen/java/example/generated/model/ServiceResponseGreeting.java`.

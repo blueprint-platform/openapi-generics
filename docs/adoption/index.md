@@ -9,8 +9,10 @@ permalink: /adoption/
 
 # Adoption guides
 
-Choose the task, then follow its build/configuration path. Envelope ownership is selected on the producer; optional DTO reuse is configured on the client.
+The producer publishes the OpenAPI document. The client library generates Java bindings from
+that document and packages them in a JAR. The consumer application uses the JAR as a dependency
+and manages its own framework runtime.
 
-- [Server-Side Adoption](server-side-adoption.md)
-- [Client-Side Adoption](client-side-adoption.md) — Maven/Gradle setup, envelope reconstruction and optional DTO reuse
-- [Gradle Plugin](https://github.com/blueprint-platform/openapi-generics/blob/main/openapi-generics-gradle-plugin/README.md) — standalone plugin consumer example, generated-source wiring and version boundaries
+- [Server-side adoption](server-side-adoption.md) — publish the API and preserve Java response identities.
+- [Client-side adoption](client-side-adoption.md) — build and use the client library with Maven or Gradle.
+- [Troubleshooting](troubleshooting.md) — diagnose projection, generation and compilation failures.

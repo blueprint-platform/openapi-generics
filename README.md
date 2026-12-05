@@ -89,13 +89,12 @@ needs no envelope configuration. [Server setup →](docs/adoption/server-side-ad
 
 | Maven | Gradle |
 | --- | --- |
-| Use the Maven codegen parent with your official generator execution. | Apply the official OpenAPI Generator plugin together with the platform Gradle plugin. |
+| Inherit the codegen parent and configure the official generator in the client library POM. | Apply the official OpenAPI Generator and platform plugins in the client library. |
 | **[Maven setup →](docs/adoption/client-side-adoption.md#maven)** | **[Gradle setup →](docs/adoption/client-side-adoption.md#gradle)** |
 
-Both select `java-generics-contract` and use the same Java reconstruction semantics. You choose the
-upstream generator version, spec, library, packages and ordinary options, and supply shared-contract
-and client-library dependencies. The integrations prepare templates and wire generated Java into compilation;
-see each guide for its lifecycle and source-layout details.
+Both builds use `java-generics-contract` to compile a Java client and package it in a JAR. Choose
+the generator version, spec, library and packages in the client build. The consumer application
+uses the JAR as a dependency and manages its own framework runtime.
 
 ## Follow a complete application
 
