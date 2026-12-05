@@ -67,19 +67,10 @@ The consumer-selected `openapi-generator.version` stays aligned across the offic
 
 ## Client libraries and samples
 
-- Canonical adapters expose stable Java contracts and contain generated transport details. Export shared
-  types used in public signatures (Maven compile scope or Gradle `api`). Canonical Boot applications
-  supply their framework runtime and version management. Adapters compile against it with Maven
-  `provided` or Gradle `compileOnly`, using local BOM constraints as needed. Declare adapter-owned
-  runtime dependencies where the adapter configures them, such as Apache HttpClient in the Maven samples.
-- If a Gradle library exposes generated signatures with application-supplied framework types, use
-  `compileOnlyApi` for those types and ensure the downstream compile classpath can resolve versions.
-  Match BOM scope to the classpath that needs the constraints. See the
-  [dependency ownership guide](docs/adoption/client-side-adoption.md#gradle-dependency-exposure-and-runtime-ownership).
-- [Application stacks and focused harnesses](samples/README.md) serve different purposes. Application
-  stacks show adoption boundaries. Harnesses isolate shape, generation or HTTP interoperability and may
-  use generated types directly. The [public quickstart](quickstart/README.md) verifies first-client
-  generation and compilation with released artifacts and public repositories.
+- The API producer publishes the OpenAPI specification. The client library build generates and packages the Java client. Consuming applications use the resulting library as a regular dependency. The Maven codegen parent and Gradle plugin govern the client library build lifecycle.
+- Canonical adapters expose stable Java contracts and contain generated transport details. Export shared types used in public signatures (Maven compile scope or Gradle `api`). Canonical Boot applications supply their framework runtime and version management. Adapters compile against it with Maven `provided` or Gradle `compileOnly`, using local BOM constraints as needed. Declare adapter-owned runtime dependencies where the adapter configures them, such as Apache HttpClient in the Maven samples.
+- If a Gradle library exposes generated signatures with application-supplied framework types, use `compileOnlyApi` for those types and ensure the downstream compile classpath can resolve versions. Match BOM scope to the classpath that needs the constraints. See the [dependency ownership guide](docs/adoption/client-side-adoption.md#gradle-dependency-exposure-and-runtime-ownership).
+- [Application stacks and focused harnesses](samples/README.md) serve different purposes. Application stacks show adoption boundaries. Harnesses isolate shape, generation or HTTP interoperability and may use generated types directly. The [public quickstart](quickstart/README.md) verifies first-client generation and compilation with released artifacts and public repositories.
 
 ## Projection protocol and supported shapes
 
