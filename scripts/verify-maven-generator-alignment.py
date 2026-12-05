@@ -12,6 +12,7 @@ from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 NS = {"m": "http://maven.apache.org/POM/4.0.0"}
+MAVEN_VERSION_ELEMENT = "m:version"
 OAG_GROUP = "org.openapitools"
 GENERATOR = "openapi-generator"
 PLUGIN = f"{GENERATOR}-maven-plugin"
@@ -37,11 +38,11 @@ def verify_effective_pom(path, version):
 
     plugin = pom.find(f"./m:build/m:plugins/m:plugin[m:artifactId='{PLUGIN}']", NS)
     require(
-        plugin is not None and pom_value(plugin, "m:version") == version,
+        plugin is not None and pom_value(plugin, MAVEN_VERSION_ELEMENT) == version,
         "Wrong Maven plugin version",
     )
     dependencies = {
-        pom_value(dep, "m:artifactId"): pom_value(dep, "m:version")
+        pom_value(dep, "m:artifactId"): pom_value(dep, MAVEN_VERSION_ELEMENT)
         for dep in plugin.findall("m:dependencies/m:dependency", NS)
         if pom_value(dep, "m:groupId") == OAG_GROUP
     }
@@ -80,7 +81,7 @@ def main():
         raise SystemExit(f"Usage: {Path(__file__).name} MAVEN_LOCAL_REPOSITORY GENERATOR_VERSION")
     repository, version = Path(sys.argv[1]).resolve(), sys.argv[2]
     platform_pom = ET.parse(ROOT / "pom.xml").getroot()
-    platform = pom_value(platform_pom, "m:version")
+    platform = pom_value(platform_pom, MAVEN_VERSION_ELEMENT)
     reference = pom_value(platform_pom, "m:properties/m:openapi-generator.version")
     require(version != reference, "The consumer fixture must select a version different from the platform reference")
 
@@ -97,7 +98,7 @@ def main():
         pom_file = project / "pom.xml"
         pom = ET.parse(pom_file)
         parent = pom.find("m:parent", NS)
-        parent.find("m:version", NS).text = platform
+        parent.find(MAVEN_VERSION_ELEMENT, NS).text = platform
         pom.find("m:properties/m:openapi-generator.version", NS).text = version
         ET.register_namespace("", NS["m"])
         pom.write(pom_file, encoding="utf-8", xml_declaration=True)
