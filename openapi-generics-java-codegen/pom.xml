@@ -20,7 +20,6 @@
         Provides the java-generics-contract generator for contract-aligned wrapper generation.
         Not intended to be used directly as an application dependency.
     </description>
-    <url>https://github.com/blueprint-platform/openapi-generics</url>
 
     <licenses>
         <license>
@@ -36,30 +35,9 @@
         </license>
     </licenses>
 
-    <scm>
-        <url>https://github.com/blueprint-platform/openapi-generics</url>
-        <connection>scm:git:https://github.com/blueprint-platform/openapi-generics.git</connection>
-        <developerConnection>scm:git:ssh://git@github.com:blueprint-platform/openapi-generics.git</developerConnection>
-        <tag>HEAD</tag>
-    </scm>
-
     <properties>
-        <openapi-generator.version>7.28.0</openapi-generator.version>
         <slf4j-api.version>2.0.20</slf4j-api.version>
-        <junit.jupiter.version>5.14.5</junit.jupiter.version>
     </properties>
-
-    <dependencyManagement>
-        <dependencies>
-            <dependency>
-                <groupId>io.github.blueprint-platform</groupId>
-                <artifactId>openapi-generics-platform-bom</artifactId>
-                <version>${openapi-generics.version}</version>
-                <type>pom</type>
-                <scope>import</scope>
-            </dependency>
-        </dependencies>
-    </dependencyManagement>
 
     <dependencies>
 

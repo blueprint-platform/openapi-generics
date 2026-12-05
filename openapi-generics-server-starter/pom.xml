@@ -19,14 +19,6 @@
         Spring Boot starter for generics-aware OpenAPI projection.
         Provides contract-to-OpenAPI translation while preserving generic type semantics.
     </description>
-    <url>https://github.com/blueprint-platform/openapi-generics</url>
-
-    <scm>
-        <url>https://github.com/blueprint-platform/openapi-generics</url>
-        <connection>scm:git:https://github.com/blueprint-platform/openapi-generics.git</connection>
-        <developerConnection>scm:git:ssh://git@github.com:blueprint-platform/openapi-generics.git</developerConnection>
-        <tag>HEAD</tag>
-    </scm>
 
     <properties>
         <spring-boot.version>3.5.16</spring-boot.version>
@@ -68,13 +60,6 @@
         </dependency>
 
         <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-configuration-processor</artifactId>
-            <optional>true</optional>
-            <scope>provided</scope>
-        </dependency>
-
-        <dependency>
             <groupId>org.springdoc</groupId>
             <artifactId>springdoc-openapi-starter-common</artifactId>
             <optional>true</optional>
@@ -108,6 +93,14 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <annotationProcessorPaths>
+                        <path>
+                            <groupId>org.springframework.boot</groupId>
+                            <artifactId>spring-boot-configuration-processor</artifactId>
+                        </path>
+                    </annotationProcessorPaths>
+                </configuration>
             </plugin>
 
             <plugin>

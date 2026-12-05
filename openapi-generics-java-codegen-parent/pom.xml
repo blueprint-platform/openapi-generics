@@ -19,22 +19,8 @@
         Parent POM for contract-aware Java client generation.
         Orchestrates OpenAPI Generator template extraction, patching, overlay, execution, and generated source registration.
     </description>
-    <url>https://github.com/blueprint-platform/openapi-generics</url>
-
-    <scm>
-        <url>https://github.com/blueprint-platform/openapi-generics</url>
-        <connection>scm:git:https://github.com/blueprint-platform/openapi-generics.git</connection>
-        <developerConnection>scm:git:ssh://git@github.com:blueprint-platform/openapi-generics.git</developerConnection>
-        <tag>HEAD</tag>
-    </scm>
 
     <properties>
-        <openapi-generator.version>7.28.0</openapi-generator.version>
-        <maven.resources.plugin.version>3.5.0</maven.resources.plugin.version>
-        <maven-antrun-plugin.version>3.2.0</maven-antrun-plugin.version>
-        <build.helper.plugin.version>3.6.2</build.helper.plugin.version>
-        <spotless-maven-plugin.version>3.10.4</spotless-maven-plugin.version>
-
         <openapi.templates.effective>${project.build.directory}/effective-templates</openapi.templates.effective>
         <openapi.generator.output>${project.build.directory}/generated-sources/openapi</openapi.generator.output>
         <openapi.generator.sourceFolder>src/gen/java</openapi.generator.sourceFolder>
@@ -117,20 +103,7 @@
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-antrun-plugin</artifactId>
-                    <version>${maven-antrun-plugin.version}</version>
                     <executions>
-                        <execution>
-                            <id>ensure-template-dir</id>
-                            <phase>generate-sources</phase>
-                            <goals>
-                                <goal>run</goal>
-                            </goals>
-                            <configuration>
-                                <target>
-                                    <mkdir dir="${openapi.templates.effective}/Java"/>
-                                </target>
-                            </configuration>
-                        </execution>
                         <execution>
                             <id>patch-openapi-model-template</id>
                             <phase>generate-sources</phase>
@@ -160,8 +133,11 @@
 
                                     <condition property="wrapperPatchMissing">
                                         <not>
-                                            <contains string="${patchedModelTemplate}"
-                                                      substring="vendorExtensions.x-api-wrapper"/>
+                                            <and>
+                                                <contains string="${patchedModelTemplate}" substring="{{>api_wrapper}}"/>
+                                                <contains string="${patchedModelTemplate}"
+                                                          substring="{{/isEnum}}{{/vendorExtensions.x-api-wrapper}}{{/model}}{{/models}}"/>
+                                            </and>
                                         </not>
                                     </condition>
 
@@ -177,7 +153,6 @@
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-resources-plugin</artifactId>
-                    <version>${maven.resources.plugin.version}</version>
                     <executions>
                         <execution>
                             <id>overlay-local-templates</id>
@@ -234,7 +209,6 @@
                 <plugin>
                     <groupId>org.codehaus.mojo</groupId>
                     <artifactId>build-helper-maven-plugin</artifactId>
-                    <version>${build.helper.plugin.version}</version>
                     <executions>
                         <execution>
                             <id>add-generated-sources</id>
@@ -254,7 +228,6 @@
                 <plugin>
                     <groupId>com.diffplug.spotless</groupId>
                     <artifactId>spotless-maven-plugin</artifactId>
-                    <version>${spotless-maven-plugin.version}</version>
                     <configuration combine.self="override">
                         <skip>${openapi.generics.skip}</skip>
                         <java>
@@ -264,7 +237,9 @@
                             <removeUnusedImports>
                                 <engine>cleanthat-javaparser-unnecessaryimport</engine>
                             </removeUnusedImports>
-                            <googleJavaFormat/>
+                            <googleJavaFormat>
+                                <version>${google-java-format.version}</version>
+                            </googleJavaFormat>
                         </java>
                     </configuration>
                     <executions>

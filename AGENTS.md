@@ -36,12 +36,18 @@ Consumers choose concrete framework/tool versions within supported policy. The p
   [compatibility](docs/compatibility.md) for declared support and build configuration and executable tests
   for exact values. Sample pins, compile baselines, internal BOM values and wrappers are surface-specific.
   A current reference is a verification input or default, independent of the support minimum.
-- Verify new upstream releases as candidates on the existing implementation. Promote a passing candidate
-  in place of the previous reference and investigate concrete failures. Change a compatibility edge
-  only when the underlying API or capability boundary changes. The Gradle integration's OpenAPI Generator
-  edge applies to that integration. A line can remain supported without a dedicated reference stack.
+- Verify stable upstream candidates against the official release notes or registry metadata. Check
+  runtime and build-tool prerequisites before testing them on the existing implementation. Replace
+  the previous reference with a passing candidate and investigate concrete failures. Change a
+  compatibility edge only when the underlying API or capability boundary changes. The Gradle
+  integration's OpenAPI Generator edge applies to that integration. A line can remain supported
+  without a dedicated reference stack.
 
 ### Maven coherence
+
+Declare shared plugin versions in the owning parent’s `pluginManagement` using its version
+properties. Use the owning BOM or `dependencyManagement` for coordinated dependencies. Check the
+effective POM when changing inheritance, scopes or overrides, and keep independent examples self-contained.
 
 The consumer-selected `openapi-generator.version` stays aligned across the official Maven plugin, `openapi-generator-core`, `openapi-generator`, and upstream `Java/model.mustache` extraction. The platform BOM does not manage these versions or pin consumer runtimes.
 
@@ -109,6 +115,11 @@ in its isolated repository. Canonical Gradle stack verification requires two cle
 cache disabled and an explicit configuration-cache reuse assertion. Keep public quickstart resolution
 isolated from reactor artifacts. Report the tested revision, commands and observed results. Record
 local verification and remote workflow results separately.
+
+Before calling a change complete, review the entire diff against the requested outcome and the
+applicable module conventions. Check correctness, maintainability, affected callers, lifecycle
+ordering, effective dependency scopes and packaging where relevant. Remove redundant configuration
+and unrelated changes. Resolve findings or report remaining limitations even when tests pass.
 
 ## Release and publication
 
