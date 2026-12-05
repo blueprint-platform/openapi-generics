@@ -12,7 +12,7 @@ The standalone consumer example uses platform **1.3.0**. Configure Gradle Plugin
 ## Prerequisites and version roles
 
 - Java 17+ for platform artifacts. Choose a JDK supported by your Gradle distribution and application stack; repository plugin verification uses JDK 21, and the Boot 4 sample uses JDK 25.
-- Gradle **9.x**; minimum tested distribution **9.0.0**, current wrapper/reference **9.9.1**.
+- Gradle **9.x**; minimum tested distribution **9.0.0**, current wrapper/reference **9.9.3**.
 - Apply the official `org.openapi.generator` plugin yourself. The platform never applies, replaces or overrides its version.
 - General platform OpenAPI Generator support is **7.x**. This Gradle integration requires the `openApiGeneratorExtra` capability: its minimum API/verified capability baseline is **7.25.0**, current reference **7.28.0**, explicit negative regression **7.24.0**. These integration edges do not narrow Maven/platform-wide 7.x support.
 - Put shared envelope/container types and any BYOC contracts on the generated client's compile classpath. Add the dependencies required by the selected upstream library/serialization options.

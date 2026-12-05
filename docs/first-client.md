@@ -11,7 +11,7 @@ released **1.3.0** artifacts and official OpenAPI Generator **7.28.0**. The Rest
 use Jackson 3 with the Spring Boot BOM for their corresponding stack (**4.1.3** for Maven and
 **4.2.0** for Gradle). These are example inputs, independent of the supported version ranges.
 
-Use **JDK 21**. The included wrappers download Maven **3.9.9** or Gradle **9.9.1** on the first run.
+Use **JDK 21**. The included wrappers download Maven **3.9.9** or Gradle **9.9.3** on the first run.
 These versions make the example reproducible. Internet access is needed for the first build.
 No platform checkout build, local artifact install, producer process, BYOE or BYOC setup is needed.
 
