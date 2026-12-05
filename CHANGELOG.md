@@ -18,6 +18,7 @@ This project follows a contract-first release discipline:
 
 ### Changed
 
+- Updated the public Maven quickstart distribution to Maven 3.9.16 with SHA-256 verification. The bundled Maven Wrapper remains at 3.3.4.
 - Updated the Gradle plugin, customer sample, and public quickstart wrappers to Gradle 9.9.3 with SHA-256 verification. The minimum tested Gradle version remains 9.0.0.
 - Updated the Java codegen artifact's SLF4J API dependency to 2.0.20. The host build continues to supply the logging provider.
 - Updated the Maven codegen parent's default OpenAPI Generator to 7.28.0 and aligned Gradle verification and examples with that reference. Consumers still select their generator version within the supported range.

@@ -2,7 +2,7 @@
 
 Follow the [tutorial](../docs/first-client.md). Choose `maven/` or `gradle/`; both read `spec.yaml`
 and compile the same small API-use probe. Use JDK 21 and internet access for the first build.
-The included wrappers download Maven 3.9.9 or Gradle 9.9.3 and verify the distribution checksum.
+The included wrappers download Maven 3.9.16 or Gradle 9.9.3 and verify the distribution checksum.
 These are the example's reproducible build-tool versions.
 
 From `quickstart/`, choose one:
