@@ -1,7 +1,7 @@
 # openapi-generics-java-codegen-parent
 
-Use this parent in the Maven client library that generates Java bindings from an OpenAPI document
-and packages them in a JAR. Configure the official OpenAPI Generator execution in that library.
+This parent provides ready-made build configuration for a Maven client library that generates and
+packages Java bindings. Configure the official OpenAPI Generator execution in that library.
 The consumer application declares the resulting JAR as a dependency.
 [Complete Maven adoption](../docs/adoption/client-side-adoption.md#maven)
 

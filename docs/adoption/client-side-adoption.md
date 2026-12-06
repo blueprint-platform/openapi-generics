@@ -14,7 +14,7 @@ The canonical stacks use a RestClient adapter with three build roles.
 | Role | Responsibility |
 | --- | --- |
 | [Producer](server-side-adoption.md) | Owns the HTTP API and publishes its OpenAPI document. Manages its own Spring Boot and Springdoc versions. |
-| Client library | Generates and compiles the transport bindings, then packages them in a JAR. Exposes an adapter API with shared Java types. Inherits the codegen parent in Maven or applies the generation plugins in Gradle. |
+| Client library | Generates and compiles the transport bindings, then packages them in a JAR. Exposes an adapter API with shared Java types. |
 | Consumer application | Uses the client JAR as a normal Maven or Gradle dependency and supplies the Spring Boot runtime. Manages its own framework versions and, in Maven, uses its own application parent. |
 
 ## Before you start
@@ -30,8 +30,11 @@ the [standalone quickstart](../first-client.md). Use its Java 21 configuration f
 
 ## Maven
 
-In the client library POM, set the codegen parent to manage the build and generation lifecycle.
-The module packages the compiled client as a JAR.
+The codegen parent provides ready-made Maven build configuration for the client library.
+You can keep your organization’s parent and manage the same configuration in its POM hierarchy.
+Use the [parent’s lifecycle and toolchain configuration](https://github.com/blueprint-platform/openapi-generics/blob/main/openapi-generics-java-codegen-parent/README.md#what-the-parent-wires)
+as a reference for plugin dependencies, template preparation before generation, source registration
+and normalization. The example below uses the codegen parent.
 
 ```xml
 <parent>
@@ -70,7 +73,7 @@ Add the official generator under `<build><plugins>`.
 </plugin>
 ```
 
-The parent manages the official plugin and its matching generator and templates. To select another
+In this example the parent aligns the official plugin, generator dependencies and upstream templates. To select another
 supported generator version, set `openapi-generator.version` in this module. Add the
 [client dependencies](#add-the-client-dependencies) and run `mvn clean verify` in the client library.
 
@@ -113,8 +116,9 @@ customer API. [Canonical Gradle client build](https://github.com/blueprint-platf
 ## Add the client dependencies
 
 Add the Java contracts used by the generated source and the adapter API. The Maven codegen parent supplies
-`openapi-generics-contract`. In Gradle, declare it with `api` at the same version as the platform
-plugin. Give any application-owned contracts exposed by the adapter Maven compile scope or Gradle
+`openapi-generics-contract`. If you manage Maven generation in your own POM hierarchy, declare it
+in compile scope when using the platform types. In Gradle, use `api` at the same version as the
+platform plugin. Give any application-owned contracts exposed by the adapter Maven compile scope or Gradle
 `api` scope.
 
 In the canonical stacks, the client library compiles against the application’s framework. Import

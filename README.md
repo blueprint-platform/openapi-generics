@@ -89,7 +89,7 @@ needs no envelope configuration. [Server setup →](docs/adoption/server-side-ad
 
 | Maven | Gradle |
 | --- | --- |
-| Inherit the codegen parent and configure the official generator in the client library POM. | Apply the official OpenAPI Generator and platform plugins in the client library. |
+| Use the ready-made codegen parent or configure the generation lifecycle in your own POM hierarchy. | Apply the official OpenAPI Generator and platform plugins in the client library. |
 | **[Maven setup →](docs/adoption/client-side-adoption.md#maven)** | **[Gradle setup →](docs/adoption/client-side-adoption.md#gradle)** |
 
 Both builds use `java-generics-contract` to compile a Java client and package it in a JAR. Choose
@@ -157,8 +157,9 @@ Built-in containers are `List<T>`, `Set<T>` and the platform's `Page<T>` (distin
 Supported lines are **Java 17+**, Spring MVC on **Boot 3.5.x / 4.x**, **OpenAPI Generator 7.x**, Maven and
 **Gradle 9.x**. The current development OpenAPI Generator reference is **7.28.0**. The Boot 4
 references use Springdoc **3.2.0** with Maven and **3.2.1** with canonical Gradle.
-See the [compatibility reference](docs/compatibility.md) for verified combinations, supported shapes
-and integration-specific edges. Consumers select versions within the supported lines.
+See [compatibility](docs/compatibility.md) for verified combinations and integration-specific edges,
+and [contract scope](docs/compatibility.md#contract-scope) for supported shapes. Consumers select
+versions within the supported lines.
 
 1.3.0 adds first-class Gradle integration, stricter wrapper metadata validation and broader
 async/multi-spec verification.
@@ -166,8 +167,9 @@ async/multi-spec verification.
 
 ## Implementation and further reading
 
-Read [architecture](docs/architecture/architecture.md) for projection, reconstruction and build boundaries,
-or [design rationale](docs/architecture/rationale.md) for the trade-offs.
+See [module ownership](docs/architecture/architecture.md#architecture-overview),
+[wrapper template patching](docs/architecture/architecture.md#wrapper-template-patching), and
+[design trade-offs and scope](docs/architecture/rationale.md#trade-offs-and-deliberate-boundaries).
 
 <details>
 <summary>Implementation modules</summary>

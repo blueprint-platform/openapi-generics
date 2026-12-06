@@ -201,7 +201,7 @@ dispatch in `Java/model.mustache` is visible in OAG 3.0.0 and persisted through 
 Maven reports a missing wrapper patch during the build. Gradle checks the required anchors and
 template ownership in the running official plugin. The observed stability makes recurring template
 rework unlikely at this boundary. Each new upstream reference still requires compatibility
-verification. [Template ownership](architecture.md#template-ownership-and-documentation)
+verification. [Wrapper template patching](architecture.md#wrapper-template-patching)
 
 ---
 

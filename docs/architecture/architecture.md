@@ -115,12 +115,15 @@ library configures the generated API/invoker and exposes a stable adapter API; c
 should consume that API and shared contracts, mapping ordinary generated DTOs where their application
 boundary requires it. Focused codegen harnesses may inspect generated types directly as test subjects.
 
-## Template ownership and documentation
+<a id="template-ownership-and-documentation"></a>
+
+## Wrapper template patching
 
 Upstream `Java/model.mustache` owns ordinary enum/oneOf/POJO dispatch. Integrations discover/extract that
-selected upstream resource, patch its wrapper dispatch and apply the small codegen overlay. Required
-anchor drift or missing/ambiguous template ownership fails explicitly rather than guessing a replacement.
-The platform does not maintain a wholesale Java template fork.
+selected upstream resource, add a dispatch branch for marked wrappers and apply the shared codegen
+overlay. The build fails if a required anchor changes or template ownership cannot be established.
+
+### RestClient model documentation
 
 The RestClient-specific **model documentation** overlay dispatches only marked wrapper docs to a small
 partial that reuses the Java wrapper fragment. It shows generic/shared identities without links to

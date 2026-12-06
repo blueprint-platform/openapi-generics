@@ -107,9 +107,12 @@ Java contracts are authoritative; OpenAPI is their projection and the producer/c
 Generated wrappers are concrete transport/deserialization bindings. Keep generated API/invoker and
 wrapper classes behind a client adapter rather than making them application contracts.
 
-Out of scope: WebFlux, non-Java server frameworks or reconstruction, arbitrary nested generic graphs,
-unregistered container inference, and component names different from resolved Java simple names
-(including custom `@Schema(name = "...")`). See [server shape requirements](adoption/server-side-adoption.md#supported-response-shapes).
+Projection is scoped to Spring MVC. WebFlux and other server frameworks are outside that scope.
+The shape boundaries exclude arbitrary nested generic graphs, unregistered container inference,
+and component names different from resolved Java simple names (including custom
+`@Schema(name = "...")`). Client reconstruction is scoped to Java. See
+[server shape requirements](adoption/server-side-adoption.md#supported-response-shapes) and
+[design trade-offs](architecture/rationale.md#trade-offs-and-deliberate-boundaries).
 
 ## Ownership boundary
 

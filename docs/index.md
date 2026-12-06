@@ -24,7 +24,7 @@ Consumer examples target the public **1.3.0** release. This site is built from `
 | Publish generic contracts from a Spring MVC service | [Server adoption](adoption/server-side-adoption.md) | Springdoc output carries envelope, container and payload metadata |
 | Keep an existing application-owned envelope | [Choose the envelope](adoption/server-side-adoption.md#choose-the-envelope) | BYOE (Bring Your Own Envelope) preserves ownership without duplicate client configuration |
 | Generate from an existing OpenAPI document | [Client prerequisites](adoption/client-side-adoption.md#before-you-start) | Use the spec directly, with reconstruction for schemas carrying wrapper metadata |
-| Generate a Maven client | [Maven setup](adoption/client-side-adoption.md#maven) | Build a Java client library with the Maven codegen parent |
+| Generate a Maven client | [Maven setup](adoption/client-side-adoption.md#maven) | Build a Java client library with the codegen parent or your own POM hierarchy |
 | Generate a Gradle client | [Gradle setup](adoption/client-side-adoption.md#gradle) | Build a Java client library with the official generator plugin |
 | Reuse existing Java DTOs | [Optional BYOC (Bring Your Own Contract) mappings](adoption/client-side-adoption.md#optional-reuse-existing-dtos-with-byoc) | Existing DTOs satisfy selected schemas instead of duplicate generation |
 | Use an application-defined container | [Container registration](adoption/server-side-adoption.md#register-an-application-container) | Explicit Java identity survives projection and reconstruction |
@@ -49,8 +49,9 @@ BYOC is optional; envelope/container preservation does not require sharing every
 | What metadata should the producer emit? | [Projection metadata and checks](adoption/server-side-adoption.md#check-the-projected-document) |
 | What should a generated client preserve? | [Client verification](adoption/client-side-adoption.md#verify-the-result) |
 | Which tests prove wiring, compilation or runtime interoperability? | [Verification layers](compatibility.md#verification-evidence) |
-| How are projection, reconstruction and build integrations separated? | [Architecture](architecture/architecture.md) |
-| Why preserve Java contract ownership? | [Design rationale](architecture/rationale.md) |
+| Which modules own projection, reconstruction and build wiring? | [Module ownership](architecture/architecture.md#architecture-overview) |
+| How is the upstream template patched and checked? | [Wrapper template patching](architecture/architecture.md#wrapper-template-patching) |
+| Why preserve Java contract ownership, and where does that guarantee end? | [Design trade-offs and scope](architecture/rationale.md#trade-offs-and-deliberate-boundaries) |
 | What changed in 1.3.0? | [Changelog](https://github.com/blueprint-platform/openapi-generics/blob/main/CHANGELOG.md) |
 
 Release consumer examples use explicit platform versions and release repositories; the repository
