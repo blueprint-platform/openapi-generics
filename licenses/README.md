@@ -7,7 +7,9 @@ The following files include material distributed under the
 - **OpenAPI Generator.** The Java codegen module adapts upstream
   [Java/model_doc.mustache](https://github.com/OpenAPITools/openapi-generator/blob/v7.27.0/modules/openapi-generator/src/main/resources/Java/model_doc.mustache)
   in its RestClient template. The upstream license and attribution accompany
-  the template in the codegen binary and sources JARs. Maven and Gradle also
+  the template in the codegen binary and sources JARs. The codegen POM uses
+  `MIT AND Apache-2.0` for the combined distribution. MIT covers the project
+  code and Apache-2.0 covers the adapted template. Maven and Gradle also
   patch the consumer-selected OpenAPI Generator's `Java/model.mustache` in
   local build output. Keep the upstream license, relevant attributions and a
   modification notice with that template if distributing the prepared template.

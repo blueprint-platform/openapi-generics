@@ -47,15 +47,6 @@
         </developer>
     </developers>
 
-    <!-- CENTRAL PUBLISH TARGET -->
-    <distributionManagement>
-        <repository>
-            <id>central</id>
-            <name>Central Repository</name>
-            <url>https://central.sonatype.com/api/v1/publisher</url>
-        </repository>
-    </distributionManagement>
-
     <!-- COMMON PROPERTIES -->
     <properties>
         <java.version>17</java.version>
@@ -144,31 +135,10 @@
                     </configuration>
                 </plugin>
 
-                <!-- Opt in only from the three platform JAR modules. -->
                 <plugin>
                     <groupId>org.codehaus.mojo</groupId>
                     <artifactId>build-helper-maven-plugin</artifactId>
                     <version>${build.helper.plugin.version}</version>
-                    <executions>
-                        <execution>
-                            <id>add-project-license</id>
-                            <phase>none</phase>
-                            <goals>
-                                <goal>add-resource</goal>
-                            </goals>
-                            <configuration>
-                                <resources>
-                                    <resource>
-                                        <directory>${project.basedir}/..</directory>
-                                        <targetPath>META-INF</targetPath>
-                                        <includes>
-                                            <include>LICENSE</include>
-                                        </includes>
-                                    </resource>
-                                </resources>
-                            </configuration>
-                        </execution>
-                    </executions>
                 </plugin>
 
                 <plugin>
@@ -178,6 +148,7 @@
                     <executions>
                         <execution>
                             <id>stage-javadoc-license</id>
+                            <!-- The consumer parent also uses AntRun. Only platform JARs bind this execution. -->
                             <phase>none</phase>
                             <goals>
                                 <goal>run</goal>

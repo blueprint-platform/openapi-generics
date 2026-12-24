@@ -34,7 +34,8 @@ This project follows a contract-first release discipline:
 - Aligned Maven build plugin versions across the platform reactor and the codegen parent, and made template preparation fail if either required model patch is missing. Existing Maven projects retain their selected OpenAPI Generator version.
 - Fixed the server starter retaining previously processed OpenAPI documents after cache eviction or with caching disabled. Reprocessing a document now validates it again after a failed projection.
 - Restored Docker Compose builds for the Boot 3 and Boot 4 customer samples and fixed recursive delete calls in the Boot 3 consumer.
-- Packaged the project's MIT license in binary, sources, and Javadoc JARs. The Java codegen binary and sources JARs also include the Apache 2.0 license and attribution for the adapted RestClient documentation template.
+- Packaged the project's MIT license in binary, sources, and Javadoc JARs. The Java codegen binary and sources JARs also include the Apache 2.0 license and attribution for the adapted RestClient documentation template. The codegen POM declares the combined distribution as `MIT AND Apache-2.0`.
+- Maven clients inheriting the codegen parent now control their own deployment destination and published POM. Declare a deployment repository and opt into Flatten Maven Plugin in the client build if needed.
 
 ---
 

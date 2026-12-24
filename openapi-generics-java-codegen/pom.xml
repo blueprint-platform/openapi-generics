@@ -23,15 +23,10 @@
 
     <licenses>
         <license>
-            <name>MIT License</name>
-            <url>https://opensource.org/licenses/MIT</url>
+            <name>MIT AND Apache-2.0</name>
+            <url>https://github.com/blueprint-platform/openapi-generics/blob/main/licenses/README.md</url>
             <distribution>repo</distribution>
-        </license>
-        <license>
-            <name>Apache License, Version 2.0</name>
-            <url>https://www.apache.org/licenses/LICENSE-2.0</url>
-            <distribution>repo</distribution>
-            <comments>Applies to the adapted RestClient model documentation template.</comments>
+            <comments>MIT covers OpenAPI Generics code. Apache-2.0 covers the adapted RestClient model documentation template.</comments>
         </license>
     </licenses>
 
@@ -91,6 +86,26 @@
     </dependencies>
 
     <build>
+        <resources>
+            <resource>
+                <directory>src/main/resources</directory>
+            </resource>
+            <resource>
+                <directory>..</directory>
+                <targetPath>META-INF</targetPath>
+                <includes>
+                    <include>LICENSE</include>
+                </includes>
+            </resource>
+            <resource>
+                <directory>../licenses</directory>
+                <targetPath>META-INF</targetPath>
+                <includes>
+                    <include>Apache-2.0.txt</include>
+                </includes>
+            </resource>
+        </resources>
+
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
@@ -100,35 +115,6 @@
             <plugin>
                 <groupId>org.jacoco</groupId>
                 <artifactId>jacoco-maven-plugin</artifactId>
-            </plugin>
-
-            <plugin>
-                <groupId>org.codehaus.mojo</groupId>
-                <artifactId>build-helper-maven-plugin</artifactId>
-                <executions>
-                    <execution>
-                        <id>add-project-license</id>
-                        <phase>generate-resources</phase>
-                    </execution>
-                    <execution>
-                        <id>add-openapi-generator-license</id>
-                        <phase>generate-resources</phase>
-                        <goals>
-                            <goal>add-resource</goal>
-                        </goals>
-                        <configuration>
-                            <resources>
-                                <resource>
-                                    <directory>${project.basedir}/../licenses</directory>
-                                    <targetPath>META-INF</targetPath>
-                                    <includes>
-                                        <include>Apache-2.0.txt</include>
-                                    </includes>
-                                </resource>
-                            </resources>
-                        </configuration>
-                    </execution>
-                </executions>
             </plugin>
 
             <plugin>
