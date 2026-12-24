@@ -4,7 +4,7 @@ A Boot MVC application exposing customer CRUD/search through shared `ServiceResp
 `ServiceResponse<Page<T>>` responses. Controllers call the service layer; the server starter projects
 those Java contracts into the committed `../spec/customer-api-docs.yaml`.
 
-This Maven stack uses Spring Boot 4.1.3 and Springdoc 3.2.0. See the
+This Maven stack uses Spring Boot 4.1.4 and Springdoc 3.3.1. See the
 [compatibility reference](../../../docs/compatibility.md#current-references-and-integration-edges)
 for the other verification stacks.
 

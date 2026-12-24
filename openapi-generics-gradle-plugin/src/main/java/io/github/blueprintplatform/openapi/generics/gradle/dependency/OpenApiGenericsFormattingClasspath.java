@@ -16,7 +16,7 @@ public final class OpenApiGenericsFormattingClasspath {
     /** Name of the internal resolvable formatter configuration. */
     public static final String CONFIGURATION_NAME = "openApiGenericsFormatter";
     /** Spotless library version used for generated-source normalization. */
-    public static final String SPOTLESS_LIB_VERSION = "4.10.4";
+    public static final String SPOTLESS_LIB_VERSION = "4.12.0";
 
     private static final String SPOTLESS_LIB_COORDINATE =
             "com.diffplug.spotless:spotless-lib:" + SPOTLESS_LIB_VERSION;

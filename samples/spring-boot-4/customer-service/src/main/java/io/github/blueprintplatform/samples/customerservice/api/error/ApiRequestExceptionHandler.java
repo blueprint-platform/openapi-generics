@@ -5,8 +5,6 @@ import static io.github.blueprintplatform.samples.customerservice.common.api.Api
 import static io.github.blueprintplatform.samples.customerservice.common.api.ApiConstants.ErrorCode.NOT_FOUND;
 import static io.github.blueprintplatform.samples.customerservice.common.api.ApiConstants.ErrorCode.VALIDATION_FAILED;
 
-import com.fasterxml.jackson.databind.exc.InvalidFormatException;
-import com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException;
 import io.github.blueprintplatform.openapi.generics.contract.error.ErrorItem;
 import io.github.blueprintplatform.samples.customerservice.common.i18n.LocalizedMessageResolver;
 import jakarta.servlet.http.HttpServletRequest;
@@ -39,6 +37,8 @@ import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
+import tools.jackson.databind.exc.InvalidFormatException;
+import tools.jackson.databind.exc.UnrecognizedPropertyException;
 
 @SuppressWarnings("java:S2638")
 @RestControllerAdvice
@@ -326,7 +326,7 @@ public class ApiRequestExceptionHandler extends ResponseEntityExceptionHandler {
                         BAD_REQUEST,
                         messageResolver.getMessage(
                             KEY_REQUEST_BODY_INVALID_FORMAT, expectedType, actualValue),
-                        ref.getFieldName(),
+                        ref.getPropertyName(),
                         null,
                         null))
             .toList();

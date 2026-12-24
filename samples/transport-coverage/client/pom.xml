@@ -23,7 +23,7 @@
         <java.version>21</java.version>
 
         <spring-boot.version>3.5.16</spring-boot.version>
-        <openapi-generator.version>7.28.0</openapi-generator.version>
+        <openapi-generator.version>7.29.0</openapi-generator.version>
     </properties>
 
     <dependencyManagement>

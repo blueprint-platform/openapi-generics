@@ -11,7 +11,7 @@ and library dependencies through Maven Central.
 ## Prerequisites and version roles
 
 - Java 17+ for platform artifacts. Choose a JDK supported by your Gradle distribution and application stack; repository plugin verification uses JDK 21, and the Boot 4 sample uses JDK 25.
-- Gradle **9.x**; minimum tested distribution **9.0.0**, current wrapper/reference **9.9.3**.
+- Gradle **9.x**; minimum tested distribution **9.0.0**, current wrapper/reference **9.9.4**.
 - Apply the official `org.openapi.generator` plugin yourself. The platform never applies, replaces or overrides its version.
 - General platform OpenAPI Generator support is **7.x**. This Gradle integration requires the `openApiGeneratorExtra` capability: its minimum API/verified capability baseline is **7.25.0**, current reference **7.28.0**, explicit negative regression **7.24.0**. These integration edges do not narrow Maven/platform-wide 7.x support.
 - Put shared envelope/container types and any BYOC contracts on the generated client's compile classpath. Add the dependencies required by the selected upstream library/serialization options.
@@ -53,7 +53,7 @@ java {
 }
 
 dependencies {
-    compileOnly(platform("org.springframework.boot:spring-boot-dependencies:4.2.0"))
+    compileOnly(platform("org.springframework.boot:spring-boot-dependencies:4.2.1"))
     api("io.github.blueprint-platform:openapi-generics-contract:1.3.0")
     compileOnlyApi("org.springframework:spring-web")
     compileOnlyApi("tools.jackson.core:jackson-databind")
@@ -88,7 +88,7 @@ Boot application in the same build can declare the following dependencies.
 
 ```kotlin
 dependencies {
-    implementation(platform("org.springframework.boot:spring-boot-dependencies:4.2.0"))
+    implementation(platform("org.springframework.boot:spring-boot-dependencies:4.2.1"))
     implementation(project(":customer-client"))
     implementation("org.springframework.boot:spring-boot-starter-restclient")
 }
@@ -103,7 +103,10 @@ Place the OpenAPI document at `spec/customer.yaml`. With a Gradle 9.x wrapper in
 ./gradlew build --configuration-cache
 ```
 
-The library, dependency platform and other dependencies above are one application choice, not platform-wide requirements. The matching Boot 4/Jackson 3 application architecture is demonstrated by the [canonical stack](../samples/gradle/customer-service/README.md). The producer selects Springdoc: Boot 3.5 reference **2.10.0**, Maven Boot 4.1 reference **3.2.0**, and canonical Gradle Boot 4.2 reference **3.2.1**. A client generation build does not need Springdoc or a running producer.
+The library, dependency platform and other dependencies above show one application setup. The
+[canonical stack](../samples/gradle/customer-service/README.md) demonstrates the Boot 4/Jackson 3
+application architecture. The producer selects Springdoc. The Boot 3.5 reference uses **2.10.3**,
+and both Boot 4 references use **3.3.1**. A client generation build does not need Springdoc or a running producer.
 
 ## Configuration and generated-source wiring
 

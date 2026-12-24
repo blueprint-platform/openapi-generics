@@ -32,7 +32,7 @@ Add these entries under `dependencies` in the producer POM.
 <dependency>
   <groupId>org.springdoc</groupId>
   <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
-  <version>3.2.0</version>
+  <version>3.3.1</version>
 </dependency>
 ```
 
@@ -45,7 +45,7 @@ Add these entries to the producer’s `build.gradle.kts`.
 ```kotlin
 dependencies {
     implementation("io.github.blueprint-platform:openapi-generics-server-starter:1.3.0")
-    implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.1")
+    implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.3.1")
 }
 ```
 

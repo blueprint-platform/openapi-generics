@@ -18,11 +18,12 @@ This project follows a contract-first release discipline:
 
 ### Changed
 
-- Updated the public Maven quickstart distribution to Maven 3.9.16 with SHA-256 verification. The bundled Maven Wrapper remains at 3.3.4.
-- Updated the Gradle plugin, customer sample, and public quickstart wrappers to Gradle 9.9.3 with SHA-256 verification. The minimum tested Gradle version remains 9.0.0.
+- Updated the public Maven quickstart and Boot 4 sample Docker builds to Maven 3.10.3. The quickstart verifies the distribution checksum and retains Maven Wrapper 3.3.4.
+- Updated the Gradle plugin, customer sample, and public quickstart wrappers to Gradle 9.9.4 with SHA-256 verification. The minimum tested Gradle version remains 9.0.0.
 - Updated the Java codegen artifact's SLF4J API dependency to 2.0.20. The host build continues to supply the logging provider.
-- Updated the Maven codegen parent's default OpenAPI Generator to 7.28.0 and aligned Gradle verification and examples with that reference. Consumers still select their generator version within the supported range.
-- Updated the Boot 4 customer samples and public quickstart BOMs to Spring Boot 4.1.3 for Maven and 4.2.0 for Gradle. The Maven sample uses Springdoc 3.2.0 with Swagger Core 2.x. The Gradle sample uses Springdoc 3.2.1 with Swagger Core 3 and Jackson 3 for OpenAPI projection.
+- Updated the Maven codegen parent's default OpenAPI Generator and Maven examples to 7.29.0. Gradle verifies and demonstrates 7.28.0. Consumers still select their generator version within the supported range.
+- Updated the Boot 4 customer samples and public quickstart BOMs to Spring Boot 4.1.4 for Maven and 4.2.1 for Gradle. Both Boot 4 producers use Springdoc 3.3.1 with Swagger Core 3 and Jackson 3. The Boot 3.5 reference uses Springdoc 2.10.3 with Swagger Core Jakarta 2 and Jackson 2.
+- Updated the Gradle integration's embedded Spotless library to 4.12.0 for generated-source normalization.
 - `openapi-generics-java-codegen` drops its direct dependency on `openapi-generics-contract`. Generated clients still need the shared contract types they use. The Maven codegen parent supplies the platform contract. Gradle consumers declare it as an application dependency.
 - Clarified [Maven and Gradle adoption](docs/adoption/client-side-adoption.md) for existing OpenAPI specs, generated DTOs, and shared Java contracts. Added guidance on dependency scopes and BOM ownership.
 - Updated the [Gradle customer sample](samples/gradle/customer-service/README.md) so the Boot application supplies and versions the Spring/Jackson runtime. Its client adapter continues to expose the shared Java contracts.
@@ -34,6 +35,7 @@ This project follows a contract-first release discipline:
 - Aligned Maven build plugin versions across the platform reactor and the codegen parent, and made template preparation fail if either required model patch is missing. Existing Maven projects retain their selected OpenAPI Generator version.
 - Fixed the server starter retaining previously processed OpenAPI documents after cache eviction or with caching disabled. Reprocessing a document now validates it again after a failed projection.
 - Restored Docker Compose builds for the Boot 3 and Boot 4 customer samples and fixed recursive delete calls in the Boot 3 consumer.
+- Fixed the Boot 4 Maven sample's request error handler to use Jackson 3 exceptions and report unrecognized JSON fields in its 400 response.
 - Packaged the project's MIT license in binary, sources, and Javadoc JARs. The Java codegen binary and sources JARs also include the Apache 2.0 license and attribution for the adapted RestClient documentation template. The codegen POM declares the combined distribution as `MIT AND Apache-2.0`.
 - Maven clients inheriting the codegen parent now control their own deployment destination and published POM. Declare a deployment repository and opt into Flatten Maven Plugin in the client build if needed.
 

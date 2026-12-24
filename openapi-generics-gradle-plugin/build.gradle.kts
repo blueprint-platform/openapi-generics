@@ -44,7 +44,7 @@ val currentOpenApiGeneratorVerificationVersion = "7.28.0"
 val selectedOpenApiGeneratorTestRuntimeVersion =
     providers.gradleProperty("openApiGeneratorTestRuntimeVersion")
         .orElse(currentOpenApiGeneratorVerificationVersion)
-val spotlessLibVersion = "4.10.4"
+val spotlessLibVersion = "4.12.0"
 val jacocoVersion = "0.8.16" // Same reporting tool version as the Maven reactor.
 
 val repositoryRoot = rootProject.projectDir.parentFile

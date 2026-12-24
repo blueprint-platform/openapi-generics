@@ -38,23 +38,24 @@ or support minimum. **Minimum edge** and **negative boundary** describe a specif
 
 | Server reference | Verification Java | Spring Boot | Springdoc |
 | --- | --- | --- | --- |
-| Boot 3.5 compatibility/type coverage | 21 | 3.5.16 | **2.10.0** |
-| Boot 4 Maven stack | 25 | 4.1.3 | **3.2.0** |
-| Boot 4 canonical Gradle stack | 25 | 4.2.0 | **3.2.1** |
+| Boot 3.5 compatibility/type coverage | 21 | 3.5.16 | **2.10.3** |
+| Boot 4 Maven stack | 25 | 4.1.4 | **3.3.1** |
+| Boot 4 canonical Gradle stack | 25 | 4.2.1 | **3.3.1** |
 
 The existing Maven and Gradle application stacks exercise different Boot 4 minor lines. The public
-consumer examples use their corresponding Boot BOMs with Jackson 3 for RestClient. The Maven Boot 4
-producer exercises Springdoc 3.2.0 with Swagger Core 2.x, and the canonical Gradle producer exercises
-Springdoc 3.2.1 with Swagger Core 3.0.0 and Jackson 3 for projection.
-Boot 3.5 compatibility remains verified through Maven application/type-coverage builds. Model-only
+consumer examples use their corresponding Boot BOMs with Jackson 3 for RestClient. Both Boot 4
+producers use Springdoc 3.3.1 with Swagger Core 3.0.0 and Jackson 3 for projection.
+The Boot 3.5 stack uses Springdoc 2.10.3 with Swagger Core Jakarta 2.2.56 and Jackson 2.
+The Boot 3.5 starter tests run on JDK 21, and the complete Maven application and type-coverage suite
+runs on JDK 25. Model-only
 Gradle E2E verifies reconstruction/compilation, not a Spring Boot runtime; its Jakarta annotation
 selection does not establish framework compatibility.
 
 | Tool surface | Supported line | Minimum edge | Current/reference | Negative boundary |
 | --- | --- | --- | --- | --- |
-| Maven/core OpenAPI Generator (OAG) | 7.x | No additional platform-wide numeric minimum declared here | **7.28.0** | No platform-wide numeric rejection declared here |
+| Maven/core OpenAPI Generator (OAG) | 7.x | No additional platform-wide numeric minimum declared here | **7.29.0** | No platform-wide numeric rejection declared here |
 | Gradle OAG integration | 7.x with required capability | **7.25.0** API/verified capability baseline | **7.28.0** verification runtime | **7.24.0**, this integration only |
-| Gradle distribution | 9.x | **9.0.0** minimum tested distribution | **9.9.3** wrapper/reference | No additional negative point declared here |
+| Gradle distribution | 9.x | **9.0.0** minimum tested distribution | **9.9.4** wrapper/reference | No additional negative point declared here |
 
 The Gradle integration requires resolvable, non-consumable `openApiGeneratorExtra`; it is a capability
 boundary, not a platform-wide numeric version gate. Production official API dependencies remain

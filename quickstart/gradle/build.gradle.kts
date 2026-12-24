@@ -8,7 +8,7 @@ java { toolchain.languageVersion.set(JavaLanguageVersion.of(21)) }
 val platformVersion = providers.gradleProperty("platformVersion").get()
 
 dependencies {
-    implementation(platform("org.springframework.boot:spring-boot-dependencies:4.2.0"))
+    implementation(platform("org.springframework.boot:spring-boot-dependencies:4.2.1"))
     implementation("io.github.blueprint-platform:openapi-generics-contract:$platformVersion")
     implementation("org.springframework.boot:spring-boot-starter-restclient")
 }

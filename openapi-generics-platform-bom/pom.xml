@@ -22,7 +22,7 @@
     </description>
 
     <properties>
-        <springdoc.version>2.10.0</springdoc.version>
+        <springdoc.version>2.10.3</springdoc.version>
     </properties>
 
     <dependencyManagement>

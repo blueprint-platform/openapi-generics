@@ -133,6 +133,23 @@ class CustomerControllerIT {
   }
 
   @Test
+  @DisplayName("POST /customers -> 400 with the unrecognized JSON field")
+  void createCustomer_rejectsUnrecognizedField() throws Exception {
+    mvc.perform(
+            post("/customers")
+                .header(API_VERSION_HEADER, API_VERSION)
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(
+                    """
+                    {"name":"John Smith","email":"john@example.com","foo":true}
+                    """))
+        .andExpect(status().isBadRequest())
+        .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON))
+        .andExpect(jsonPath("$.extensions.errors[0].field").value("foo"))
+        .andExpect(jsonPath("$.extensions.errors[0].message").value("Unrecognized field: 'foo'"));
+  }
+
+  @Test
   @DisplayName("GET /customers/{id} -> 200 OK (one customer)")
   void getCustomer_ok200() throws Exception {
     var dto = new CustomerDto(1, "John Smith", "john.smith@example.com");
