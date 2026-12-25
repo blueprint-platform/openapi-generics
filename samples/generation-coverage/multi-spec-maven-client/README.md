@@ -11,13 +11,20 @@ build-time evidence, not runtime HTTP interoperability or an application boundar
 | `generate-customer-client` | `../../spring-boot-3/spec/customer-api-docs.yaml` | `customer/src/gen/java` | `generationcoverage.customer.*` |
 | `generate-service-response-client` | `../../type-coverage/service-response/spec/service-response-coverage.yaml` | `service-response/src/gen/java` | `generationcoverage.serviceresponse.*` |
 
-Each execution owns output, API/model/invoker packages and cleanup. The customer execution maps
-`CustomerDto` to the application-owned shared contract through BYOC (Bring Your Own Contract); that mapping does not leak into
-the service-response execution. Both generate RestClient code for Spring Boot 4 and Jackson 3.
-The module compiles with Java 25 and the Spring Boot 4.2.1 BOM.
+Each execution owns its output, API/model/invoker packages, cleanup and BYOC (Bring Your Own
+Contract) mappings. Both generate RestClient code for Spring Boot 4 and Jackson 3. The module
+compiles with Java 25 and the Spring Boot 4.2.1 BOM.
 
-The compile probe intentionally references generated classes to test their presence and type bindings.
-It is not a public application API to copy; expose an adapter in an actual client library.
+| Execution | OpenAPI schema → shared Java type | Wrapper bindings checked at compile time |
+| --- | --- | --- |
+| `generate-customer-client` | `CustomerDto` → `CustomerDto` (same name) | `ServiceResponse<CustomerDto>` and `ServiceResponse<Page<CustomerDto>>` |
+| `generate-service-response-client` | `CoverageStatus` → `CoverageState` (different name) | `ServiceResponse<CoverageState>` and `ServiceResponse<Page<CoverageState>>` |
+
+The two executions use `openapi-generics.response-contract.<Schema>` to bind wrapper arguments to
+shared types. `CoverageState` comes from the existing `service-response-contract` dependency and
+uses the schema's wire values `ACTIVE`, `PASSIVE` and `EXPERIMENTAL`. The service-response execution
+also sets OpenAPI Generator's `schemaMappings` entry for `CoverageStatus` because ordinary DTOs
+reference that schema. The probe checks that `TypeSummaryDto#getStatus()` returns `CoverageState`.
 
 ## Run and inspect
 
@@ -27,9 +34,8 @@ After [platform setup](../../README.md#repository-build-and-local-runtime-setup)
 mvn -f samples/pom.xml -pl generation-coverage/multi-spec-maven-client -am clean verify
 ```
 
-Inspect the two output roots and `src/main/java/.../MultiSpecGenerationProbe.java`. Representative
-bindings include direct/paged customer and scalar/list/page/application-container responses. These are
-transport subclasses around shared generic contracts, not replacement contract definitions.
+Inspect the two output roots and `src/main/java/.../MultiSpecGenerationProbe.java`. The probe also
+references the async API and representative scalar, list, page and application-container wrappers.
 
 Compilation verifies source registration and isolation. It does not establish that the Maven parent's
 default normalization include covers every custom output root; source registration and normalization

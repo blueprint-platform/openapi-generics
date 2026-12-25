@@ -15,6 +15,7 @@ This project follows a contract-first release discipline:
 ### Added
 
 - Added [public Maven and Gradle quickstarts](quickstart/README.md) with bundled wrappers and the Spring Boot RestClient starter to generate and compile a first client without a global build-tool installation.
+- Added same-name and different-name BYOC bindings to the [multi-spec Maven sample](samples/generation-coverage/multi-spec-maven-client/README.md), including how to map a schema used in both generic responses and ordinary generated DTOs.
 
 ### Changed
 

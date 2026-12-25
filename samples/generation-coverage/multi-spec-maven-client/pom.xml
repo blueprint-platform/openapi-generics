@@ -154,6 +154,14 @@
                                 <openApiNullable>false</openApiNullable>
                             </configOptions>
 
+                            <additionalProperties>
+                                <additionalProperty>openapi-generics.response-contract.CoverageStatus=io.github.blueprintplatform.samples.typecoverage.contract.CoverageState</additionalProperty>
+                            </additionalProperties>
+
+                            <schemaMappings>
+                                <schemaMapping>CoverageStatus=io.github.blueprintplatform.samples.typecoverage.contract.CoverageState</schemaMapping>
+                            </schemaMappings>
+
                             <cleanupOutput>true</cleanupOutput>
                             <skipValidateSpec>false</skipValidateSpec>
 
