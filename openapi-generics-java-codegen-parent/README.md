@@ -44,7 +44,7 @@ plugin level or in your own executions for handwritten Java.
 supported policy to keep those components aligned. The platform codegen version follows the platform
 release. [Version roles](../docs/compatibility.md#version-ownership-and-build-coherence)
 
-Starting with 1.3.1, the parent's project dependency management covers only
+Starting with 1.4.0, the parent's project dependency management covers only
 `openapi-generics-contract`, which it supplies at compile scope. Consumer projects own their
 framework and runtime versions. If a project relied on this parent for a Springdoc version, declare
 that version in the project's dependency management or on the dependency when upgrading.

@@ -26,7 +26,7 @@ plugins {
 }
 
 group = "io.github.blueprint-platform"
-version = "1.3.1-SNAPSHOT"
+version = "1.4.0-SNAPSHOT"
 
 // Explicit opt-in: ordinary verification and TestKit publication never need signing keys.
 val releasePublication = providers.gradleProperty("releasePublication")

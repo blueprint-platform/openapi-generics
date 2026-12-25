@@ -79,7 +79,7 @@ negative boundaries. In particular, the Gradle OAG edge does **not** narrow plat
 | Gradle | Applies/versions official `org.openapi.generator`; selects tasks and normal options | `withPlugin` integration, templates from the running official classloader, matching platform codegen and selected-task wiring |
 | Framework/runtime | Boot, Springdoc, serialization and client-library stack within support policy | Projection/reconstruction interoperability within the documented scope |
 
-Starting with 1.3.1, the [optional platform BOM](adoption/server-side-adoption.md#optional-align-platform-dependencies)
+Starting with 1.4.0, the [optional platform BOM](adoption/server-side-adoption.md#optional-align-platform-dependencies)
 aligns the contract and server starter to its release. Select the Maven codegen parent or Gradle
 plugin separately at the same release. Consumers continue to choose their own Boot, Springdoc and
 OpenAPI Generator versions within the supported policy.
@@ -89,7 +89,7 @@ OpenAPI Generator versions within the supported policy.
 If you imported an older `openapi-generics-platform-bom` and relied on its version for
 `springdoc-openapi-starter-common`, declare the Springdoc version in your dependency management or
 on the dependency. If you use a Springdoc WebMVC starter, select the starter version for your Boot
-line and let it supply the matching `common` dependency. The 1.3.1 BOM also manages
+line and let it supply the matching `common` dependency. The 1.4.0 BOM also manages
 `openapi-generics-server-starter`. Review existing starter and contract overrides when upgrading
 so the two resolve to the intended platform release.
 

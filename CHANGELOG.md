@@ -12,6 +12,8 @@ This project follows a contract-first release discipline:
 
 ## [Unreleased]
 
+Development target **1.4.0-SNAPSHOT**.
+
 ### Added
 
 - Added [public Maven and Gradle quickstarts](quickstart/README.md) with bundled wrappers and the Spring Boot RestClient starter to generate and compile a first client without a global build-tool installation.

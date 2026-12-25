@@ -13,7 +13,7 @@ mapping. The multi-spec Maven harness and canonical Gradle stack also demonstrat
 <dependency>
   <groupId>io.github.blueprint-platform.samples</groupId>
   <artifactId>customer-contract</artifactId>
-  <version>1.3.1-SNAPSHOT</version>
+  <version>1.4.0-SNAPSHOT</version>
 </dependency>
 ```
 

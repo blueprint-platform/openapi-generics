@@ -54,7 +54,7 @@ dependencies {
 
 ## Optional: align platform dependencies
 
-Starting with 1.3.1, import `openapi-generics-platform-bom` if you want one version declaration for
+Starting with 1.4.0, import `openapi-generics-platform-bom` if you want one version declaration for
 the server starter and shared contract. Keep choosing your own Springdoc version for your Boot line.
 [Upgrade guidance for earlier BOM imports](../compatibility.md#upgrading-the-platform-bom)
 

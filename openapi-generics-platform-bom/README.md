@@ -1,6 +1,6 @@
 # openapi-generics-platform-bom
 
-Starting with 1.3.1, this optional bill of materials (BOM) aligns the published application
+Starting with 1.4.0, this optional bill of materials (BOM) aligns the published application
 dependencies below to the BOM's OpenAPI Generics release.
 
 ## What it manages

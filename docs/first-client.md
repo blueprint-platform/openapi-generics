@@ -24,7 +24,7 @@ from the checkout. To run the example elsewhere, copy the entire `quickstart/` d
 the hidden `maven/.mvn/` directory. Both builds read the same `spec.yaml`.
 
 The runnable files are the source of this tutorial and are built in CI against public repositories.
-They stay pinned to released platform dependencies while the repository itself develops 1.3.1-SNAPSHOT.
+They stay pinned to released platform dependencies while the repository itself develops 1.4.0-SNAPSHOT.
 
 ## Inspect the input
 

@@ -13,7 +13,7 @@ Preserve Java envelope and container identity across
 For the problem, concrete before/after and project overview, start with the [README](https://github.com/blueprint-platform/openapi-generics/blob/main/README.md).
 
 Consumer examples target the public **1.3.0** release. This site is built from `main`, currently on
-**1.3.1-SNAPSHOT**, and may include later documentation improvements. For the release snapshot use
+**1.4.0-SNAPSHOT**, and may include later documentation improvements. For the release snapshot use
 [tagged 1.3.0 documentation](https://github.com/blueprint-platform/openapi-generics/tree/v1.3.0/docs).
 
 ## What are you trying to do?
