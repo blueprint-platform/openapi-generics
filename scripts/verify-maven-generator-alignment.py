@@ -88,6 +88,16 @@ def verify_effective_pom(pom, version):
     )
 
 
+def verify_platform_bom(pom, platform):
+    managed = [
+        (pom_value(dep, "m:groupId"), pom_value(dep, "m:artifactId"), pom_value(dep, MAVEN_VERSION_ELEMENT))
+        for dep in pom.findall("m:dependencyManagement/m:dependencies/m:dependency", NS)
+    ]
+    expected = [(PLATFORM_GROUP, artifact, platform) for artifact in (CONTRACT, "openapi-generics-server-starter")]
+    require(sorted(managed) == sorted(expected), f"Unexpected platform BOM dependency management: {managed}")
+    require(not pom.findall("m:dependencies/m:dependency", NS), "Platform BOM adds project dependencies")
+
+
 def verify_loaded_classes(log, version):
     for artifact, java_class in (
         (PLUGIN, "org.openapitools.codegen.plugin.CodeGenMojo"),
@@ -142,6 +152,18 @@ def main():
 
         maven = ["mvn", "-B", "-ntp", f"-Dmaven.repo.local={repository}"]
         effective_pom_goal = [*maven, "org.apache.maven.plugins:maven-help-plugin:3.6.0:effective-pom"]
+        bom_effective = project / "effective-platform-bom.xml"
+        subprocess.run(
+            [
+                *effective_pom_goal,
+                f"-Dartifact={PLATFORM_GROUP}:openapi-generics-platform-bom:{platform}",
+                f"-Doutput={bom_effective}",
+            ],
+            cwd=project,
+            check=True,
+        )
+        verify_platform_bom(ET.parse(bom_effective).getroot(), platform)
+
         effective = project / "effective.xml"
         subprocess.run([*effective_pom_goal, f"-Doutput={effective}"], cwd=project, check=True)
         consumer = ET.parse(effective).getroot()
@@ -195,6 +217,7 @@ def main():
 
         print(f"PASS: consumer-selected OpenAPI Generator {version} aligned from extraction to compiled client")
         print(f"PASS: consumer-selected Springdoc common {springdoc} resolved and the compile contract remained overridable")
+        print(f"PASS: installed platform BOM {platform} manages only the contract and server starter")
 
 
 if __name__ == "__main__":

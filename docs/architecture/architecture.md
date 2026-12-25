@@ -155,9 +155,9 @@ providers avoid output dependencies that would introduce task cycles. Execution 
 during configuration and do not look up Project/task extensions at execution time. These choices
 support configuration-cache replay; they are not a general Isolated Projects or cache-relocation guarantee.
 
-The internal bill of materials (BOM) aligns platform dependencies, not consumer framework/tool versions. Exact current,
-minimum and negative references live in [compatibility](../compatibility.md); build wrappers and sample
-pins must not become universal consumer constraints.
+The optional platform BOM aligns the contract and server starter to the same release. The server
+starter owns its Springdoc compile/test reference. Consumers choose their frameworks and build tools
+within the current, minimum and negative references described in [compatibility](../compatibility.md).
 
 ## Validation and evidence
 
@@ -192,4 +192,4 @@ supported scope. See [compatibility](../compatibility.md) for platform support a
 - [Shared codegen](https://github.com/blueprint-platform/openapi-generics/blob/main/openapi-generics-java-codegen/README.md)
 - [Maven parent](https://github.com/blueprint-platform/openapi-generics/blob/main/openapi-generics-java-codegen-parent/README.md)
 - [Gradle plugin](https://github.com/blueprint-platform/openapi-generics/blob/main/openapi-generics-gradle-plugin/README.md)
-- [Internal BOM](https://github.com/blueprint-platform/openapi-generics/blob/main/openapi-generics-platform-bom/README.md)
+- [Platform dependency alignment BOM](https://github.com/blueprint-platform/openapi-generics/blob/main/openapi-generics-platform-bom/README.md)

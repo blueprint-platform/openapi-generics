@@ -52,6 +52,40 @@ dependencies {
 
 [Canonical Gradle producer build](https://github.com/blueprint-platform/openapi-generics/blob/main/samples/gradle/customer-service/producer/build.gradle.kts)
 
+## Optional: align platform dependencies
+
+Starting with 1.3.1, import `openapi-generics-platform-bom` if you want one version declaration for
+the server starter and shared contract. Keep choosing your own Springdoc version for your Boot line.
+[Upgrade guidance for earlier BOM imports](../compatibility.md#upgrading-the-platform-bom)
+
+In Maven, set `openapi-generics.version` to your chosen platform release and add this import.
+Then declare the starter and any directly used platform contract in `dependencies` without versions.
+
+```xml
+<dependencyManagement>
+  <dependencies>
+    <dependency>
+      <groupId>io.github.blueprint-platform</groupId>
+      <artifactId>openapi-generics-platform-bom</artifactId>
+      <version>${openapi-generics.version}</version>
+      <type>pom</type>
+      <scope>import</scope>
+    </dependency>
+  </dependencies>
+</dependencyManagement>
+```
+
+In Gradle, use `platform(...)` with `platformVersion` set to the chosen release.
+
+```kotlin
+dependencies {
+    implementation(platform("io.github.blueprint-platform:openapi-generics-platform-bom:$platformVersion"))
+    implementation("io.github.blueprint-platform:openapi-generics-server-starter")
+    implementation("io.github.blueprint-platform:openapi-generics-contract")
+    implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.3.1")
+}
+```
+
 ## Choose the envelope
 
 Use `ServiceResponse<T>` as the default envelope with no extra configuration. An endpoint can

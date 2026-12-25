@@ -14,7 +14,7 @@ for bugs. Follow the [Code of Conduct](CODE_OF_CONDUCT.md); report vulnerabiliti
 | Java reconstruction, optional DTO reuse and wrapper overlay | `openapi-generics-java-codegen` |
 | Selected Maven toolchain/template/source lifecycle | `openapi-generics-java-codegen-parent` |
 | Official Gradle plugin integration / lazy selected-task wiring | Independent `openapi-generics-gradle-plugin` build |
-| Internal dependency alignment | `openapi-generics-platform-bom` |
+| Optional contract and server starter version alignment | `openapi-generics-platform-bom` |
 
 Java contracts are authoritative, OpenAPI is their projection/protocol, and generated wrappers are
 transport bindings. Fix the owning source rather than generated output. BYOE (Bring Your Own Envelope) keeps envelope ownership

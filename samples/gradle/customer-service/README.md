@@ -5,6 +5,10 @@ A canonical producer → reusable client library → consumer web application, f
 Spring Boot **4.2.1**, Java **25 LTS**, Springdoc **3.3.1**, OpenAPI Generator **7.28.0** and Gradle **9.9.4**.
 [Consumer compatibility policy](../../../docs/compatibility.md)
 
+The producer imports the [optional platform BOM](../../../openapi-generics-platform-bom/README.md)
+to align its starter and contract dependencies. It selects Springdoc separately, and the client
+build selects its generation plugins independently.
+
 ## Modules and ownership
 
 | Module | Responsibility |
@@ -77,7 +81,8 @@ spec and never starts the producer. Generated Java remains under
 Use JDK 25. From the repository root, install platform **1.3.1-SNAPSHOT** from this checkout:
 
 ```bash
-mvn -pl openapi-generics-server-starter,openapi-generics-java-codegen -am install -DskipTests
+mvn -pl openapi-generics-platform-bom,openapi-generics-server-starter,openapi-generics-java-codegen \
+  -am install -DskipTests
 ```
 
 This checkout uses `includeBuild` for the plugin and restricted `mavenLocal()` for platform artifacts.

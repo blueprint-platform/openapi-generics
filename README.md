@@ -181,7 +181,7 @@ See [module ownership](docs/architecture/architecture.md#architecture-overview),
 | [Java codegen](openapi-generics-java-codegen/README.md) | Shared Java reconstruction semantics and wrapper templates |
 | [Maven parent](openapi-generics-java-codegen-parent/README.md) | Selected-toolchain coherence and Maven generation lifecycle |
 | [Gradle plugin](openapi-generics-gradle-plugin/README.md) | Official-plugin integration and selected-task wiring |
-| [platform bill of materials (BOM)](openapi-generics-platform-bom/README.md) | Internal platform dependency alignment |
+| [platform bill of materials (BOM)](openapi-generics-platform-bom/README.md) | Optional contract and server starter version alignment |
 
 </details>
 

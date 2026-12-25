@@ -8,6 +8,9 @@ This Maven stack uses Java 25 LTS, Spring Boot 4.1.4 and Springdoc 3.3.1. See th
 [compatibility reference](../../../docs/compatibility.md#current-references-and-integration-edges)
 for the other verification stacks.
 
+The producer imports the [optional platform BOM](../../../openapi-generics-platform-bom/README.md)
+to align its starter and contract dependencies. The producer selects Springdoc separately.
+
 ## Run and inspect
 
 First follow the [sample build prerequisites](../../README.md#repository-build-and-local-runtime-setup).

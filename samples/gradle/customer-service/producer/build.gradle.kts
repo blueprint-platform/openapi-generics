@@ -6,8 +6,10 @@ val platformVersion = providers.gradleProperty("platformVersion").get()
 
 dependencies {
     implementation(platform("org.springframework.boot:spring-boot-dependencies:4.2.1"))
+    implementation(platform("io.github.blueprint-platform:openapi-generics-platform-bom:$platformVersion"))
     implementation(project(":contract"))
-    implementation("io.github.blueprint-platform:openapi-generics-server-starter:$platformVersion")
+    implementation("io.github.blueprint-platform:openapi-generics-server-starter")
+    implementation("io.github.blueprint-platform:openapi-generics-contract")
     implementation("org.springframework.boot:spring-boot-starter-web")
     // Springdoc 3.3.1 is the verified reference for this Boot 4 sample.
     @Suppress("kotlin:S6624")

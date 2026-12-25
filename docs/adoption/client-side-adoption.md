@@ -134,6 +134,11 @@ in compile scope when using the platform types. In Gradle, use `api` at the same
 platform plugin. Give any application-owned contracts exposed by the adapter Maven compile scope or Gradle
 `api` scope.
 
+Projects that manage platform dependencies together can use the
+[optional platform BOM](server-side-adoption.md#optional-align-platform-dependencies) for the
+contract and server starter. Set the codegen parent or Gradle plugin version separately to keep it
+on the same platform release.
+
 In the canonical stacks, the client library compiles against the application’s framework. Import
 `org.springframework.boot:spring-boot-dependencies` in the client library using the corresponding
 Boot version. Scope the RestClient starter and Jakarta annotations for compilation.

@@ -19,6 +19,7 @@ This project follows a contract-first release discipline:
 
 ### Changed
 
+- The optional [platform BOM](openapi-generics-platform-bom/README.md) now aligns `openapi-generics-contract` and `openapi-generics-server-starter` to its release. If you relied on the BOM for `springdoc-openapi-starter-common`, declare the Springdoc version in your project or use the matching dependency from your Springdoc WebMVC starter.
 - Updated the public Maven quickstart and Boot 4 sample Docker builds to Maven 3.10.3. The quickstart verifies the distribution checksum and retains Maven Wrapper 3.3.4.
 - Updated the Gradle plugin, customer sample, and public quickstart wrappers to Gradle 9.9.4 with SHA-256 verification. The minimum tested Gradle version remains 9.0.0.
 - Updated the Java codegen artifact's SLF4J API dependency to 2.0.20. The host build continues to supply the logging provider.

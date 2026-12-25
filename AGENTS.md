@@ -21,7 +21,7 @@ for support policy, the [adoption guides](docs/adoption/index.md) for consumer s
 | `openapi-generics-java-codegen` | Shared `java-generics-contract` reconstruction semantics and template overlay. Resolve envelope/container identities from metadata without a direct dependency on the platform contract artifact. Generated clients still need the shared types they use. |
 | `openapi-generics-java-codegen-parent` | Maven generation lifecycle and selected-toolchain coherence |
 | `openapi-generics-gradle-plugin` | Official Gradle plugin integration; independent of the Maven reactor |
-| `openapi-generics-platform-bom` | Internal platform dependency alignment, not consumer framework/tool version selection |
+| `openapi-generics-platform-bom` | Optional same-release alignment for the contract and server starter |
 
 `java-generics-contract` extends upstream `JavaClientCodegen`. Keep reconstruction semantics in the shared
 generator and Maven and Gradle lifecycles independent. Ordinary model, API, authentication and transport
@@ -34,7 +34,7 @@ Consumers choose concrete framework/tool versions within supported policy. The p
 
 - Keep supported lines, current references, minimum edges and negative cases distinct. Consult
   [compatibility](docs/compatibility.md) for declared support and build configuration and executable tests
-  for exact values. Sample pins, compile baselines, internal BOM values and wrappers are surface-specific.
+  for exact values. Sample pins, compile baselines and wrappers are surface-specific.
   A current reference is a verification input or default, independent of the support minimum.
 - Verify stable upstream candidates against the official release notes or registry metadata. Check
   runtime and build-tool prerequisites before testing them on the existing implementation. Replace

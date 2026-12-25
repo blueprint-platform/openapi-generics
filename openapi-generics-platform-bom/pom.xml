@@ -16,14 +16,8 @@
 
     <name>openapi-generics-platform-bom</name>
     <description>
-        Internal dependency alignment BOM for OpenAPI Generics.
-        Provides shared version management for platform-owned dependencies.
-        Not intended for direct consumption by external projects.
+        Optional version alignment for the OpenAPI Generics contract and server starter.
     </description>
-
-    <properties>
-        <springdoc.version>2.10.3</springdoc.version>
-    </properties>
 
     <dependencyManagement>
         <dependencies>
@@ -31,13 +25,13 @@
             <dependency>
                 <groupId>io.github.blueprint-platform</groupId>
                 <artifactId>openapi-generics-contract</artifactId>
-                <version>${openapi-generics.version}</version>
+                <version>${project.version}</version>
             </dependency>
 
             <dependency>
-                <groupId>org.springdoc</groupId>
-                <artifactId>springdoc-openapi-starter-common</artifactId>
-                <version>${springdoc.version}</version>
+                <groupId>io.github.blueprint-platform</groupId>
+                <artifactId>openapi-generics-server-starter</artifactId>
+                <version>${project.version}</version>
             </dependency>
 
         </dependencies>

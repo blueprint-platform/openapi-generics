@@ -22,20 +22,13 @@
 
     <properties>
         <spring-boot.version>3.5.16</spring-boot.version>
+        <springdoc.version>2.10.3</springdoc.version>
         <jakarta.servlet-api.version>6.1.0</jakarta.servlet-api.version>
         <argLine/>
     </properties>
 
     <dependencyManagement>
         <dependencies>
-            <dependency>
-                <groupId>io.github.blueprint-platform</groupId>
-                <artifactId>openapi-generics-platform-bom</artifactId>
-                <version>${openapi-generics.version}</version>
-                <type>pom</type>
-                <scope>import</scope>
-            </dependency>
-
             <dependency>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-dependencies</artifactId>
@@ -51,6 +44,7 @@
         <dependency>
             <groupId>io.github.blueprint-platform</groupId>
             <artifactId>openapi-generics-contract</artifactId>
+            <version>${openapi-generics.version}</version>
         </dependency>
 
         <dependency>
@@ -62,6 +56,7 @@
         <dependency>
             <groupId>org.springdoc</groupId>
             <artifactId>springdoc-openapi-starter-common</artifactId>
+            <version>${springdoc.version}</version>
             <optional>true</optional>
         </dependency>
 
