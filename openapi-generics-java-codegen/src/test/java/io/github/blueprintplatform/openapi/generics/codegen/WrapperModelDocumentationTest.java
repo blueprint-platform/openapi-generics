@@ -15,13 +15,15 @@ import org.openapitools.codegen.DefaultGenerator;
 import org.openapitools.codegen.config.CodegenConfigurator;
 
 class WrapperModelDocumentationTest {
+  private static final String SHARED_CUSTOMER = "com.example.contract.CustomerDto";
+
   @TempDir Path directory;
 
   @ParameterizedTest
   @ValueSource(booleans = {false, true})
   void documentsSharedBindingsWithoutLinksToSuppressedOrReusedModels(boolean byoc)
       throws Exception {
-    var output = generate("restclient", true, byoc, "result");
+    var output = generate("restclient", true, byoc ? SHARED_CUSTOMER : null, "result");
     var direct = Files.readString(output.resolve("docs/ServiceResponseCustomerDto.md"));
     var page = Files.readString(output.resolve("docs/ServiceResponsePageCustomerDto.md"));
     var byoe = Files.readString(output.resolve("docs/ApiResponseCustomerDto.md"));
@@ -45,9 +47,21 @@ class WrapperModelDocumentationTest {
   }
 
   @Test
+  void documentsTheMappedJavaArgumentForAliasedPayloads() throws Exception {
+    String alias = "com.example.contract.SharedCustomer";
+    var output = generate("restclient", true, alias, "aliased");
+    var direct = Files.readString(output.resolve("docs/ServiceResponseCustomerDto.md"));
+    var page = Files.readString(output.resolve("docs/ServiceResponsePageCustomerDto.md"));
+
+    assertTrue(direct.contains("extends ServiceResponse<" + alias + ">"), direct);
+    assertTrue(page.contains("extends ServiceResponse<Page<" + alias + ">>"), page);
+    assertFalse(Files.exists(output.resolve("docs/CustomerDto.md")));
+  }
+
+  @Test
   void ordinaryModelAndEnumDocumentationRemainIdenticalToUpstream() throws Exception {
-    var baseline = generate("restclient", false, false, "baseline");
-    var overlaid = generate("restclient", true, false, "overlaid");
+    var baseline = generate("restclient", false, null, "baseline");
+    var overlaid = generate("restclient", true, null, "overlaid");
     for (var name : new String[] {"OrderDto", "Status", "CustomerDto"}) {
       assertEquals(
           Files.readString(baseline.resolve("docs/" + name + ".md")),
@@ -58,8 +72,8 @@ class WrapperModelDocumentationTest {
 
   @Test
   void overlayDoesNotChangeOtherLibraryDocumentation() throws Exception {
-    var baseline = generate("webclient", false, true, "baseline");
-    var overlaid = generate("webclient", true, true, "overlaid");
+    var baseline = generate("webclient", false, SHARED_CUSTOMER, "baseline");
+    var overlaid = generate("webclient", true, SHARED_CUSTOMER, "overlaid");
     for (var name :
         new String[] {
           "OrderDto",
@@ -75,7 +89,7 @@ class WrapperModelDocumentationTest {
     }
   }
 
-  private Path generate(String library, boolean overlay, boolean byoc, String name)
+  private Path generate(String library, boolean overlay, String externalType, String name)
       throws Exception {
     var output = directory.resolve(name);
     var config =
@@ -91,9 +105,8 @@ class WrapperModelDocumentationTest {
             .addGlobalProperty("modelTests", "false")
             .addAdditionalProperty("openApiNullable", false)
             .addAdditionalProperty("hideGenerationTimestamp", true);
-    if (byoc) {
-      config.addAdditionalProperty(
-          "openapi-generics.response-contract.CustomerDto", "com.example.contract.CustomerDto");
+    if (externalType != null) {
+      config.addAdditionalProperty("openapi-generics.response-contract.CustomerDto", externalType);
     }
     if (overlay) {
       var templates = directory.resolve("templates");

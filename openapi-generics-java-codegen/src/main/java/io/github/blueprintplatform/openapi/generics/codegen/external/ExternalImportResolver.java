@@ -16,6 +16,7 @@ import org.slf4j.LoggerFactory;
  *
  * <p>When the resolved type is registered in the {@link ExternalModelRegistry}, its fully qualified
  * Java type is published through {@code x-extra-imports} for consumption by the wrapper template.
+ * An aliased type is rendered as a fully qualified type argument to avoid simple-name conflicts.
  *
  * <p>Models that are not marked as wrapper schemas, do not expose a resolvable inner type, or do
  * not have a matching external contract registration are left unchanged.
@@ -23,6 +24,7 @@ import org.slf4j.LoggerFactory;
 public class ExternalImportResolver {
 
   private static final Logger log = LoggerFactory.getLogger(ExternalImportResolver.class);
+  private static final String EXTERNAL_PAYLOAD_TYPE = "x-external-payload-type";
 
   private final ExternalModelRegistry registry;
 
@@ -68,6 +70,9 @@ public class ExternalImportResolver {
     }
 
     vendorExtensions.put(CodegenVendorExtensions.EXTRA_IMPORTS, fqcn);
+    if (!fqcn.endsWith("." + type.get())) {
+      vendorExtensions.put(EXTERNAL_PAYLOAD_TYPE, fqcn);
+    }
 
     log.debug("External import applied: {} -> {}", type.get(), fqcn);
   }

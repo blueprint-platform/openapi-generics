@@ -1,10 +1,12 @@
+{{^vendorExtensions.x-external-payload-type}}
 {{#vendorExtensions.x-extra-imports}}
 import {{.}};
 {{/vendorExtensions.x-extra-imports}}
+{{/vendorExtensions.x-external-payload-type}}
 import {{vendorExtensions.x-envelope-import}};
 {{#vendorExtensions.x-data-container-type}}
 import {{vendorExtensions.x-data-container-type}};
 {{/vendorExtensions.x-data-container-type}}
 
-public class {{classname}} extends {{vendorExtensions.x-envelope-type}}<{{#vendorExtensions.x-data-container}}{{vendorExtensions.x-data-container}}<{{vendorExtensions.x-data-item}}>{{/vendorExtensions.x-data-container}}{{^vendorExtensions.x-data-container}}{{vendorExtensions.x-api-wrapper-datatype}}{{/vendorExtensions.x-data-container}}> {
+public class {{classname}} extends {{vendorExtensions.x-envelope-type}}<{{#vendorExtensions.x-data-container}}{{vendorExtensions.x-data-container}}<{{/vendorExtensions.x-data-container}}{{#vendorExtensions.x-external-payload-type}}{{.}}{{/vendorExtensions.x-external-payload-type}}{{^vendorExtensions.x-external-payload-type}}{{#vendorExtensions.x-data-container}}{{vendorExtensions.x-data-item}}{{/vendorExtensions.x-data-container}}{{^vendorExtensions.x-data-container}}{{vendorExtensions.x-api-wrapper-datatype}}{{/vendorExtensions.x-data-container}}{{/vendorExtensions.x-external-payload-type}}{{#vendorExtensions.x-data-container}}>{{/vendorExtensions.x-data-container}}> {
 }
