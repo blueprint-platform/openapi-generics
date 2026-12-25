@@ -1,7 +1,7 @@
 title: OpenAPI Generics
 description: Preserve shared Java envelope and container contracts across OpenAPI and generated clients.
 
-remote_theme: just-the-docs/just-the-docs
+remote_theme: just-the-docs/just-the-docs@efe4332af35d3f08924013d66aaf43d4583e3752
 
 plugins:
   - jekyll-remote-theme
