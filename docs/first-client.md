@@ -12,7 +12,7 @@ for Gradle. The RestClient examples
 use Jackson 3 with the Spring Boot BOM for their corresponding stack (**4.1.4** for Maven and
 **4.2.1** for Gradle). These are example inputs, independent of the supported version ranges.
 
-Use **JDK 21**. The included wrappers download Maven **3.10.3** or Gradle **9.9.4** on the first run.
+Use **JDK 25 LTS**. The included wrappers download Maven **3.10.3** or Gradle **9.9.4** on the first run.
 These versions make the example reproducible. Internet access is needed for the first build.
 No platform checkout build, local artifact install, producer process, BYOE or BYOC setup is needed.
 

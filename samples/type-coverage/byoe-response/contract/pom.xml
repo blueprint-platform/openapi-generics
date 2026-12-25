@@ -20,6 +20,10 @@
         Custom response contract used by the BYOE type coverage sample.
     </description>
 
+    <properties>
+        <java.version>25</java.version>
+    </properties>
+
     <build>
         <plugins>
             <plugin>

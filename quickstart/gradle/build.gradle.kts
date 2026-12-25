@@ -4,7 +4,7 @@ plugins {
     id("io.github.blueprint-platform.openapi-generics")
 }
 repositories { mavenCentral() }
-java { toolchain.languageVersion.set(JavaLanguageVersion.of(21)) }
+java { toolchain.languageVersion.set(JavaLanguageVersion.of(25)) }
 val platformVersion = providers.gradleProperty("platformVersion").get()
 
 dependencies {

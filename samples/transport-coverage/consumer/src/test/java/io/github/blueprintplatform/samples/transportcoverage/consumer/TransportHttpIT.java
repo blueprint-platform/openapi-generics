@@ -50,7 +50,7 @@ class TransportHttpIT {
                 "--server.address=127.0.0.1",
                 "--server.port=0",
                 "--logging.pattern.console=%msg%n",
-                "--logging.level.org.springframework.boot.web.embedded.tomcat.TomcatWebServer=INFO")
+                "--logging.level.org.springframework.boot.tomcat.TomcatWebServer=INFO")
             .directory(producerDirectory.toFile())
             .redirectErrorStream(true)
             .redirectOutput(producerLog.toFile())

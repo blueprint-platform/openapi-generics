@@ -20,9 +20,9 @@
     <description>Generated RestClient plus adapter for transport compatibility validation.</description>
 
     <properties>
-        <java.version>21</java.version>
+        <java.version>25</java.version>
 
-        <spring-boot.version>3.5.16</spring-boot.version>
+        <spring-boot.version>4.2.1</spring-boot.version>
         <openapi-generator.version>7.29.0</openapi-generator.version>
     </properties>
 
@@ -42,7 +42,7 @@
 
         <dependency>
             <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-web</artifactId>
+            <artifactId>spring-boot-starter-restclient</artifactId>
             <scope>provided</scope>
         </dependency>
 
@@ -90,8 +90,9 @@
                                 io.github.blueprintplatform.samples.transportcoverage.client.generated.invoker
                             </invokerPackage>
                             <configOptions>
-                                <useSpringBoot3>true</useSpringBoot3>
+                                <useSpringBoot4>true</useSpringBoot4>
                                 <serializationLibrary>jackson</serializationLibrary>
+                                <useJackson3>true</useJackson3>
                                 <openApiNullable>false</openApiNullable>
                                 <useAbstractionForFiles>true</useAbstractionForFiles>
                             </configOptions>

@@ -209,10 +209,9 @@ establish its own behavioral evidence.
 | Real-codegen E2E | Actual shared reconstruction artifact, generation, compilation and cache behavior; model-focused, with no Boot runtime |
 | [Canonical Boot 4 stack](../samples/gradle/customer-service/README.md) | Real producer/consumer applications, direct/page HTTP deserialization, errors, snapshot equality and clean-build cache reuse |
 
-The model-only E2E fixtures select Jakarta annotations with `useJakartaEe`, not a Spring Boot runtime.
-A `useSpringBoot3` generation option alone would not prove Boot 3.5 compatibility. Boot 3.5 remains
-verified by the [Maven Boot 3.5 stack](../samples/spring-boot-3/customer-service-client/README.md) and type-coverage builds;
-it is not a second Gradle default application stack. The public Gradle path above and canonical
-application reference use Boot 4/Jackson 3; those example choices do not change supported version lines.
+The model-only E2E fixtures select Jakarta annotations with `useJakartaEe`. The
+[Maven Boot 3.5 stack](../samples/spring-boot-3/customer-service-client/README.md) and the server
+starter tests verify Boot 3.5 runtime behavior. The public Gradle path and the canonical Gradle
+application use Boot 4 and Jackson 3.
 
 The repository sample uses `includeBuild` and restricted `mavenLocal()` to test this checkout. Those are development mechanisms, not release-consumer prerequisites. Standalone consumers use explicit plugin versions, Gradle Plugin Portal for plugin discovery, and Maven Central for project dependencies as above.

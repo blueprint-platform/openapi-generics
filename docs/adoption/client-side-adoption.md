@@ -26,7 +26,7 @@ metadata follow ordinary upstream Java generation.
 The examples use OpenAPI Generics 1.3.0 and the Spring Boot 4 / Jackson 3 RestClient profile.
 They select OpenAPI Generator 7.29.0 for Maven and 7.28.0 for Gradle. Choose a framework and generator
 combination from the [compatibility guide](../compatibility.md). To compile a first client with released artifacts, follow
-the [standalone quickstart](../first-client.md). Use its Java 21 configuration for a first build.
+the [standalone quickstart](../first-client.md) with JDK 25.
 
 ## Maven
 

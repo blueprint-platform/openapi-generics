@@ -156,7 +156,7 @@ Built-in containers are `List<T>`, `Set<T>` and the platform's `Page<T>` (distin
 
 Supported lines are **Java 17+**, Spring MVC on **Boot 3.5.x / 4.x**, **OpenAPI Generator 7.x**, Maven and
 **Gradle 9.x**. The current development OpenAPI Generator references are **7.29.0** for Maven
-and **7.28.0** for Gradle. Both Boot 4 references use Springdoc **3.3.1**.
+and **7.28.0** for Gradle. The Boot 4 samples use Springdoc **3.3.1**.
 See [compatibility](docs/compatibility.md) for verified combinations and integration-specific edges,
 and [contract scope](docs/compatibility.md#contract-scope) for supported shapes. Consumers select
 versions within the supported lines.

@@ -13,7 +13,8 @@ build-time evidence, not runtime HTTP interoperability or an application boundar
 
 Each execution owns output, API/model/invoker packages and cleanup. The customer execution maps
 `CustomerDto` to the application-owned shared contract through BYOC (Bring Your Own Contract); that mapping does not leak into
-the service-response execution. Both use the same shared reconstruction semantics.
+the service-response execution. Both generate RestClient code for Spring Boot 4 and Jackson 3.
+The module compiles with Java 25 and the Spring Boot 4.2.1 BOM.
 
 The compile probe intentionally references generated classes to test their presence and type bindings.
 It is not a public application API to copy; expose an adapter in an actual client library.

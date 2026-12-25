@@ -22,8 +22,10 @@ surfaces, including their repository development bootstrap.
 
 ## Repository build and local runtime setup
 
-Use JDK 25 for the full Maven sample reactor (some modules target Java 21, others Java 25); platform
-artifacts still target Java 17+. From the repository root:
+Use JDK 25 LTS for the full Maven sample reactor. The Boot 4 customer stacks, type and transport
+coverage, and all public quickstarts use Java 25. The multi-spec Maven client also compiles with
+Java 25 against the Boot 4.2 BOM. The dedicated Boot 3 Maven stack and its shared
+`customer-contract` still target Java 21. Platform artifacts target Java 17+. From the repository root:
 
 ```bash
 mvn clean install
