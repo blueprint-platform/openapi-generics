@@ -123,5 +123,20 @@ wrapper fields on their own. Save the verified document as input to client gener
 the spec diff whenever the HTTP contract changes.
 [Canonical type and envelope examples](https://github.com/blueprint-platform/openapi-generics/blob/main/samples/type-coverage/README.md)
 
+### Grouped and filtered documents
+
+Use the unfiltered default document for automatic projection. The starter discovers generic
+response types across the MVC application. A default document that excludes generic handlers through
+path, package, or method filters, or through hidden operations, can fail projection because their
+wrapper schemas are absent.
+
+Springdoc groups do not receive the starter customizer automatically. If your application can
+provide the exact set of Java response types for a group, supply them through a
+`ResponseTypeDiscoveryStrategy` used by a group-specific `OpenApiPipelineOrchestrator` and attach
+`orchestrator::run` with `GroupedOpenApi.Builder.addOpenApiCustomizer`. The application must keep
+that set aligned with the handlers Springdoc includes after all filters and hidden-operation rules.
+Verify the wrapper references and metadata in the generated group document before using it for
+client generation.
+
 [Maven or Gradle client adoption](client-side-adoption.md) ·
 [Compatibility reference](../compatibility.md) · [Architecture](../architecture/architecture.md)

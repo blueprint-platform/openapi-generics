@@ -27,6 +27,7 @@ This project follows a contract-first release discipline:
 - Updated the Gradle integration's embedded Spotless library to 4.12.0 for generated-source normalization.
 - `openapi-generics-java-codegen` drops its direct dependency on `openapi-generics-contract`. Generated clients still need the shared contract types they use. The Maven codegen parent supplies the platform contract. Gradle consumers declare it as an application dependency.
 - Clarified [Maven and Gradle adoption](docs/adoption/client-side-adoption.md) for existing OpenAPI specs, generated DTOs, and shared Java contracts. Added guidance on dependency scopes and BOM ownership.
+- Documented [the scope of automatic OpenAPI projection](docs/adoption/server-side-adoption.md#grouped-and-filtered-documents) and how to configure a Springdoc group when the application can supply its exact Java response types.
 - Updated the [Gradle customer sample](samples/gradle/customer-service/README.md) so the Boot application supplies and versions the Spring/Jackson runtime. Its client adapter continues to expose the shared Java contracts.
 - Completed Javadoc across the published Java modules.
 - Removed Google Analytics from the documentation site and stopped sending referrers with Scarf pixel requests.
@@ -35,6 +36,7 @@ This project follows a contract-first release discipline:
 
 - Aligned Maven build plugin versions across the platform reactor and the codegen parent, and made template preparation fail if either required model patch is missing. Existing Maven projects retain their selected OpenAPI Generator version.
 - Fixed the server starter retaining previously processed OpenAPI documents after cache eviction or with caching disabled. Reprocessing a document now validates it again after a failed projection.
+- OpenAPI documents with no discovered generic responses can now omit component schemas. A required wrapper still fails projection with `OpenApiProjectionException` and the wrapper name when its schema is missing, including when the entire schema map is absent.
 - Restored Docker Compose builds for the Boot 3 and Boot 4 customer samples and fixed recursive delete calls in the Boot 3 consumer.
 - Fixed the Boot 4 Maven sample's request error handler to use Jackson 3 exceptions and report unrecognized JSON fields in its 400 response.
 - Packaged the project's MIT license in binary, sources, and Javadoc JARs. The Java codegen binary and sources JARs also include the Apache 2.0 license and attribution for the adapted RestClient documentation template. The codegen POM declares the combined distribution as `MIT AND Apache-2.0`.

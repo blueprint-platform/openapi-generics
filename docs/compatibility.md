@@ -114,6 +114,8 @@ Generated wrappers are concrete transport/deserialization bindings. Keep generat
 wrapper classes behind a client adapter rather than making them application contracts.
 
 Projection is scoped to Spring MVC. WebFlux and other server frameworks are outside that scope.
+Automatic projection targets the unfiltered default Springdoc document. See the
+[grouped and filtered document guidance](adoption/server-side-adoption.md#grouped-and-filtered-documents).
 The shape boundaries exclude arbitrary nested generic graphs, unregistered container inference,
 and component names different from resolved Java simple names (including custom
 `@Schema(name = "...")`). Client reconstruction is scoped to Java. See
