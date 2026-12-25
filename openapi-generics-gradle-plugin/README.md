@@ -20,8 +20,9 @@ Current references are verification inputs, not universal consumer pins. See the
 
 ## Standalone consumer example
 
-The Gradle plugin supports the platform’s documented Spring Boot compatibility range, including
-**Boot 3.5.x and 4.x**. This direct-consumption example uses Boot 4 and Jackson 3.
+This direct-consumption example uses JDK **25 LTS**, Spring Boot **4.2.1** and Jackson 3.
+Choose the client library and runtime dependencies for your application.
+[Supported Spring Boot lines](../docs/compatibility.md#supported-lines)
 
 `settings.gradle.kts`:
 
@@ -49,15 +50,18 @@ repositories {
 }
 
 java {
-    toolchain.languageVersion.set(JavaLanguageVersion.of(21))
+    toolchain.languageVersion.set(JavaLanguageVersion.of(25))
 }
 
+val bootBom = "org.springframework.boot:spring-boot-dependencies:4.2.1"
+
 dependencies {
-    compileOnly(platform("org.springframework.boot:spring-boot-dependencies:4.2.1"))
+    compileOnly(platform(bootBom))
     api("io.github.blueprint-platform:openapi-generics-contract:1.3.0")
     compileOnlyApi("org.springframework:spring-web")
     compileOnlyApi("tools.jackson.core:jackson-databind")
     compileOnly("jakarta.annotation:jakarta.annotation-api")
+    testCompileOnly(platform(bootBom))
 }
 
 openApiGenerate {
@@ -79,7 +83,8 @@ openApiGenerate {
 ```
 
 This profile generates `jakarta.annotation.Generated`, `Nonnull` and `Nullable`, supplied by
-`jakarta.annotation-api` above.
+`jakarta.annotation-api` above. `testCompileOnly(platform(bootBom))` supplies version constraints
+when the library's test compile classpath resolves its `compileOnlyApi` dependencies.
 
 The generated API exposes Spring response types, and `ApiClient` exposes `RestClient` and
 `JsonMapper`. The application provides their runtime dependencies and the BOM constraints that
@@ -97,16 +102,16 @@ dependencies {
 The canonical Spring Boot sample uses the same application-owned runtime with a shared-contract
 adapter. See [Gradle dependency exposure and runtime ownership](../docs/adoption/client-side-adoption.md#gradle-dependency-exposure-and-runtime-ownership).
 
-Place the OpenAPI document at `spec/customer.yaml`. With a Gradle 9.x wrapper in the project, run:
+Place the OpenAPI document at `spec/customer.yaml`. Run this example with JDK 25 and the Gradle
+9.9.4 reference wrapper:
 
 ```bash
 ./gradlew build --configuration-cache
 ```
 
-The library, dependency platform and other dependencies above show one application setup. The
-[canonical stack](../samples/gradle/customer-service/README.md) demonstrates the Boot 4/Jackson 3
-application architecture. The producer selects Springdoc. The Boot 3.5 reference uses **2.10.3**,
-and both Boot 4 references use **3.3.1**. A client generation build does not need Springdoc or a running producer.
+The [canonical stack](../samples/gradle/customer-service/README.md) shows the same Boot 4/Jackson 3
+runtime behind a shared-contract adapter. The producer selects Springdoc and publishes the spec.
+Client generation reads that spec from disk.
 
 ## Configuration and generated-source wiring
 
@@ -174,7 +179,8 @@ Its `prepareRealCodegenRepository` task installs the codegen and client contract
 isolated Maven repository for the test consumers. Both suites resolve the plugin under test from a
 separate local publication repository. Shared test helpers live in `src/testSupport`.
 
-From this plugin directory:
+From this plugin directory, use JDK 21. The real-codegen E2E setup also needs Maven on `PATH`
+or an executable selected through `MAVEN_EXECUTABLE`.
 
 ```bash
 ./gradlew check

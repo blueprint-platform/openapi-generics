@@ -23,10 +23,11 @@ Save the producer’s OpenAPI document as `spec/customer.yaml` in the client lib
 hand-maintained document, use the same [wrapper metadata](server-side-adoption.md#check-the-projected-document). Schemas without wrapper
 metadata follow ordinary upstream Java generation.
 
-The examples use OpenAPI Generics 1.3.0 and the Spring Boot 4 / Jackson 3 RestClient profile.
-They select OpenAPI Generator 7.29.0 for Maven and 7.28.0 for Gradle. Choose a framework and generator
-combination from the [compatibility guide](../compatibility.md). To compile a first client with released artifacts, follow
-the [standalone quickstart](../first-client.md) with JDK 25.
+The examples use OpenAPI Generics 1.3.0, JDK 25 LTS and RestClient with Jackson 3. The Maven example
+uses the Spring Boot 4.1.4 BOM and OpenAPI Generator 7.29.0. The Gradle example uses the Spring Boot
+4.2.1 BOM and OpenAPI Generator 7.28.0. Choose the JDK, framework and generator versions for your
+project within the [supported lines](../compatibility.md#supported-lines). For a complete first
+build with bundled wrappers, use the [standalone quickstart](../first-client.md).
 
 ## Maven
 
@@ -44,6 +45,7 @@ and normalization. The example below uses the codegen parent.
   <relativePath/>
 </parent>
 <properties>
+  <java.version>25</java.version>
   <openapi-generator.version>7.29.0</openapi-generator.version>
 </properties>
 ```
@@ -83,7 +85,8 @@ supported generator version, set `openapi-generator.version` in this module. Add
 ## Gradle
 
 Apply both plugins in the client library. Plugin IDs resolve through the Gradle Plugin Portal.
-Project dependencies resolve through Maven Central.
+Project dependencies resolve through Maven Central. For this JDK 25 example, use the repository's
+Gradle 9.9.4 reference wrapper or a compatible Gradle version.
 
 ```kotlin
 plugins {
@@ -93,6 +96,10 @@ plugins {
 }
 
 repositories { mavenCentral() }
+
+java {
+    toolchain.languageVersion.set(JavaLanguageVersion.of(25))
+}
 
 openApiGenerate {
     generatorName.set("java-generics-contract")
@@ -125,13 +132,13 @@ platform plugin. Give any application-owned contracts exposed by the adapter Mav
 `api` scope.
 
 In the canonical stacks, the client library compiles against the application’s framework. Import
-the corresponding Spring Boot BOM in the client library and scope the RestClient starter and Jakarta
-annotations for compilation.
+`org.springframework.boot:spring-boot-dependencies` in the client library using the corresponding
+Boot version. Scope the RestClient starter and Jakarta annotations for compilation.
 
 | Dependency or version management | Maven | Gradle |
 | --- | --- | --- |
 | Boot BOM in the library | Import in `dependencyManagement` | `compileOnly(platform(...))` |
-| `spring-boot-starter-restclient` and `jakarta.annotation-api` in the library | `provided` | `compileOnly` |
+| `org.springframework.boot:spring-boot-starter-restclient` and `jakarta.annotation:jakarta.annotation-api` | `provided` | `compileOnly` |
 
 Use a regular runtime-capable dependency for transport components the adapter itself owns. For
 example, the Maven adapter configures Apache HttpClient and declares `httpclient5` at compile scope.
@@ -141,10 +148,12 @@ example, the Maven adapter configures Apache HttpClient and declares `httpclient
 ### Gradle dependency exposure and runtime ownership
 
 If the adapter exposes generated signatures containing Spring or Jackson types and the app supplies
-those libraries at runtime, use `compileOnlyApi` for those types. Make their versions resolvable on
-the app’s compile classpath through its Boot BOM or matching constraints. A standalone library that
-supplies its own framework runtime uses `implementation` for internal types and `api` for types in
-public signatures. [Gradle Java Library scopes](https://docs.gradle.org/current/userguide/java_library_plugin.html#sec:java_library_configurations)
+those libraries at runtime, use `compileOnlyApi` for those types. Supply the versions on the app’s
+compile classpath through its Boot BOM or matching constraints. If the library declares these
+dependencies without versions, add BOM constraints to its test compile classpath as well.
+A standalone library that supplies its own framework runtime uses `implementation` for internal
+types and `api` for types in public signatures.
+[Gradle Java Library scopes](https://docs.gradle.org/current/userguide/java_library_plugin.html#sec:java_library_configurations)
 
 ## Envelope and container identity come from the producer
 

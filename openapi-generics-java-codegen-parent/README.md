@@ -15,8 +15,10 @@ The consumer application declares the resulting JAR as a dependency.
 ```
 
 In the official generator execution, select `java-generics-contract`. The parent supplies the
-platform contract dependency. Add dependencies for your chosen client library and any
-application-owned types, then run `mvn clean verify`.
+platform contract dependency. Set `java.version` for the client library's compilation target and
+run Maven with a JDK that supports that target and the build plugins. The
+[Boot 4 quickstart](../quickstart/README.md) sets Java 25. Add dependencies for your chosen client
+library and any application-owned types, then run `mvn clean verify`.
 
 ## What the parent wires
 

@@ -98,9 +98,9 @@ uses the JAR as a dependency and manages its own framework runtime.
 
 ## Follow a complete application
 
-The **[canonical Gradle Boot 4 stack](samples/gradle/customer-service/README.md)** is a producer web app,
-a reusable client library and a consumer web app. Its acceptance tests start both real servers and
-call the consumer's HTTP endpoints through the full chain:
+The **[canonical Gradle stack](samples/gradle/customer-service/README.md)** uses Spring Boot 4 and
+Java 25 LTS. It includes a producer web app, a reusable client library and a consumer web app.
+Its acceptance tests start both servers and call the consumer's HTTP endpoints through the full chain:
 
 ```text
 Consumer controller → service → CustomerServiceClient

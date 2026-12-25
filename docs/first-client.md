@@ -8,13 +8,13 @@ nav_order: 2
 
 Start with one `Greeting` payload and the built-in `ServiceResponse<T>` envelope. Both builds use
 released **1.3.0** artifacts and official OpenAPI Generator **7.29.0** for Maven or **7.28.0**
-for Gradle. The RestClient examples
-use Jackson 3 with the Spring Boot BOM for their corresponding stack (**4.1.4** for Maven and
-**4.2.1** for Gradle). These are example inputs, independent of the supported version ranges.
+for Gradle. Both use Spring Boot 4 and Jackson 3 for RestClient, with the **4.1.4** BOM in Maven
+and the **4.2.1** BOM in Gradle. The [compatibility guide](compatibility.md) lists supported versions
+for your own project.
 
 Use **JDK 25 LTS**. The included wrappers download Maven **3.10.3** or Gradle **9.9.4** on the first run.
-These versions make the example reproducible. Internet access is needed for the first build.
-No platform checkout build, local artifact install, producer process, BYOE or BYOC setup is needed.
+The first build downloads the tools and released dependencies from public repositories. It uses the
+bundled spec as its input.
 
 ## Get the files
 

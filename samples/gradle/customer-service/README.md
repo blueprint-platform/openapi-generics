@@ -1,9 +1,9 @@
 # Gradle customer application stack
 
 A canonical producer → reusable client library → consumer web application, following the
-[Spring Boot 4 Maven stack](../../spring-boot-4/customer-service-client/README.md). References:
-Spring Boot **4.2.1**, Java **25**, Springdoc **3.3.1**, OpenAPI Generator **7.28.0**, Gradle **9.9.4**.
-These are sample verification inputs, not consumer support minimums.
+[Spring Boot 4 Maven stack](../../spring-boot-4/customer-service-client/README.md). This stack uses
+Spring Boot **4.2.1**, Java **25 LTS**, Springdoc **3.3.1**, OpenAPI Generator **7.28.0** and Gradle **9.9.4**.
+[Consumer compatibility policy](../../../docs/compatibility.md)
 
 ## Modules and ownership
 
@@ -50,9 +50,8 @@ response and its ProblemDetail schema. Ordinary error-model generation remains u
 `ApiProblemException`, retaining the HTTP status/title/detail for the sample's error contract. Empty or
 malformed error bodies get a safe status-preserving fallback; transport/response-conversion failures
 become 502. The consumer's `CustomerConsumerExceptionHandler` maps this stable exception to an
-`application/problem+json` response. The consumer owns the outgoing problem instance URI. Invalid
-consumer path parameters use Boot MVC's normal 400 ProblemDetail handling. Spring Framework 7.1
-leaves `ProblemDetail.instance` unset unless the application supplies a value.
+`application/problem+json` response and sets the outgoing problem instance URI. Invalid
+consumer path parameters use Boot MVC's normal 400 ProblemDetail handling.
 
 ## Generation and reconstruction
 
@@ -61,7 +60,7 @@ Producer Java contract → committed spec/customer-api-docs.json
   → client generateCustomerClient → normalized generated bindings → client library
 ```
 
-The consumer build chooses the official generator plugin and normal generator options. The platform
+The root build selects the official generator plugin version. The client module configures generation. The platform
 plugin provisions its matching codegen, discovers upstream templates from the running official
 plugin, prepares selected tasks, registers generated sources/compilation dependencies and normalizes
 output before task snapshots. The sample uses a custom `GenerateTask`, `java-generics-contract`,

@@ -22,7 +22,7 @@ Values/enums/DTOs are representative, not a claim of arbitrary generic-graph sup
 | Application containers | `/types/windows/{summaries,statuses}`; `/types/batches/{summaries,statuses}` | Window<T> / Batch<T> |
 | Async (producer + consumer probe) | `/types/async/address`, `/types/async/paged-summaries` | `CompletionStage` / `DeferredResult` unwrap to the existing direct/page bindings |
 
-The POMs/configuration register application containers; shared `contract` has no framework dependency.
+The producer's `application.yml` registers the containers. The shared `contract` module is framework-independent.
 
 ## Build evidence and its limits
 

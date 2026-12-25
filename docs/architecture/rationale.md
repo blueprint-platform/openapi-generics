@@ -50,7 +50,9 @@ ResponseEntity<ServiceResponse<Page<CustomerDto>>> getCustomers(...)
 ResponseEntity<ApiResponse<List<OrderDto>>> getOrders(...)
 ```
 
-A single envelope definition (`ServiceResponse<T>`) combined with different payload types provides consistency for metadata, pagination, and error handling while allowing payload variation. The generic parameter `T` carries type identity that is meaningful to both compilers and developers.
+A single envelope definition (`ServiceResponse<T>`) gives successful responses a consistent metadata
+structure while allowing different payloads, including a shared `Page<T>` for pagination. The
+generic parameter `T` carries the payload's type identity.
 
 When these contracts are exposed through OpenAPI for client generation, the resulting artifacts often diverge from the original type relationships. Standard generation produces new named schemas for each unique envelope-plus-payload combination. The generated client no longer references the original contract type; it receives a structurally similar but independent definition. Over multiple service boundaries this produces duplicated models, additional mapping layers, and gradual divergence between the authoritative contract and the types consumed by downstream systems.
 
