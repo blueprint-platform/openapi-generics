@@ -42,10 +42,8 @@
         <dependencies>
             <dependency>
                 <groupId>io.github.blueprint-platform</groupId>
-                <artifactId>openapi-generics-platform-bom</artifactId>
+                <artifactId>openapi-generics-contract</artifactId>
                 <version>${openapi-generics.version}</version>
-                <type>pom</type>
-                <scope>import</scope>
             </dependency>
         </dependencies>
     </dependencyManagement>

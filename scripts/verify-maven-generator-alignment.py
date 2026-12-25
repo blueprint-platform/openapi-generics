@@ -1,4 +1,4 @@
-"""Check a consumer-selected generator against the installed Maven codegen parent."""
+"""Check generator alignment and dependency ownership with the installed Maven codegen parent."""
 
 import os
 from pathlib import Path
@@ -11,12 +11,16 @@ import xml.etree.ElementTree as ET
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
-NS = {"m": "http://maven.apache.org/POM/4.0.0"}
+POM_NAMESPACE = "http://maven.apache.org/POM/4.0.0"
+NS = {"m": POM_NAMESPACE}
 MAVEN_VERSION_ELEMENT = "m:version"
 OAG_GROUP = "org.openapitools"
 GENERATOR = "openapi-generator"
 PLUGIN = f"{GENERATOR}-maven-plugin"
 CORE = f"{GENERATOR}-core"
+PLATFORM_GROUP = "io.github.blueprint-platform"
+CONTRACT = "openapi-generics-contract"
+SPRINGDOC_GROUP = "org.springdoc"
 
 
 def require(condition, message):
@@ -28,12 +32,33 @@ def pom_value(element, path):
     return element.findtext(path, namespaces=NS)
 
 
-def verify_effective_pom(path, version):
-    pom = ET.parse(path).getroot()
+def add_dependency(dependencies, group, artifact, version):
+    dependency = ET.SubElement(dependencies, f"{{{POM_NAMESPACE}}}dependency")
+    for tag, value in (("groupId", group), ("artifactId", artifact), ("version", version)):
+        ET.SubElement(dependency, f"{{{POM_NAMESPACE}}}{tag}").text = value
+
+
+def verify_contract_dependency(pom, version):
+    contract = f"m:dependency[m:groupId='{PLATFORM_GROUP}'][m:artifactId='{CONTRACT}']"
+    for section in ("m:dependencies", "m:dependencyManagement/m:dependencies"):
+        dependency = pom.find(f"{section}/{contract}", NS)
+        require(
+            dependency is not None
+            and pom_value(dependency, MAVEN_VERSION_ELEMENT) == version
+            and pom_value(dependency, "m:scope") in (None, "compile"),
+            f"Expected {CONTRACT}:{version} in compile scope under {section}",
+        )
+
+
+def verify_effective_pom(pom, version):
     managed = pom.findall("m:dependencyManagement/m:dependencies/m:dependency", NS)
     require(
         not any(pom_value(dep, "m:groupId") == OAG_GROUP for dep in managed),
         "Platform dependency management pins OpenAPI Generator in the consumer",
+    )
+    require(
+        not any(pom_value(dep, "m:groupId") == SPRINGDOC_GROUP for dep in managed),
+        "The codegen parent adds Springdoc dependency management to the consumer",
     )
 
     plugin = pom.find(f"./m:build/m:plugins/m:plugin[m:artifactId='{PLUGIN}']", NS)
@@ -82,6 +107,8 @@ def main():
     repository, version = Path(sys.argv[1]).resolve(), sys.argv[2]
     platform_pom = ET.parse(ROOT / "pom.xml").getroot()
     platform = pom_value(platform_pom, MAVEN_VERSION_ELEMENT)
+    producer_pom = ET.parse(ROOT / "samples/spring-boot-4/customer-service/pom.xml").getroot()
+    springdoc = pom_value(producer_pom, "m:properties/m:springdoc-openapi-starter.version")
     reference = pom_value(platform_pom, "m:properties/m:openapi-generator.version")
     require(version != reference, "The consumer fixture must select a version different from the platform reference")
 
@@ -103,16 +130,23 @@ def main():
         properties.find("m:openapi-generator.version", NS).text = version
         # The alignment check runs in the JDK 21 core job.
         properties.find("m:java.version", NS).text = "21"
+        # Select the Boot 4 producer's Springdoc version in the consumer fixture only.
+        add_dependency(
+            pom.find("m:dependencies", NS),
+            SPRINGDOC_GROUP,
+            "springdoc-openapi-starter-webmvc-ui",
+            springdoc,
+        )
         ET.register_namespace("", NS["m"])
         pom.write(pom_file, encoding="utf-8", xml_declaration=True)
 
         maven = ["mvn", "-B", "-ntp", f"-Dmaven.repo.local={repository}"]
+        effective_pom_goal = [*maven, "org.apache.maven.plugins:maven-help-plugin:3.6.0:effective-pom"]
         effective = project / "effective.xml"
-        subprocess.run(
-            [*maven, "org.apache.maven.plugins:maven-help-plugin:3.6.0:effective-pom", f"-Doutput={effective}"],
-            cwd=project, check=True,
-        )
-        verify_effective_pom(effective, version)
+        subprocess.run([*effective_pom_goal, f"-Doutput={effective}"], cwd=project, check=True)
+        consumer = ET.parse(effective).getroot()
+        verify_effective_pom(consumer, version)
+        verify_contract_dependency(consumer, platform)
 
         subprocess.run([*maven, "dependency:unpack@extract-openapi-model-template"], cwd=project, check=True)
         template = project / "target/effective-templates/Java/model.mustache"
@@ -129,9 +163,15 @@ def main():
         verify_loaded_classes((project / "generator-classes.log").read_text(), version)
 
         classpath = (project / "target/consumer-classpath.txt").read_text().strip().split(os.pathsep)
+        jars = [Path(entry).name for entry in classpath]
         require(
-            not any(Path(entry).name.startswith(f"{GENERATOR}-") for entry in classpath),
+            not any(jar.startswith(f"{GENERATOR}-") for jar in jars),
             "Generator tooling leaked onto the consumer application classpath",
+        )
+        springdoc_common = [jar for jar in jars if jar.startswith("springdoc-openapi-starter-common-")]
+        require(
+            springdoc_common == [f"springdoc-openapi-starter-common-{springdoc}.jar"],
+            f"Expected Springdoc common {springdoc} on the consumer classpath, found {springdoc_common}",
         )
         generated = project / "target/generated-sources/openapi/src/gen/java/example/generated/model"
         binding = (generated / "ServiceResponseGreeting.java").read_text()
@@ -144,7 +184,17 @@ def main():
         ):
             require((project / f"target/classes/{name}.class").is_file(), f"Missing compiled class: {name}")
         require("{{>api_wrapper}}" in template.read_text(), "Generated client did not have the patched model template")
+
+        # Effective POM evaluation can verify a distinct consumer version without resolving it.
+        override = "consumer-contract-override"
+        add_dependency(pom.find("m:dependencyManagement/m:dependencies", NS), PLATFORM_GROUP, CONTRACT, override)
+        pom.write(pom_file, encoding="utf-8", xml_declaration=True)
+        overridden = project / "effective-contract-override.xml"
+        subprocess.run([*effective_pom_goal, f"-Doutput={overridden}"], cwd=project, check=True)
+        verify_contract_dependency(ET.parse(overridden).getroot(), override)
+
         print(f"PASS: consumer-selected OpenAPI Generator {version} aligned from extraction to compiled client")
+        print(f"PASS: consumer-selected Springdoc common {springdoc} resolved and the compile contract remained overridable")
 
 
 if __name__ == "__main__":

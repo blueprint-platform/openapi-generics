@@ -12,8 +12,9 @@ Applications normally start with the [server starter](../openapi-generics-server
 | `openapi-generics-contract` | Align platform-owned shared Java types |
 | `springdoc-openapi-starter-common` | Internal projection infrastructure baseline |
 
-Platform modules import the same-release BOM. The build POM is the authority for exact values;
-[compatibility](../docs/compatibility.md) distinguishes starter compile/test baselines from consumer runtime choices.
+The server starter imports the same-release BOM for its build. The build POM defines the exact
+versions. [Compatibility](../docs/compatibility.md) distinguishes starter compile/test baselines
+from consumer runtime choices.
 
 ## What stays consumer-owned
 

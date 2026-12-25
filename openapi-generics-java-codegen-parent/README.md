@@ -36,9 +36,14 @@ proves compilation/isolation, not normalization of every custom root.
 ## One selected upstream toolchain
 
 `openapi-generator.version` aligns the official Maven plugin, `openapi-generator-core`,
-`openapi-generator` and upstream template extraction. Override this property within supported policy,
-not these pieces independently. The platform codegen version follows the platform release; the
-internal bill of materials (BOM) does not pin consumer OAG or Boot runtimes. [Version roles →](../docs/compatibility.md)
+`openapi-generator` and upstream template extraction. Set this property to your chosen version within
+supported policy to keep those components aligned. The platform codegen version follows the platform
+release. [Version roles](../docs/compatibility.md#version-ownership-and-build-coherence)
+
+Starting with 1.3.1, the parent's project dependency management covers only
+`openapi-generics-contract`, which it supplies at compile scope. Consumer projects own their
+framework and runtime versions. If a project relied on this parent for a Springdoc version, declare
+that version in the project's dependency management or on the dependency when upgrading.
 
 BYOE (Bring Your Own Envelope) is producer envelope ownership; the client reads `x-api-wrapper-type` and supplies that shared
 envelope dependency. Optional BYOC (Bring Your Own Contract) is a client mapping for existing DTOs. Neither changes ordinary

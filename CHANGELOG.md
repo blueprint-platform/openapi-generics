@@ -36,6 +36,7 @@ This project follows a contract-first release discipline:
 
 ### Fixed
 
+- Fixed the Maven codegen parent overriding consumer-selected Springdoc dependencies. If your project relied on the parent for a Springdoc version, declare that version in your project.
 - Aligned Maven build plugin versions across the platform reactor and the codegen parent, and made template preparation fail if either required model patch is missing. Existing Maven projects retain their selected OpenAPI Generator version.
 - Fixed the server starter retaining previously processed OpenAPI documents after cache eviction or with caching disabled. Reprocessing a document now validates it again after a failed projection.
 - OpenAPI documents with no discovered generic responses can now omit component schemas. A required wrapper still fails projection with `OpenApiProjectionException` and the wrapper name when its schema is missing, including when the entire schema map is absent.
