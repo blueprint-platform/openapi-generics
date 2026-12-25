@@ -5,8 +5,9 @@ specific projection, reconstruction or build behavior; they are not alternative 
 
 | Goal | Sample | What it demonstrates |
 | --- | --- | --- |
-| Run a Gradle Boot 4 application | [Canonical customer stack](gradle/customer-service/README.md) | Two real web apps, reusable client adapter, shared BYOC (Bring Your Own Contract) DTO, direct/page HTTP, errors and cache replay |
-| Use Maven with Boot 3 or Boot 4 | [Boot 3 client](spring-boot-3/customer-service-client/README.md) / [Boot 4 client](spring-boot-4/customer-service-client/README.md) | Producer → committed spec → client adapter → consumer. Boot 3 reuses the DTO through BYOC; Boot 4 maps the generated DTO at the adapter boundary. |
+| Run a Gradle Boot 4 application | [Canonical customer stack](gradle/customer-service/README.md) | Two web apps, reusable client adapter, shared BYOC (Bring Your Own Contract) DTO, direct/page HTTP, errors and cache replay |
+| Run a Maven Boot 4 application | [Maven customer stack](spring-boot-4/customer-service-client/README.md) | Producer, committed spec, client adapter with explicit DTO mapping and consumer |
+| Verify Boot 3.5 compatibility | [Dedicated Maven customer stack](spring-boot-3/customer-service-client/README.md) | Java 21 stack with a shared DTO reused through BYOC |
 | Inspect built-in envelope and container shapes | [ServiceResponse coverage](type-coverage/service-response/README.md) | Scalars/value/DTO/List/Set/Page/custom containers and representative MVC async projection |
 | Keep an application-owned envelope | [BYOE (Bring Your Own Envelope) coverage](type-coverage/byoe-response/README.md) | `ApiResponse<T>` ownership, shared containers and generated binding compilation |
 | Check multipart/binary/form interoperability | [Transport coverage](transport-coverage/README.md) | Ordinary upstream RestClient transport alongside generic JSON bindings |
@@ -22,11 +23,15 @@ surfaces, including their repository development bootstrap.
 
 ## Repository build and local runtime setup
 
-Use JDK 25 for the full Maven sample reactor (some modules target Java 21, others Java 25); platform
-artifacts still target Java 17+. From the repository root:
+The Boot 4 customer stacks, coverage samples and public quickstarts use Java 25 LTS. The dedicated
+Boot 3.5 stack and the Maven stacks' shared `customer-contract` target Java 21. Platform artifacts
+target Java 17 bytecode. From the repository root, install the core artifacts before building the
+full Maven sample reactor:
 
 ```bash
+# JDK 21
 mvn clean install
+# Switch to JDK 25
 mvn -f samples/pom.xml clean verify
 ```
 
@@ -40,6 +45,17 @@ mvn -f samples/pom.xml install
 The Gradle stack is a separate build; follow its [bootstrap and verification instructions](gradle/customer-service/README.md).
 These local installs/composite builds are development setup, not public-consumer requirements.
 For an independent project, use the [adoption guides](../docs/adoption/index.md).
+
+### Boot 3.5 compatibility build
+
+After installing the core artifacts, use JDK 21 to build and install just the dedicated Boot 3.5
+stack and its sample dependencies:
+
+```bash
+mvn -f samples/pom.xml \
+  -pl spring-boot-3/customer-service,spring-boot-3/customer-service-client,spring-boot-3/customer-service-consumer \
+  -am clean install
+```
 
 ## Run the Maven customer applications
 

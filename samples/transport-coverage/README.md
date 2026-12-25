@@ -4,6 +4,8 @@ Check ordinary upstream multipart, binary download and form-urlencoded behavior 
 `ServiceResponse<T>` reconstruction. The platform does not supply custom transport templates or take
 ownership of HTTP serialization merely because this harness exercises it.
 
+The harness uses Java 25, Spring Boot 4.2.1 and Jackson 3. The producer uses Springdoc 3.3.1.
+
 ## Routes and modules
 
 | Scenario | Producer route | Result |

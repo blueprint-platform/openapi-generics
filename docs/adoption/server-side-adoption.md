@@ -15,9 +15,10 @@ Java client. Your producer keeps its application build and framework version man
 
 ## Add the projection dependencies
 
-Add the starter and Springdoc to your existing Spring MVC application. The Maven example follows
-the Boot 4.1 producer and the Gradle example follows the Boot 4.2 producer. Both use the released
-platform version 1.3.0. [Supported Spring Boot and Springdoc combinations](../compatibility.md#current-references-and-integration-edges)
+Add the starter and Springdoc to your existing Spring MVC application. Both examples use released
+platform version 1.3.0 and follow the Java 25 producer samples. Maven follows the Spring Boot 4.1.4
+producer and Gradle follows the Spring Boot 4.2.1 producer. Select Springdoc for your application's
+Boot line. [Supported Spring Boot and Springdoc combinations](../compatibility.md#supported-lines)
 
 ### Maven
 
@@ -80,9 +81,9 @@ as a shared Java dependency for the client library.
 | Shared platform page | `ServiceResponse<Page<CustomerDto>>` |
 | Registered application container | `ServiceResponse<Window<CustomerDto>>` |
 
-BYOE supports the same payload shapes. Use `Page<T>` from the platform contract module. Spring MVC
-methods can wrap these responses in `ResponseEntity`, `CompletionStage`/`Future`, `DeferredResult`
-or `WebAsyncTask`. Use `@Schema(enumAsRef = true)` for enum payloads.
+BYOE supports the same payload shapes. Use `Page<T>` from the platform contract module. The starter
+projects responses wrapped in `ResponseEntity` and supported MVC async types such as
+`CompletionStage`, `DeferredResult` and `WebAsyncTask`. Use `@Schema(enumAsRef = true)` for enum payloads.
 
 Keep component schema names aligned with the Java simple type names. See the [full shape boundaries](../compatibility.md#contract-scope)
 for the limits on nested generic graphs and non-MVC integrations.

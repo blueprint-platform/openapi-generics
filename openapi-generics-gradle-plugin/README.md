@@ -20,8 +20,9 @@ Current references are verification inputs, not universal consumer pins. See the
 
 ## Standalone consumer example
 
-The Gradle plugin supports the platform’s documented Spring Boot compatibility range, including
-**Boot 3.5.x and 4.x**. This direct-consumption example uses Boot 4 and Jackson 3.
+This direct-consumption example uses JDK **25 LTS**, Spring Boot **4.2.1** and Jackson 3.
+Choose the client library and runtime dependencies for your application.
+[Supported Spring Boot lines](../docs/compatibility.md#supported-lines)
 
 `settings.gradle.kts`:
 
@@ -49,15 +50,18 @@ repositories {
 }
 
 java {
-    toolchain.languageVersion.set(JavaLanguageVersion.of(21))
+    toolchain.languageVersion.set(JavaLanguageVersion.of(25))
 }
 
+val bootBom = "org.springframework.boot:spring-boot-dependencies:4.2.1"
+
 dependencies {
-    compileOnly(platform("org.springframework.boot:spring-boot-dependencies:4.2.1"))
+    compileOnly(platform(bootBom))
     api("io.github.blueprint-platform:openapi-generics-contract:1.3.0")
     compileOnlyApi("org.springframework:spring-web")
     compileOnlyApi("tools.jackson.core:jackson-databind")
     compileOnly("jakarta.annotation:jakarta.annotation-api")
+    testCompileOnly(platform(bootBom))
 }
 
 openApiGenerate {
@@ -79,7 +83,8 @@ openApiGenerate {
 ```
 
 This profile generates `jakarta.annotation.Generated`, `Nonnull` and `Nullable`, supplied by
-`jakarta.annotation-api` above.
+`jakarta.annotation-api` above. `testCompileOnly(platform(bootBom))` supplies version constraints
+when the library's test compile classpath resolves its `compileOnlyApi` dependencies.
 
 The generated API exposes Spring response types, and `ApiClient` exposes `RestClient` and
 `JsonMapper`. The application provides their runtime dependencies and the BOM constraints that
@@ -97,16 +102,16 @@ dependencies {
 The canonical Spring Boot sample uses the same application-owned runtime with a shared-contract
 adapter. See [Gradle dependency exposure and runtime ownership](../docs/adoption/client-side-adoption.md#gradle-dependency-exposure-and-runtime-ownership).
 
-Place the OpenAPI document at `spec/customer.yaml`. With a Gradle 9.x wrapper in the project, run:
+Place the OpenAPI document at `spec/customer.yaml`. Run this example with JDK 25 and the Gradle
+9.9.4 reference wrapper:
 
 ```bash
 ./gradlew build --configuration-cache
 ```
 
-The library, dependency platform and other dependencies above show one application setup. The
-[canonical stack](../samples/gradle/customer-service/README.md) demonstrates the Boot 4/Jackson 3
-application architecture. The producer selects Springdoc. The Boot 3.5 reference uses **2.10.3**,
-and both Boot 4 references use **3.3.1**. A client generation build does not need Springdoc or a running producer.
+The [canonical stack](../samples/gradle/customer-service/README.md) shows the same Boot 4/Jackson 3
+runtime behind a shared-contract adapter. The producer selects Springdoc and publishes the spec.
+Client generation reads that spec from disk.
 
 ## Configuration and generated-source wiring
 
@@ -174,7 +179,8 @@ Its `prepareRealCodegenRepository` task installs the codegen and client contract
 isolated Maven repository for the test consumers. Both suites resolve the plugin under test from a
 separate local publication repository. Shared test helpers live in `src/testSupport`.
 
-From this plugin directory:
+From this plugin directory, use JDK 21. The real-codegen E2E setup also needs Maven on `PATH`
+or an executable selected through `MAVEN_EXECUTABLE`.
 
 ```bash
 ./gradlew check
@@ -209,10 +215,9 @@ establish its own behavioral evidence.
 | Real-codegen E2E | Actual shared reconstruction artifact, generation, compilation and cache behavior; model-focused, with no Boot runtime |
 | [Canonical Boot 4 stack](../samples/gradle/customer-service/README.md) | Real producer/consumer applications, direct/page HTTP deserialization, errors, snapshot equality and clean-build cache reuse |
 
-The model-only E2E fixtures select Jakarta annotations with `useJakartaEe`, not a Spring Boot runtime.
-A `useSpringBoot3` generation option alone would not prove Boot 3.5 compatibility. Boot 3.5 remains
-verified by the [Maven Boot 3.5 stack](../samples/spring-boot-3/customer-service-client/README.md) and type-coverage builds;
-it is not a second Gradle default application stack. The public Gradle path above and canonical
-application reference use Boot 4/Jackson 3; those example choices do not change supported version lines.
+The model-only E2E fixtures select Jakarta annotations with `useJakartaEe`. The
+[Maven Boot 3.5 stack](../samples/spring-boot-3/customer-service-client/README.md) and the server
+starter tests verify Boot 3.5 runtime behavior. The public Gradle path and the canonical Gradle
+application use Boot 4 and Jackson 3.
 
 The repository sample uses `includeBuild` and restricted `mavenLocal()` to test this checkout. Those are development mechanisms, not release-consumer prerequisites. Standalone consumers use explicit plugin versions, Gradle Plugin Portal for plugin discovery, and Maven Central for project dependencies as above.

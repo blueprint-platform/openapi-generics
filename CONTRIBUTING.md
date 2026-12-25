@@ -23,10 +23,10 @@ is not platform-owned merely because a sample exercises it.
 
 ## Development setup
 
-Use JDK 21 for core/plugin verification and JDK 25 for the complete sample suite. Platform bytecode
-targets Java 17+. Use a Maven version compatible with the selected official generator plugin (local verification uses
-3.10.3), and repository Gradle wrappers; exact compatibility roles are in
-[compatibility](docs/compatibility.md).
+Use JDK 21 for core and plugin verification, and JDK 25 LTS for the full sample suite and the public
+quickstarts. Platform bytecode targets Java 17. Use a Maven version compatible with the selected
+official generator plugin (local verification uses 3.10.3) and the repository Gradle wrappers.
+[Build and runtime compatibility](docs/compatibility.md)
 
 Create a focused branch, update tests/documentation at the affected layer, and avoid unrelated refactors.
 Use the repository's Java formatting standard. Existing commit categories include `feature:`,

@@ -99,7 +99,10 @@ def main():
         pom = ET.parse(pom_file)
         parent = pom.find("m:parent", NS)
         parent.find(MAVEN_VERSION_ELEMENT, NS).text = platform
-        pom.find("m:properties/m:openapi-generator.version", NS).text = version
+        properties = pom.find("m:properties", NS)
+        properties.find("m:openapi-generator.version", NS).text = version
+        # The alignment check runs in the JDK 21 core job.
+        properties.find("m:java.version", NS).text = "21"
         ET.register_namespace("", NS["m"])
         pom.write(pom_file, encoding="utf-8", xml_declaration=True)
 

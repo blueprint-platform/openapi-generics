@@ -7,8 +7,6 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.request;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -20,12 +18,14 @@ import org.springdoc.core.customizers.OpenApiCustomizer;
 import org.springdoc.core.models.GroupedOpenApi;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.TestConfiguration;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Import;
 import org.springframework.test.web.servlet.MockMvc;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -111,22 +111,22 @@ class OpenApiSnapshotGenerationTest {
     JsonNode asyncSchema = responseSchema(document, asyncPath);
     JsonNode synchronousSchema = responseSchema(document, synchronousPath);
 
-    assertThat(asyncSchema.path("$ref").asText()).isEqualTo("#/components/schemas/" + wrapper);
+    assertThat(asyncSchema.path("$ref").asString()).isEqualTo("#/components/schemas/" + wrapper);
     assertThat(asyncSchema).isEqualTo(synchronousSchema);
 
     JsonNode binding = document.path("components").path("schemas").path(wrapper);
     assertThat(binding.path("x-api-wrapper").asBoolean()).isTrue();
-    assertThat(binding.path("x-api-wrapper-type").asText())
+    assertThat(binding.path("x-api-wrapper-type").asString())
         .isEqualTo(
             "io.github.blueprintplatform.openapi.generics.contract.envelope.ServiceResponse");
-    assertThat(binding.path("x-api-wrapper-datatype").asText()).isEqualTo(payload);
-    assertThat(binding.at("/properties/data/$ref").asText())
+    assertThat(binding.path("x-api-wrapper-datatype").asString()).isEqualTo(payload);
+    assertThat(binding.at("/properties/data/$ref").asString())
         .isEqualTo("#/components/schemas/" + payload);
     if (payload.equals("PageTypeSummaryDto")) {
-      assertThat(binding.path("x-data-container").asText()).isEqualTo("Page");
-      assertThat(binding.path("x-data-container-type").asText())
+      assertThat(binding.path("x-data-container").asString()).isEqualTo("Page");
+      assertThat(binding.path("x-data-container-type").asString())
           .isEqualTo("io.github.blueprintplatform.openapi.generics.contract.paging.Page");
-      assertThat(binding.path("x-data-item").asText()).isEqualTo("TypeSummaryDto");
+      assertThat(binding.path("x-data-item").asString()).isEqualTo("TypeSummaryDto");
     }
   }
 

@@ -182,10 +182,10 @@ binary or form serialization platform-owned.
 
 ## Scope and navigation
 
-Published platform code targets Java 17+; current projection is Spring MVC, reconstruction is Java,
-and integrations are Maven/Gradle. Arbitrary nested generic graphs, unregistered container inference,
-WebFlux and custom component names differing from Java simple names are outside supported scope.
-See [compatibility](../compatibility.md) for the authoritative support/reference distinction.
+Published platform code targets Java 17 bytecode. Projection uses Spring MVC, reconstruction targets
+Java, and Maven and Gradle provide build integrations. Arbitrary nested generic graphs, unregistered
+container inference, WebFlux and custom component names differing from Java simple names are outside
+supported scope. See [compatibility](../compatibility.md) for platform support and example build inputs.
 
 - [Java contract module](https://github.com/blueprint-platform/openapi-generics/blob/main/openapi-generics-contract/README.md)
 - [Server starter](https://github.com/blueprint-platform/openapi-generics/blob/main/openapi-generics-server-starter/README.md)

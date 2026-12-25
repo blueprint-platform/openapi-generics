@@ -14,8 +14,9 @@ For configuration, use [server](adoption/server-side-adoption.md) or [client](ad
 
 ## Supported lines
 
-Published platform artifacts target **Java 17+**. Choose a JDK supported by your framework and build-tool
-version; the repository's verification JDKs are listed separately below.
+Published platform artifacts target Java 17 bytecode and support **Java 17+**. Choose a build JDK
+and application runtime supported by your framework and tools. The sample targets and repository
+verification JDKs are listed below.
 
 | Projection surface | Spring Boot | Springdoc | Integration |
 | --- | --- | --- | --- |
@@ -36,26 +37,30 @@ reference table does not make a version unsupported.
 **Current/reference** means the repository's exact verification/default input, not a consumer requirement
 or support minimum. **Minimum edge** and **negative boundary** describe a specific integration.
 
-| Server reference | Verification Java | Spring Boot | Springdoc |
+| Server reference | Sample Java target | Spring Boot | Springdoc |
 | --- | --- | --- | --- |
-| Boot 3.5 compatibility/type coverage | 21 | 3.5.16 | **2.10.3** |
+| Dedicated Boot 3.5 compatibility stack | 21 | 3.5.16 | **2.10.3** |
 | Boot 4 Maven stack | 25 | 4.1.4 | **3.3.1** |
 | Boot 4 canonical Gradle stack | 25 | 4.2.1 | **3.3.1** |
+| Maven type and transport coverage | 25 | 4.2.1 | **3.3.1** |
 
-The existing Maven and Gradle application stacks exercise different Boot 4 minor lines. The public
-consumer examples use their corresponding Boot BOMs with Jackson 3 for RestClient. Both Boot 4
-producers use Springdoc 3.3.1 with Swagger Core 3.0.0 and Jackson 3 for projection.
-The Boot 3.5 stack uses Springdoc 2.10.3 with Swagger Core Jakarta 2.2.56 and Jackson 2.
-The Boot 3.5 starter tests run on JDK 21, and the complete Maven application and type-coverage suite
-runs on JDK 25. Model-only
-Gradle E2E verifies reconstruction/compilation, not a Spring Boot runtime; its Jakarta annotation
-selection does not establish framework compatibility.
+The Boot 4 examples use Java 25 LTS. The [public quickstarts](first-client.md) use the BOMs from
+their corresponding customer stacks and Jackson 3 for RestClient. The Boot 4 producers use Springdoc
+3.3.1 with Swagger Core 3.0.0 and Jackson 3. The dedicated Boot 3.5 stack uses Springdoc 2.10.3,
+Swagger Core Jakarta 2.2.56 and Jackson 2.
+
+The Maven core and Gradle plugin checks run on JDK 21. The full Maven samples build runs on JDK 25,
+including the dedicated Boot 3.5 sample, which compiles for Java 21. The model-only Gradle E2E
+exercises Java reconstruction and compilation with Jakarta annotations.
 
 | Tool surface | Supported line | Minimum edge | Current/reference | Negative boundary |
 | --- | --- | --- | --- | --- |
 | Maven/core OpenAPI Generator (OAG) | 7.x | No additional platform-wide numeric minimum declared here | **7.29.0** | No platform-wide numeric rejection declared here |
 | Gradle OAG integration | 7.x with required capability | **7.25.0** API/verified capability baseline | **7.28.0** verification runtime | **7.24.0**, this integration only |
 | Gradle distribution | 9.x | **9.0.0** minimum tested distribution | **9.9.4** wrapper/reference | No additional negative point declared here |
+
+Gradle supports Java 25 for the daemon and toolchains starting with 9.1.0. The repository verifies
+the 9.0.0 integration edge on JDK 21. [Gradle 9.1.0 release notes](https://docs.gradle.org/9.1.0/release-notes.html)
 
 The Gradle integration requires resolvable, non-consumable `openApiGeneratorExtra`; it is a capability
 boundary, not a platform-wide numeric version gate. Production official API dependencies remain

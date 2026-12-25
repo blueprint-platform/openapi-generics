@@ -32,11 +32,13 @@ Consumer examples target the public **1.3.0** release. This site is built from `
 
 ## Follow a working application
 
+The main Maven and Gradle application examples use Spring Boot 4 and Java 25 LTS.
+
 - [Canonical Gradle Boot 4 stack](https://github.com/blueprint-platform/openapi-generics/blob/main/samples/gradle/customer-service/README.md): consumer HTTP endpoint →
   application service → remote client → library adapter → generated RestClient → producer.
 - [Maven Boot 4 client library](https://github.com/blueprint-platform/openapi-generics/blob/main/samples/spring-boot-4/customer-service-client/README.md): generated code
   behind an adapter, consumed by a separate Boot application.
-- [Sample catalog](https://github.com/blueprint-platform/openapi-generics/blob/main/samples/README.md): Boot 3/4, BYOE, type/container, transport and multi-spec verification.
+- [Sample catalog](https://github.com/blueprint-platform/openapi-generics/blob/main/samples/README.md): dedicated Boot 3.5 compatibility stack, BYOE, type/container, transport and multi-spec verification.
 
 Generated wrappers are transport bindings. Keep them and generated API/invoker classes behind the
 [client library boundary](adoption/client-side-adoption.md#keep-generated-types-behind-the-client-boundary).
