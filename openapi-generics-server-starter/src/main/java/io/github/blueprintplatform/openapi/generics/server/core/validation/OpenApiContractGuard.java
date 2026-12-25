@@ -44,6 +44,8 @@ public class OpenApiContractGuard {
   /**
    * Validates the projected wrapper schemas against the discovered response shapes.
    *
+   * <p>With no discovered response shapes, a document does not need component schemas.
+   *
    * @param openApi OpenAPI document to validate
    * @param descriptors discovered response shapes
    * @throws OpenApiContractValidationException if the projection violates the wrapper contract
@@ -51,6 +53,10 @@ public class OpenApiContractGuard {
   @SuppressWarnings("rawtypes")
   public void validate(OpenAPI openApi, Set<ResponseTypeDescriptor> descriptors) {
     log.debug("OpenAPI contract validation started");
+
+    if (openApi != null && descriptors != null && descriptors.isEmpty()) {
+      return;
+    }
 
     Map<String, Schema> schemas = getSchemas(openApi);
     validateDescriptors(schemas, descriptors);
@@ -61,7 +67,7 @@ public class OpenApiContractGuard {
   @SuppressWarnings("rawtypes")
   private void validateDescriptors(
       Map<String, Schema> schemas, Set<ResponseTypeDescriptor> descriptors) {
-    if (descriptors == null || descriptors.isEmpty()) {
+    if (descriptors == null) {
       return;
     }
 
