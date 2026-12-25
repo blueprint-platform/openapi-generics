@@ -22,6 +22,8 @@ import java.util.Map;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @Tag("unit")
 @DisplayName("Unit Test: WrapperSchemaProcessor")
@@ -104,13 +106,14 @@ class WrapperSchemaProcessorTest {
     verifyNoMoreInteractions(enricher);
   }
 
-  @Test
+  @ParameterizedTest
+  @MethodSource("componentsWithoutWrapper")
   @DisplayName("process -> should fail when wrapper schema is missing")
-  void process_shouldFail_whenWrapperMissing() {
+  void process_shouldFail_whenWrapperMissing(Components components) {
     WrapperSchemaEnricher enricher = mock(WrapperSchemaEnricher.class);
     WrapperSchemaProcessor processor = new WrapperSchemaProcessor(enricher);
 
-    OpenAPI openApi = new OpenAPI().components(new Components().schemas(new LinkedHashMap<>()));
+    OpenAPI openApi = new OpenAPI().components(components);
     ResponseTypeDescriptor descriptor =
         ResponseTypeDescriptor.simple(ServiceResponse.class, "data", "CustomerDto");
 
@@ -118,8 +121,13 @@ class WrapperSchemaProcessorTest {
         assertThrows(
             OpenApiProjectionException.class, () -> processor.process(openApi, descriptor));
 
-    assertTrue(ex.getMessage().contains("Missing wrapper schema"));
+    assertEquals("Missing wrapper schema: ServiceResponseCustomerDto", ex.getMessage());
+    assertSame(components, openApi.getComponents());
     verifyNoInteractions(enricher);
+  }
+
+  private static Components[] componentsWithoutWrapper() {
+    return new Components[] {null, new Components(), new Components().schemas(Map.of())};
   }
 
   @Test

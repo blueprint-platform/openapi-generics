@@ -7,6 +7,8 @@ import java.util.Map;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.openapitools.codegen.CodegenModel;
 
 @Tag("unit")
@@ -46,6 +48,7 @@ class ExternalImportResolverTest {
     resolver.apply(model);
 
     assertEquals("io.example.CustomerDto", model.vendorExtensions.get("x-extra-imports"));
+    assertFalse(model.vendorExtensions.containsKey("x-external-payload-type"));
   }
 
   @Test
@@ -67,6 +70,25 @@ class ExternalImportResolverTest {
     resolver.apply(model);
 
     assertEquals("io.example.CustomerDto", model.vendorExtensions.get("x-extra-imports"));
+  }
+
+  @ParameterizedTest
+  @ValueSource(strings = {"x-api-wrapper-datatype", "x-data-item"})
+  @DisplayName("apply -> uses the mapped Java type for an aliased payload or item")
+  void apply_shouldSetQualifiedType_whenMappingUsesAnAlias(String canonicalKey) {
+    ExternalModelRegistry registry = new ExternalModelRegistry();
+    registry.register(
+        Map.of("openapi-generics.response-contract.CustomerDto", "io.example.SharedCustomer"));
+    CodegenModel model = new CodegenModel();
+    model.vendorExtensions = new HashMap<>();
+    model.vendorExtensions.put("x-api-wrapper", true);
+    model.vendorExtensions.put(canonicalKey, "CustomerDto");
+
+    new ExternalImportResolver(registry).apply(model);
+
+    assertEquals("io.example.SharedCustomer", model.vendorExtensions.get("x-external-payload-type"));
+    assertEquals("io.example.SharedCustomer", model.vendorExtensions.get("x-extra-imports"));
+    assertEquals("CustomerDto", model.vendorExtensions.get(canonicalKey));
   }
 
   @Test

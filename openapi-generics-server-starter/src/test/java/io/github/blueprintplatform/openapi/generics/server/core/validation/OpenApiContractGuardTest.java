@@ -23,6 +23,8 @@ import java.util.Set;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @Tag("unit")
 @DisplayName("Unit Test: OpenApiContractGuard")
@@ -83,6 +85,16 @@ class OpenApiContractGuardTest {
     assertDoesNotThrow(() -> guard.validate(openApi, descriptors));
   }
 
+  @ParameterizedTest
+  @MethodSource("componentsWithoutSchemas")
+  @DisplayName("validate -> should pass without schemas when descriptors are empty")
+  void validate_shouldPass_whenSchemasMissingAndDescriptorsEmpty(Components components) {
+    OpenAPI openApi = new OpenAPI().components(components);
+
+    assertDoesNotThrow(() -> guard.validate(openApi, Set.of()));
+    assertSame(components, openApi.getComponents());
+  }
+
   @Test
   @DisplayName("validate -> should pass when descriptors are null")
   void validate_shouldPass_whenDescriptorsNull() {
@@ -91,15 +103,29 @@ class OpenApiContractGuardTest {
     assertDoesNotThrow(() -> guard.validate(openApi, null));
   }
 
-  @Test
-  @DisplayName("validate -> should fail when components.schemas is missing")
-  void validate_shouldFail_whenSchemasMissing() {
-    OpenAPI openApi = new OpenAPI();
-    Set<ResponseTypeDescriptor> descriptors = Set.of();
+  @ParameterizedTest
+  @MethodSource("componentsWithoutSchemas")
+  @DisplayName("validate -> should fail without schemas when a descriptor requires a wrapper")
+  void validate_shouldFail_whenSchemasMissing(Components components) {
+    OpenAPI openApi = new OpenAPI().components(components);
+    Set<ResponseTypeDescriptor> descriptors =
+        Set.of(ResponseTypeDescriptor.simple(ServiceResponse.class, "data", "CustomerDto"));
 
     OpenApiContractValidationException ex = validateExpectingFailure(openApi, descriptors);
 
     assertEquals("OpenAPI components.schemas is missing", ex.getMessage());
+  }
+
+  @Test
+  @DisplayName("validate -> should fail without schemas when descriptors are null")
+  void validate_shouldFail_whenSchemasMissingAndDescriptorsNull() {
+    var ex = validateExpectingFailure(new OpenAPI(), null);
+
+    assertEquals("OpenAPI components.schemas is missing", ex.getMessage());
+  }
+
+  private static Components[] componentsWithoutSchemas() {
+    return new Components[] {null, new Components()};
   }
 
   @Test

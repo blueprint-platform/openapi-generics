@@ -31,6 +31,9 @@ build with bundled wrappers, use the [standalone quickstart](../first-client.md)
 
 ## Maven
 
+The reference OpenAPI Generator Maven plugin, 7.29.0, requires Maven 3.9.6 or newer. If you
+select another generator version, check that version's Maven requirement.
+
 The codegen parent provides ready-made Maven build configuration for the client library.
 You can keep your organization’s parent and manage the same configuration in its POM hierarchy.
 Use the [parent’s lifecycle and toolchain configuration](https://github.com/blueprint-platform/openapi-generics/blob/main/openapi-generics-java-codegen-parent/README.md#what-the-parent-wires)
@@ -186,7 +189,13 @@ additionalProperties.put(
 )
 ```
 
-Use the OpenAPI schema name in the key. Add the shared DTO dependency to the client library.
+Use the OpenAPI schema name in the key. The mapped Java class can have a different simple name
+from the schema, such as `CustomerDto=com.example.contract.SharedCustomer`.
+
+If the same schema also appears in an ordinary API signature or model, configure the equivalent
+upstream OpenAPI Generator `schemaMappings` entry. Upstream uses that mapping for ordinary
+references once the duplicate model has been suppressed. Use the same Java type in both mappings
+and check that it is on the client library's compile classpath.
 
 ## Keep generated types behind the client boundary
 
