@@ -2,9 +2,11 @@ package io.github.blueprintplatform.openapi.generics.server.core.schema;
 
 import io.github.blueprintplatform.openapi.generics.server.core.introspection.ResponseTypeDescriptor;
 import io.github.blueprintplatform.openapi.generics.server.core.schema.enrichment.WrapperSchemaEnricher;
+import io.swagger.v3.oas.models.Components;
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.media.Schema;
 import java.util.Map;
+import java.util.Optional;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -37,7 +39,8 @@ public class WrapperSchemaProcessor {
    */
   @SuppressWarnings("rawtypes")
   public void process(OpenAPI openApi, ResponseTypeDescriptor descriptor) {
-    Map<String, Schema> schemas = openApi.getComponents().getSchemas();
+    Map<String, Schema> schemas =
+        Optional.ofNullable(openApi.getComponents()).map(Components::getSchemas).orElseGet(Map::of);
 
     Schema<?> wrapper = WrapperSchemaMetadataApplier.apply(schemas, descriptor);
 
