@@ -247,6 +247,21 @@
                             <goals>
                                 <goal>apply</goal>
                             </goals>
+                            <!-- Preserve the existing plugin defaults for other goals. -->
+                            <configuration combine.self="override">
+                                <skip>${openapi.generics.skip}</skip>
+                                <java>
+                                    <includes>
+                                        <include>${openapi.generated.java.include.pattern}</include>
+                                    </includes>
+                                    <removeUnusedImports>
+                                        <engine>cleanthat-javaparser-unnecessaryimport</engine>
+                                    </removeUnusedImports>
+                                    <googleJavaFormat>
+                                        <version>${google-java-format.version}</version>
+                                    </googleJavaFormat>
+                                </java>
+                            </configuration>
                         </execution>
                     </executions>
                 </plugin>

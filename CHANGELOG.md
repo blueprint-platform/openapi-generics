@@ -37,6 +37,7 @@ This project follows a contract-first release discipline:
 
 ### Fixed
 
+- Isolated the Maven parent's generated-source Spotless execution so a client's own Spotless configuration cannot redirect it to handwritten Java.
 - Fixed the Maven codegen parent overriding consumer-selected Springdoc dependencies. If your project relied on the parent for a Springdoc version, declare that version in your project.
 - Aligned Maven build plugin versions across the platform reactor and the codegen parent, and made template preparation fail if either required model patch is missing. Existing Maven projects retain their selected OpenAPI Generator version.
 - Fixed the server starter retaining previously processed OpenAPI documents after cache eviction or with caching disabled. Reprocessing a document now validates it again after a failed projection.

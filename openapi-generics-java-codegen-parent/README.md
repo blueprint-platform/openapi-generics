@@ -33,6 +33,10 @@ review source registration **and** normalization includes: the default hygiene i
 implicitly cover arbitrary output directories. The [multi-spec sample](../samples/generation-coverage/multi-spec-maven-client/README.md)
 proves compilation/isolation, not normalization of every custom root.
 
+The `spotless-apply-generated` execution uses `openapi.generated.java.include.pattern` for its
+source selection. Set this property for a custom generated output. Configure Spotless at the
+plugin level or in your own executions for handwritten Java.
+
 ## One selected upstream toolchain
 
 `openapi-generator.version` aligns the official Maven plugin, `openapi-generator-core`,

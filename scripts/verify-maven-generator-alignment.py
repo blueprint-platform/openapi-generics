@@ -111,6 +111,58 @@ def verify_loaded_classes(log, version):
         )
 
 
+def verify_generated_formatting(maven, project, pom, generated_models):
+    pom.find("m:build/m:plugins", NS).append(ET.fromstring(f"""
+        <plugin xmlns="{POM_NAMESPACE}">
+          <groupId>com.diffplug.spotless</groupId>
+          <artifactId>spotless-maven-plugin</artifactId>
+          <configuration>
+            <java>
+              <includes><include>src/main/java/**/*.java</include></includes>
+            </java>
+          </configuration>
+        </plugin>
+    """))
+    pom.write(project / "pom.xml", encoding="utf-8", xml_declaration=True)
+
+    handwritten = project / "src/main/java/example/HandwrittenFormattingProbe.java"
+    generated = generated_models / "GeneratedFormattingProbe.java"
+    handwritten_source = "package example;\n\nfinal class HandwrittenFormattingProbe{ }\n"
+    generated_source = (
+        "package example.generated.model;\n\nimport java.util.List;\n\nfinal class GeneratedFormattingProbe{ }\n"
+    )
+    handwritten.write_text(handwritten_source, encoding="utf-8")
+    generated.write_text(generated_source, encoding="utf-8")
+
+    apply = "com.diffplug.spotless:spotless-maven-plugin:apply"
+    generated_apply = f"{apply}@spotless-apply-generated"
+    subprocess.run([*maven, "-Dopenapi.generics.skip=true", generated_apply], cwd=project, check=True)
+    require(generated.read_text(encoding="utf-8") == generated_source, "Formatting ran when skipped")
+    require(handwritten.read_text(encoding="utf-8") == handwritten_source, "Formatting ran when skipped")
+
+    subprocess.run([*maven, generated_apply], cwd=project, check=True)
+    require(
+        handwritten.read_text(encoding="utf-8") == handwritten_source,
+        "Generated formatter changed handwritten Java",
+    )
+    normalized = "package example.generated.model;\n\nfinal class GeneratedFormattingProbe {}\n"
+    require(
+        generated.read_text(encoding="utf-8") == normalized,
+        "Generated formatter did not remove the unused import and format generated Java",
+    )
+
+    generated.write_text(generated_source, encoding="utf-8")
+    subprocess.run([*maven, apply], cwd=project, check=True)
+    require(
+        handwritten.read_text(encoding="utf-8") != handwritten_source,
+        "Consumer formatter did not format handwritten Java",
+    )
+    require(
+        generated.read_text(encoding="utf-8") == generated_source,
+        "Consumer formatter changed generated Java",
+    )
+
+
 def main():
     if len(sys.argv) != 3:
         raise SystemExit(f"Usage: {Path(__file__).name} MAVEN_LOCAL_REPOSITORY GENERATOR_VERSION")
@@ -207,6 +259,8 @@ def main():
             require((project / f"target/classes/{name}.class").is_file(), f"Missing compiled class: {name}")
         require("{{>api_wrapper}}" in template.read_text(), "Generated client did not have the patched model template")
 
+        verify_generated_formatting(maven, project, pom, generated)
+
         # Effective POM evaluation can verify a distinct consumer version without resolving it.
         override = "consumer-contract-override"
         add_dependency(pom.find("m:dependencyManagement/m:dependencies", NS), PLATFORM_GROUP, CONTRACT, override)
@@ -218,6 +272,7 @@ def main():
         print(f"PASS: consumer-selected OpenAPI Generator {version} aligned from extraction to compiled client")
         print(f"PASS: consumer-selected Springdoc common {springdoc} resolved and the compile contract remained overridable")
         print(f"PASS: installed platform BOM {platform} manages only the contract and server starter")
+        print("PASS: generated and consumer Spotless formatting kept separate source scopes")
 
 
 if __name__ == "__main__":
