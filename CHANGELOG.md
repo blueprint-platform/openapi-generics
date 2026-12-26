@@ -12,81 +12,53 @@ This project follows a contract-first release discipline:
 
 ## [Unreleased]
 
-Development target **1.4.0-SNAPSHOT**. The public examples use the released **1.3.0** artifacts.
+Development target **1.4.0-SNAPSHOT**.
 
 ### Added
 
-- The [Maven and Gradle quickstarts](quickstart/README.md) generate and compile a Java client
-  from the same bundled spec. Each includes a build-tool wrapper and Spring Boot's RestClient starter.
-- The [multi-spec Maven sample](samples/generation-coverage/multi-spec-maven-client/README.md)
-  demonstrates BYOC mappings to Java DTOs with matching and different simple names, including a
-  schema referenced by both generic wrappers and ordinary generated DTOs.
+- The [Maven and Gradle quickstarts](quickstart/README.md) generate and compile a Java client from a
+  bundled OpenAPI document. They include build-tool wrappers and use Spring Boot RestClient with
+  Jackson 3 on **JDK 25 LTS**.
 
 ### Changed
 
-- **Platform dependencies.** The optional [platform BOM](openapi-generics-platform-bom/README.md)
-  aligns `openapi-generics-contract` and `openapi-generics-server-starter`. The BOM and Maven codegen
-  parent leave Springdoc version selection to the application. If you relied on either for
-  `springdoc-openapi-starter-common`, declare the Springdoc version in your build or use the matching
-  dependency from the Springdoc WebMVC starter for your Boot line.
-- **Generated client dependencies.** `openapi-generics-java-codegen` drops its direct dependency on
-  `openapi-generics-contract`. Generated clients still need the shared Java types they use. The Maven
-  codegen parent supplies the platform contract. Gradle consumers declare it in their client library.
-  The codegen artifact uses SLF4J API **2.0.20**, with the logging provider supplied by the host build.
-- **OpenAPI Generator.** The Maven parent defaults to **7.29.0**, which the Maven examples also use.
-  Its official Maven plugin requires **Maven 3.9.6** or newer. Set `openapi-generator.version` to
-  select a different supported version. The parent uses that version for the official plugin,
-  generator and templates. Gradle examples and verification use **7.28.0**. Gradle consumers select
-  the official plugin version.
-- **Build tools.** The public Maven quickstart and Boot 4 sample Docker builds use **Maven 3.10.3**.
-  The quickstart keeps **Maven Wrapper 3.3.4** and verifies the distribution checksum. The Gradle
-  plugin, customer stack and quickstart wrappers use **Gradle 9.9.4** with SHA-256 verification.
-  The minimum tested Gradle version remains **9.0.0**. The Gradle plugin uses embedded Spotless
-  **4.12.0** to normalize generated Java sources.
-- **Sample and quickstart stacks.** The Boot 4 customer stacks and quickstarts use the **4.1.4** BOM
-  for Maven and **4.2.1** for Gradle. Boot 4 producers use Springdoc **3.3.1**, Swagger Core **3.0.0**
-  and Jackson 3. The ServiceResponse, BYOE, transport and multi-spec samples use Boot **4.2.1** with
-  Jackson 3. Use **JDK 25 LTS** for Boot 4 samples, coverage builds and both public quickstarts. The
-  dedicated Boot 3.5 stack still targets **Java 21** and uses Springdoc **2.10.3**, Swagger Core Jakarta
-  **2.2.56** and Jackson 2. In the Gradle customer stack, the Boot application supplies and versions
-  the Spring and Jackson runtime while the client adapter exposes the shared Java contracts.
-  [Compatibility and verification versions](docs/compatibility.md#current-references-and-integration-edges)
-- **Documentation.** The published Java modules now have complete Javadocs. The
-  [client guide](docs/adoption/client-side-adoption.md) explains how to generate from an existing
-  spec, reuse Java types and assign dependency scopes and BOMs. The
-  [server guide](docs/adoption/server-side-adoption.md#grouped-and-filtered-documents) explains which
-  documents receive automatic projection and how to configure a Springdoc group with its exact Java
-  response types. The [documentation site](docs/index.md) adds a responsive projection diagram,
-  version tables and troubleshooting by symptom.
-- **Documentation privacy.** Removed Google Analytics from the documentation site and stopped sending
-  referrers with Scarf pixel requests. [Documentation measurement](docs/index.md#documentation-measurement)
+- **Platform BOM and Springdoc.** The optional [platform BOM](openapi-generics-platform-bom/README.md)
+  aligns `openapi-generics-contract` and `openapi-generics-server-starter`. If you relied on the BOM or
+  Maven codegen parent for a Springdoc version, declare it in your build or use the matching dependency
+  from the Springdoc WebMVC starter for your Boot line.
+  [BOM upgrade guidance](docs/compatibility.md#upgrading-the-platform-bom)
+- **Shared Java types.** Declare `openapi-generics-contract` in the client library if you previously
+  obtained it through `openapi-generics-java-codegen`. The Maven codegen parent supplies the
+  dependency for clients that inherit it.
+- **Maven generator compatibility.** The codegen parent now defaults to OpenAPI Generator **7.29.0**,
+  whose official Maven plugin requires **Maven 3.9.6** or newer. Set `openapi-generator.version` to
+  select another supported version. [Compatibility and integration requirements](docs/compatibility.md#current-references-and-integration-edges)
+- **Sample compatibility.** The response-shape, transport and multi-spec samples now use Spring Boot 4
+  and Jackson 3. Build them with **JDK 25 LTS**. [Sample setup](samples/README.md#repository-build-and-local-runtime-setup)
+- **Maven client publication.** Client projects inheriting the codegen parent control their deployment
+  repository and published POM. Configure a deployment repository if you publish the client and opt in
+  to Flatten Maven Plugin if your build needs a flattened POM.
+- **Documentation privacy.** The documentation site removed Google Analytics and now sends Scarf pixel
+  requests without a referrer. [Documentation measurement](docs/index.md#documentation-measurement)
 
 ### Fixed
 
-- **DTO aliases.** BYOC mappings to Java classes with a different simple name now generate the correct
-  generic argument in direct and container wrappers. If ordinary APIs or models also reference the
-  schema, set the matching [upstream `schemaMappings` entry](docs/adoption/client-side-adoption.md#optional-reuse-existing-dtos-with-byoc).
-- **Server projection.** Springdoc documents are revalidated when reprocessed after a projection
-  failure or cache eviction, and when caching is disabled. Documents with no discovered generic
-  responses may omit component schemas. A missing required wrapper raises `OpenApiProjectionException`
-  with the wrapper name, including when the entire schema map is absent. The startup warning also
-  appears again when the server starter is present and Springdoc is missing.
-- **Maven generation.** Aligned build plugin versions across the reactor and codegen parent while
-  keeping the consumer-selected OpenAPI Generator version. Template preparation now fails if either
-  required model patch is missing. The parent isolates its generated-source Spotless execution so
-  consumer formatting can target handwritten Java independently.
-- **Maven publication.** Client builds that inherit the codegen parent control their deployment
-  repository and published POM. Declare a deployment repository and opt into Flatten Maven Plugin
-  in the client build if needed.
-- **Application samples.** Restored Docker Compose builds for the Boot 3 and Boot 4 customer stacks.
-  Fixed recursive delete calls in the Boot 3 consumer. The Boot 4 Maven sample uses Jackson 3
-  exceptions to report unknown JSON request fields in its HTTP 400 response.
-- **Gradle diagnostics.** Fixed plugin Javadoc warnings for managed types and removed sample
-  deprecation warnings from the canonical customer stack's snapshot test and IDE model loading.
+- **Shared DTOs.** BYOC mappings to Java classes with a different simple name now bind the correct Java
+  type in direct and container responses. If the same schema appears in ordinary APIs or models, add
+  the matching [upstream `schemaMappings` entry](docs/adoption/client-side-adoption.md#optional-reuse-existing-dtos-with-byoc).
+- **Springdoc projection.** The starter validates documents again when Springdoc reprocesses them
+  after a projection failure or cache eviction, or with caching disabled. Documents with no discovered
+  generic responses can omit component schemas. `OpenApiProjectionException` names a missing required
+  wrapper even when the schema map is absent. The starter again warns at startup if Springdoc is missing.
+- **Maven generation.** The parent isolates generated-source normalization from consumer Spotless
+  settings for handwritten code. Generation fails if any required wrapper patch cannot be applied
+  to the selected OpenAPI Generator template.
+- **Customer samples.** Docker Compose builds work again for the Maven Boot 3 and Boot 4 stacks.
+  Customer deletion in the Boot 3 consumer works again, and the Boot 4 Maven sample reports unknown
+  JSON request fields in its HTTP 400 response.
 - **Artifact licenses.** Binary, sources and Javadoc JARs include the MIT license. The Java codegen
-  binary and sources JARs include the Apache 2.0 license and attribution for the adapted RestClient
-  documentation template. Its POM declares `MIT AND Apache-2.0`.
-  [Third-party licenses](licenses/README.md)
+  binary and sources JARs also ship the Apache 2.0 license and attribution for the adapted RestClient
+  template. The codegen POM declares `MIT AND Apache-2.0`. [Third-party licenses](licenses/README.md)
 
 ---
 
