@@ -5,8 +5,8 @@ The library generates and compiles the bindings into a JAR. The consumer applica
 as a dependency. The canonical stack exposes a shared-contract adapter and keeps the generated API
 and invoker in the library. [Canonical web stack](../samples/gradle/customer-service/README.md)
 
-The standalone example uses platform **1.3.0**. Resolve plugin IDs through the Gradle Plugin Portal
-and library dependencies through Maven Central.
+The standalone example uses released platform **1.3.0**. Resolve plugin IDs through the Gradle Plugin
+Portal and library dependencies through Maven Central.
 
 ## Prerequisites and version roles
 
@@ -99,9 +99,6 @@ dependencies {
 }
 ```
 
-The canonical Spring Boot sample uses the same application-owned runtime with a shared-contract
-adapter. See [Gradle dependency exposure and runtime ownership](../docs/adoption/client-side-adoption.md#gradle-dependency-exposure-and-runtime-ownership).
-
 Place the OpenAPI document at `spec/customer.yaml`. Run this example with JDK 25 and the Gradle
 9.9.4 reference wrapper:
 
@@ -109,9 +106,9 @@ Place the OpenAPI document at `spec/customer.yaml`. Run this example with JDK 25
 ./gradlew build --configuration-cache
 ```
 
-The [canonical stack](../samples/gradle/customer-service/README.md) shows the same Boot 4/Jackson 3
-runtime behind a shared-contract adapter. The producer selects Springdoc and publishes the spec.
-Client generation reads that spec from disk.
+The [canonical stack](../samples/gradle/customer-service/README.md) uses the same application-owned
+runtime and hides the generated API behind an adapter.
+[Dependency exposure and runtime ownership](../docs/adoption/client-side-adoption.md#gradle-dependency-exposure-and-runtime-ownership)
 
 ## Configuration and generated-source wiring
 
@@ -197,16 +194,9 @@ real-codegen E2E coverage, run:
 ./gradlew check e2eTest jacocoCombinedReport -PcombinedCoverage=true
 ```
 
-CI uploads `build/reports/jacoco/jacocoCombinedReport/jacocoCombinedReport.xml` under
-`gradle-plugin`; HTML is beside it in `html/index.html`. The opt-in test harness instruments
-only plugin classes in nested Gradle JVMs and explicitly collects their execution data over
-loopback sockets, including after expected failures. Collection runs serially and retains
-configuration-cache assertions. The canonical Boot stack remains outside coverage. Without
-the property, verification and the unit-only report need no nested agent or socket.
-Codecov tracks this flag against its own automatic baseline with the existing 2% tolerance. The
-repository-wide aggregate and patch checks still include all reported production code; existing
-thresholds are unchanged. Coverage combines executed lines; each layer's assertions still
-establish its own behavioral evidence.
+Find the combined XML report at `build/reports/jacoco/jacocoCombinedReport/jacocoCombinedReport.xml`
+and HTML beside it in `html/index.html`. The combined report covers plugin code executed in unit,
+fixture and real-codegen tests. The separate Boot application stack is outside that report.
 
 | Layer | Evidence |
 | --- | --- |

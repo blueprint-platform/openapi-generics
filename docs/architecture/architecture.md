@@ -7,10 +7,10 @@ nav_order: 1
 
 # Architecture: preserve ownership across a projection boundary
 
-The design preserves **Java envelope/container identity**, not just equivalent JSON. A concrete
-OpenAPI response is reconstructed as a transport subclass such as
-`ServiceResponsePageCustomerDto extends ServiceResponse<Page<CustomerDto>>`. Shared Java contracts
-own fields and behavior; generated bindings do not become application contracts.
+The producer projects Java response contracts to OpenAPI. The generator uses the document to bind
+concrete payloads to the shared Java types, for example
+`ServiceResponsePageCustomerDto extends ServiceResponse<Page<CustomerDto>>`. The generated subclass
+binds the response for transport and deserialization. The shared classes still own fields and behavior.
 
 Use [adoption](../adoption/index.md) for configuration and [rationale](rationale.md) for the design
 trade-offs. This page explains how the implementation separates authority, protocol and lifecycle.
@@ -19,13 +19,12 @@ trade-offs. This page explains how the implementation separates authority, proto
 
 ![Java contracts project through OpenAPI metadata into generated transport bindings; a client adapter exposes the application boundary.](../images/architecture/openapi-generics-architecture.svg)
 
-This is the projection/build flow, not the runtime HTTP call sequence.
-[Editable visual sources](../images/README.md).
+The diagram follows the contract through projection and the client build.
+[Editable visual sources](../images/README.md)
 
-The OpenAPI document is the protocol between independent projection/reconstruction phases. Codegen
-reads no producer controllers and needs no live producer. A client receives the shared Java types
-through its own compile/runtime dependencies. Schema metadata identifies them; metadata alone does
-not supply a classpath dependency.
+OpenAPI is the protocol between projection and reconstruction. Generation uses the spec file and
+can run with the producer offline. The client build must supply the shared types named by the
+metadata as Java dependencies.
 
 | Authority / integration | Owns | Does not own |
 | --- | --- | --- |
@@ -58,10 +57,9 @@ x-data-item: CustomerDto
 | `x-data-item` | Concrete container item type |
 | `x-ignore-model` | Retain a schema while suppressing duplicate Java model generation |
 
-`x-ignore-model` belongs on schemas being suppressed, such as projected infrastructure, **not on a
-wrapper that must be emitted**. A protocol example must not mark its required wrapper ignored.
-Container name/type/item travel together. Built-in List/Set/Page and explicit application containers
-follow this model without Page-specific reconstruction branches.
+Use `x-ignore-model` on schemas that should stay in OpenAPI without a generated Java class, such as
+projected infrastructure with a shared implementation. Keep it off wrappers the generator must emit.
+Supply container name, type and item together for `List`, `Set`, `Page` and registered containers.
 
 The client derives `x-envelope-import`, `x-envelope-type` and `x-extra-imports` internally. They are not
 producer requirements or alternative envelope selectors. Other OpenAPI tooling can ignore the vendor
@@ -155,8 +153,8 @@ providers avoid output dependencies that would introduce task cycles. Execution 
 during configuration and do not look up Project/task extensions at execution time. These choices
 support configuration-cache replay; they are not a general Isolated Projects or cache-relocation guarantee.
 
-The optional platform BOM aligns the contract and server starter to the same release. The server
-starter owns its Springdoc compile/test reference. Consumers choose their frameworks and build tools
+The optional platform BOM on the 1.4.0 development line aligns the contract and server starter.
+The server starter owns its Springdoc compile and test reference. Consumers choose their frameworks and build tools
 within the current, minimum and negative references described in [compatibility](../compatibility.md).
 
 ## Validation and evidence
@@ -167,18 +165,10 @@ unsupported/unresolved introspection can return `Optional.empty`, invalid option
 can warn-and-skip, and missing normalization directories can be no-ops. Treat successful startup or
 absence of an exception as insufficient proof that every intended contract was projected.
 
-| Evidence | What it establishes |
-| --- | --- |
-| Unit/context tests | Deterministic descriptor, metadata, filtering/import and orchestration behavior |
-| Fixture-based TestKit | Gradle integration wiring, source/classpath and configuration-cache behavior with fixtures |
-| Real codegen / generated compilation | Actual template use, binding/source compatibility and exercised cache paths |
-| Application runtime tests | The specific real HTTP/deserialization paths executed |
-| Committed spec checks | Reviewed projection stability and visible drift |
-
-Canonical Gradle acceptance calls real consumer endpoints through controller/service/remote client and
-adapter to the producer. Type/transport harnesses have different runtime coverage; their README/test
-bindings specify what actually executes. Transport interoperability checks do not make multipart,
-binary or form serialization platform-owned.
+The [compatibility reference](../compatibility.md#verification-evidence) describes what unit,
+fixture, generation, snapshot and HTTP tests establish. The
+[Gradle acceptance sample](https://github.com/blueprint-platform/openapi-generics/blob/main/samples/gradle/customer-service/README.md#build-and-acceptance-verification)
+shows how the application tests verify the generated binding across a real HTTP call.
 
 ## Scope and navigation
 

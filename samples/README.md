@@ -1,7 +1,7 @@
-# Samples: choose an application or a verification surface
+# Samples
 
-Start with an application stack to see the client-library boundary. Use coverage samples to inspect
-specific projection, reconstruction or build behavior; they are not alternative application architectures.
+Application stacks show how to build and use a reusable client library. Coverage samples exercise
+specific response shapes, transport behavior or build features.
 
 | Goal | Sample | What it demonstrates |
 | --- | --- | --- |
@@ -13,9 +13,8 @@ specific projection, reconstruction or build behavior; they are not alternative 
 | Check multipart/binary/form interoperability | [Transport coverage](transport-coverage/README.md) | Ordinary upstream RestClient transport alongside generic JSON bindings |
 | Generate from multiple specs in one Maven artifact | [Multi-spec generation](generation-coverage/multi-spec-maven-client/README.md) | Separate outputs/packages, execution-scoped BYOC and compile-time probe |
 
-Generated wrappers bind generic parameters for transport. They are not application contracts.
-Application stacks expose stable adapters/shared types; focused coverage harnesses may use generated
-classes directly to probe their behavior. Do not copy harness boundaries into application code.
+Application stacks expose shared response types through adapters. Coverage harnesses may use
+generated classes directly to check their behavior.
 
 For a small first build using released artifacts and public repositories only, use the
 [quickstart](../quickstart/README.md). This directory keeps the fuller application and verification
@@ -23,7 +22,7 @@ surfaces, including their repository development bootstrap.
 
 ## Repository build and local runtime setup
 
-The Boot 4 customer stacks, coverage samples and public quickstarts use Java 25 LTS. The dedicated
+The Boot 4 customer stacks and coverage samples use Java 25 LTS. The dedicated
 Boot 3.5 stack and the Maven stacks' shared `customer-contract` target Java 21. Platform artifacts
 target Java 17 bytecode. From the repository root, install the core artifacts before building the
 full Maven sample reactor:

@@ -1,13 +1,12 @@
 # Gradle customer application stack
 
-A canonical producer → reusable client library → consumer web application, following the
-[Spring Boot 4 Maven stack](../../spring-boot-4/customer-service-client/README.md). This stack uses
+Run a Spring MVC producer, a reusable Java client library and a consumer web application. This stack uses
 Spring Boot **4.2.1**, Java **25 LTS**, Springdoc **3.3.1**, OpenAPI Generator **7.28.0** and Gradle **9.9.4**.
 [Consumer compatibility policy](../../../docs/compatibility.md)
 
-The producer imports the [optional platform BOM](../../../openapi-generics-platform-bom/README.md)
-to align its starter and contract dependencies. It selects Springdoc separately, and the client
-build selects its generation plugins independently.
+This development stack imports the [optional platform BOM](../../../openapi-generics-platform-bom/README.md)
+in the producer to align its starter and contract dependencies. The producer selects Springdoc.
+The client build selects the generation plugins.
 
 ## Modules and ownership
 
@@ -37,8 +36,8 @@ The read-only application exposes `GET /customers/1` and `GET /customers` on bot
 The in-memory directory contains customer `1` (`Ada`); unknown IDs return 404. Responses use shared
 `ServiceResponse<CustomerDto>` and `ServiceResponse<Page<CustomerDto>>` types. BYOC (Bring Your Own Contract) already binds the
 payload to the shared DTO, so there is no duplicate request DTO or artificial mapping layer for these
-read-only operations. The service, remote-client and adapter boundaries follow the Maven example
-without copying its larger CRUD/search API or transport coverage matrix.
+read-only operations. The [Maven Boot 4 stack](../../spring-boot-4/customer-service-client/README.md)
+shows explicit DTO mapping and a larger CRUD/search API.
 
 ## Client configuration and errors
 

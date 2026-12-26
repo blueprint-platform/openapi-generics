@@ -9,7 +9,9 @@ Consumer service/client → CustomerClientAdapter
   → generated RestClient → producer
 ```
 
-## What this sample actually does
+<a id="what-this-sample-actually-does"></a>
+
+## Generation and adapter behavior
 
 - The Maven parent prepares `java-generics-contract` templates and generated-source compilation.
 - Generation reads `../spec/customer-api-docs.yaml`; output is under
@@ -17,8 +19,9 @@ Consumer service/client → CustomerClientAdapter
 - The generator binds response payloads directly to the application-owned
   `io.github.blueprintplatform.contracts.customer.CustomerDto` through BYOC (Bring Your Own Contract).
   The adapter returns the shared DTO in direct and paginated responses.
-- Request DTOs for CRUD operations are generated and mapped at the consumer's request boundary;
-  API/invoker types and transport bindings are not consumer service dependencies.
+- The adapter accepts generated request DTOs for write operations. The consumer maps its own
+  request types to them at the adapter call site. The generated API, invoker and response wrappers
+  stay inside the library.
 - `CustomerApiClientConfig` owns HTTP configuration and ProblemDetail status handling.
   `ApiProblemException` is the stable error boundary, including empty/non-JSON/unparsable fallbacks.
 
@@ -27,8 +30,8 @@ The sample uses Boot 3 / Jackson 2 options. The POM is the source of exact libra
 ## Build and use
 
 Follow the [repository sample setup](../../README.md#repository-build-and-local-runtime-setup), then from
-this module run `mvn clean verify`. Surefire and configured Failsafe client tests exercise JSON/error
-responses against MockWebServer; this is not a claim that every sample transport runs against a live producer.
+this module run `mvn clean verify` with JDK 21. Surefire runs the adapter unit tests. Failsafe runs
+`CustomerClientIT`, which exercises generated client HTTP calls and error handling against MockWebServer.
 
 Use the stable adapter from the [consumer application](../customer-service-consumer/README.md). Its
 read methods return shared envelope/page and domain DTO types; do not expose generated wrapper subclasses

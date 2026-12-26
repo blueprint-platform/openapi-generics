@@ -3,3 +3,6 @@ contact_links:
   - name: 💬 Start a discussion
     url: https://github.com/blueprint-platform/openapi-generics/discussions
     about: For questions, design feedback, or sharing ideas
+  - name: Report a security vulnerability privately
+    url: https://github.com/blueprint-platform/openapi-generics/security/advisories/new
+    about: Use the private vulnerability reporting channel described in SECURITY.md.

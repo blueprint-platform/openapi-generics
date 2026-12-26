@@ -54,11 +54,12 @@ dependencies {
 
 ## Optional: align platform dependencies
 
-Starting with 1.4.0, import `openapi-generics-platform-bom` if you want one version declaration for
-the server starter and shared contract. Keep choosing your own Springdoc version for your Boot line.
+The BOM on `main` shows the behavior planned for 1.4.0. It manages the server starter and shared
+contract at the same release. Use the versioned dependencies above for 1.3.0. Select Springdoc
+separately for your Boot line.
 [Upgrade guidance for earlier BOM imports](../compatibility.md#upgrading-the-platform-bom)
 
-In Maven, set `openapi-generics.version` to your chosen platform release and add this import.
+With the 1.4.0 BOM, set `openapi-generics.version` to the BOM version in Maven and add this import.
 Then declare the starter and any directly used platform contract in `dependencies` without versions.
 
 ```xml
@@ -75,7 +76,7 @@ Then declare the starter and any directly used platform contract in `dependencie
 </dependencyManagement>
 ```
 
-In Gradle, use `platform(...)` with `platformVersion` set to the chosen release.
+In Gradle, use `platform(...)` with `platformVersion` set to the BOM version.
 
 ```kotlin
 dependencies {
@@ -134,28 +135,22 @@ openapi-generics:
       item-property: items
 ```
 
-The type must be a concrete class/record with one type parameter and a declared `List<T>` or `Set<T>`
-item property using that parameter directly. Add the shared container artifact to the client library.
+Use a concrete class or record with one type parameter, `T`. The declared item property must have
+type `List<T>` or `Set<T>`. Add the shared container artifact to the client library.
 
 ## Check the projected document
 
 Start the producer and open `/v3/api-docs` or `/v3/api-docs.yaml`. Follow the target operation’s
 response schema reference and check the wrapper extensions.
 
-| Metadata | Check |
-| --- | --- |
-| `x-api-wrapper` | Boolean `true` identifies the generic wrapper |
-| `x-api-wrapper-type` | FQCN of the selected Java envelope |
-| `x-api-wrapper-datatype` | Projected payload name, e.g. `PageCustomerDto` |
-| `x-data-container` | Semantic/simple container name, e.g. `Page` or `Window` |
-| `x-data-container-type` | Shared Java container FQCN |
-| `x-data-item` | Concrete container item type, e.g. `CustomerDto` |
-| `x-ignore-model` | Retains a schema while suppressing duplicate Java model generation |
+Look for `x-api-wrapper: true`, the Java envelope's fully qualified name in `x-api-wrapper-type`
+and the payload name in `x-api-wrapper-datatype`. For container responses, also check
+`x-data-container`, `x-data-container-type` and `x-data-item`. See the
+[projection protocol](../architecture/architecture.md#projection-protocol) for the full field reference
+and a page example, including when `x-ignore-model` applies.
 
-Check all three container fields when the response uses a container. A direct payload uses the
-wrapper fields on their own. Save the verified document as input to client generation and review
-the spec diff whenever the HTTP contract changes.
-[Canonical type and envelope examples](https://github.com/blueprint-platform/openapi-generics/blob/main/samples/type-coverage/README.md)
+Save the verified document as input to client generation. Review its diff whenever the HTTP contract
+changes. [Type and envelope samples](https://github.com/blueprint-platform/openapi-generics/blob/main/samples/type-coverage/README.md)
 
 ### Grouped and filtered documents
 

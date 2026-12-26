@@ -1,23 +1,18 @@
-## Change and outcome
+## What changed?
 
-Describe the concrete problem, resulting behavior and affected module(s). For observable OpenAPI,
-generated-source or runtime changes, include a representative before/after and explain intentional drift.
+Describe the problem, the change and the affected modules or pages. Link any related issue or
+discussion.
 
-## Contract / ownership impact
+## What should reviewers check?
 
-Does this affect Java contracts, producer metadata, reconstruction, build integration or only documentation?
-Keep BYOE (Bring Your Own Envelope) envelope ownership separate from optional BYOC (Bring Your Own Contract) DTO reuse. Ordinary upstream generation and
-transport remain upstream-owned; generated wrappers are transport bindings behind application adapters.
+For a change to the Java contract, OpenAPI projection, generated sources or build integration,
+show a representative before-and-after example. Explain any intentional sample spec changes or
+impact on supported versions.
 
-## Validation
+## Verification
 
-List the commands actually run and their results. Distinguish unit/fixture wiring, real generation and
-compilation, snapshot checks and runtime HTTP tests. Note checks not run and why.
-See [CONTRIBUTING.md](CONTRIBUTING.md#testing) for verification commands.
+List the commands you ran and their results. If a relevant check was skipped, explain why.
+[Verification commands](CONTRIBUTING.md#testing)
 
-- [ ] Scope is focused; changes belong to the owning module.
-- [ ] Tests/docs updated for behavior changes; unexplained spec/output drift is not accepted.
-- [ ] No generated Java/build output committed; intentional committed specs reviewed.
-- [ ] Consumer version ownership and supported/minimum/current/negative distinctions preserved.
-
-Related issue/discussion (if any):
+- [ ] Reviewed the diff for unrelated changes and accidental generated files.
+- [ ] Updated affected tests and documentation where needed.

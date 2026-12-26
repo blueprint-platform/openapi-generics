@@ -1,8 +1,9 @@
 # openapi-generics-java-codegen
 
 The shared **build-time** `java-generics-contract` generator reconstructs Java generic bindings from
-OpenAPI metadata. Use it through the [Maven parent](../openapi-generics-java-codegen-parent/README.md)
-or [Gradle plugin](../openapi-generics-gradle-plugin/README.md), not as an application runtime dependency.
+OpenAPI metadata. Configure it in the client library build through the
+[Maven parent](../openapi-generics-java-codegen-parent/README.md) or
+[Gradle plugin](../openapi-generics-gradle-plugin/README.md).
 
 ```java
 public class ServiceResponsePageCustomerDto
@@ -22,7 +23,7 @@ suppressed or mapped to a shared DTO.
 
 | Input | Effect |
 | --- | --- |
-| `x-api-wrapper` + `x-api-wrapper-type` + datatype | Validate wrapper identity and bind the shared Java envelope |
+| `x-api-wrapper`, `x-api-wrapper-type`, `x-api-wrapper-datatype` | Validate wrapper identity and bind the shared Java envelope |
 | Container name/type/item trio | Bind List/Set/Page or a registered application container using the same template path |
 | `x-ignore-model` | Keep the OpenAPI schema, suppress duplicate Java model generation and clean ignored model imports |
 | `openapi-generics.response-contract.<Model>=<FQCN>` | Optional client-side BYOC mapping; reuse a Java DTO already supplied on the classpath |
@@ -45,9 +46,9 @@ The artifact supplies the small wrapper overlay used by both integrations. Maven
 that upstream template through the running official plugin classloader. Both overlay this artifact's
 resources. They do not redefine its reconstruction semantics.
 
-Invalid wrapper invariants and required template drift fail explicitly. Existing warn-and-skip,
-`Optional.empty` and no-op cases are not blanket fail-fast guarantees. The internal bill of materials (BOM) does not select
-the consumer's upstream OAG runtime. See [compatibility](../docs/compatibility.md) for supported/version boundaries.
+Invalid wrapper metadata and required template drift fail the build. Invalid optional BYOC
+registrations can produce a warning and be skipped. The build integration uses the consumer-selected
+OpenAPI Generator runtime. [Version ownership](../docs/compatibility.md#version-ownership-and-build-coherence)
 
 ## Generated model documentation
 

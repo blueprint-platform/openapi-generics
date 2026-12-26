@@ -19,9 +19,10 @@ The canonical stacks use a RestClient adapter with three build roles.
 
 ## Before you start
 
-Save the producer’s OpenAPI document as `spec/customer.yaml` in the client library. For a
-hand-maintained document, use the same [wrapper metadata](server-side-adoption.md#check-the-projected-document). Schemas without wrapper
-metadata follow ordinary upstream Java generation.
+Save the producer’s OpenAPI document as `spec/customer.yaml` in the client library. You can
+also supply a hand-maintained document with the same [wrapper metadata](server-side-adoption.md#check-the-projected-document).
+The generator handles unmarked schemas through ordinary upstream Java generation, subject to any
+model suppression or reuse settings.
 
 The examples use OpenAPI Generics 1.3.0, JDK 25 LTS and RestClient with Jackson 3. The Maven example
 uses the Spring Boot 4.1.4 BOM and OpenAPI Generator 7.29.0. The Gradle example uses the Spring Boot
@@ -134,10 +135,10 @@ in compile scope when using the platform types. In Gradle, use `api` at the same
 platform plugin. Give any application-owned contracts exposed by the adapter Maven compile scope or Gradle
 `api` scope.
 
-Projects that manage platform dependencies together can use the
-[optional platform BOM](server-side-adoption.md#optional-align-platform-dependencies) for the
-contract and server starter. Set the codegen parent or Gradle plugin version separately to keep it
-on the same platform release.
+The examples above use 1.3.0, which supplies the contract through the Maven parent or the explicit
+Gradle dependency. The [optional platform BOM](server-side-adoption.md#optional-align-platform-dependencies)
+planned for 1.4.0 aligns the contract and server starter. Choose the matching codegen parent or
+Gradle plugin version separately.
 
 In the canonical stacks, the client library compiles against the application’s framework. Import
 `org.springframework.boot:spring-boot-dependencies` in the client library using the corresponding
@@ -166,16 +167,19 @@ types and `api` for types in public signatures.
 ## Envelope and container identity come from the producer
 
 The spec identifies the Java envelope and any shared container. For example, the platform page
-metadata generates a wrapper that extends `ServiceResponse<Page<CustomerDto>>`. If the producer
-uses an [application envelope](server-side-adoption.md#choose-the-envelope) or a
+metadata generates a wrapper that extends `ServiceResponse<Page<CustomerDto>>`.
+
+With Bring Your Own Envelope (BYOE), the producer selects an application-owned envelope and the
+client reads its identity from the spec. If the producer uses an
+[application envelope](server-side-adoption.md#choose-the-envelope) or a
 [registered container](server-side-adoption.md#register-an-application-container), add the
 corresponding shared Java dependency to the client library.
 
 ## Optional: reuse existing DTOs with BYOC
 
-If a DTO already belongs to a shared Java module, map its OpenAPI schema name to that type and declare
-the actual shared dependency. This suppresses duplicate model generation and imports the shared type
-into reconstructed wrappers. Without a mapping, ordinary DTO generation remains upstream-owned.
+With Bring Your Own Contract (BYOC), a DTO can come from an existing Java module. Map its OpenAPI
+schema name to the fully qualified Java class name and add the shared artifact as a dependency.
+The generator suppresses the local model and uses the shared type in reconstructed wrappers.
 
 In Maven, add the mapping inside the generator execution’s `<configuration>`.
 
@@ -194,8 +198,9 @@ additionalProperties.put(
 )
 ```
 
-Use the OpenAPI schema name in the key. The mapped Java class can have a different simple name
-from the schema, such as `CustomerDto=com.example.contract.SharedCustomer`.
+Use the OpenAPI schema name in the key. With 1.3.0, the shared Java class must have the same simple
+name for wrapper reconstruction. The 1.4.0 development version also supports a different simple
+name, such as `CustomerDto=com.example.contract.SharedCustomer`.
 
 If the same schema also appears in an ordinary API signature or model, configure the equivalent
 upstream OpenAPI Generator `schemaMappings` entry. Upstream uses that mapping for ordinary
@@ -225,9 +230,8 @@ application’s service layer.
 
 Compile the client library and check that the wrapper extends the expected envelope with the
 expected payload. For BYOC, check that the generated code uses the shared DTO. Run an application
-test that calls the producer over HTTP and verifies deserialization. The
-[canonical Maven stack](https://github.com/blueprint-platform/openapi-generics/tree/main/samples/spring-boot-4)
-and [canonical Gradle stack](https://github.com/blueprint-platform/openapi-generics/blob/main/samples/gradle/customer-service/README.md)
-show this boundary end to end.
+test that calls the producer over HTTP and verifies deserialization. The [Gradle acceptance tests](https://github.com/blueprint-platform/openapi-generics/blob/main/samples/gradle/customer-service/README.md#build-and-acceptance-verification)
+exercise the full path through both applications. The [Maven client tests](https://github.com/blueprint-platform/openapi-generics/blob/main/samples/spring-boot-4/customer-service-client/README.md#build-and-use)
+check generated HTTP calls against MockWebServer.
 
 [Troubleshooting](troubleshooting.md) · [Compatibility](../compatibility.md)

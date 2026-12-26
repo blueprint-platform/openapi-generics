@@ -11,8 +11,8 @@ For an application architecture to copy, start with the [customer web stacks](..
 Each has `contract`, `producer`, `client`, `consumer` and committed `spec` inputs. Producer snapshot
 tests run in Maven; generated client and consumer compilation check the selected Java shapes.
 Both harnesses use Java 25, Spring Boot 4.2.1 and Jackson 3. Producers use Springdoc 3.3.1.
-Consumers expose HTTP routes for manual runtime probes. There is **not** an automated HTTP round trip
-for every shape in `clean verify`; test existence, compilation and runtime execution are separate evidence.
+The harness consumers expose HTTP routes for manual probes. Use those routes to inspect runtime JSON
+and the build checks to verify projected schemas and generated types.
 
 The harnesses deliberately reference generated DTOs/APIs to exercise codegen. Those types are test
 subjects, not recommended application contracts. Shared envelope/container types retain authority;

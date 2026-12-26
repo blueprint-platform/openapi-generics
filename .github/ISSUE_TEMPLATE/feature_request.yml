@@ -8,20 +8,18 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for helping evolve **openapi-generics**!
-
-        Please describe the problem, the desired capability,
-        and the reasoning behind the proposal.
+        Describe what you are trying to do and where the current behavior falls short.
+        A Java signature, OpenAPI excerpt or build example can help.
 
   - type: textarea
     id: problem
     attributes:
       label: "Problem statement"
-      description: "What limitation, gap, or maintenance burden does this address?"
+      description: "Who encounters the problem and in what workflow?"
       placeholder: |
         Example:
-        Container support currently requires container-specific
-        handling across projection and reconstruction pipelines.
+        We share the same Java response type between our producer and client.
+        Here is the controller signature and the generated client type.
 
     validations:
       required: true
@@ -30,11 +28,10 @@ body:
     id: solution
     attributes:
       label: "Proposed solution"
-      description: "Describe the capability, abstraction, or behavior you would like to introduce."
+      description: "What would you like the project to support?"
       placeholder: |
         Example:
-        Introduce a container resolution abstraction that allows
-        new container types to be supported through a common pipeline.
+        Show the Java signature or build behavior you would expect.
 
     validations:
       required: true
@@ -43,23 +40,13 @@ body:
     id: alternatives
     attributes:
       label: "Alternatives considered"
-      description: "Describe alternative designs, implementation approaches, workarounds, or reasons for keeping the current behavior."
-      placeholder: |
-        Example:
-        - Continue using container-specific branching
-        - Extend vendor extension processing
-        - Keep existing implementation unchanged
+      description: "What alternatives or workarounds have you tried?"
 
   - type: textarea
     id: impact
     attributes:
       label: "Expected impact"
-      description: "What improvement does this provide for users, maintainers, or generated artifacts?"
-      placeholder: |
-        Example:
-        - Reduced platform complexity
-        - Easier future extensibility
-        - More consistent projection and code generation behavior
+      description: "What would this let you do in your project?"
 
   - type: textarea
     id: additional

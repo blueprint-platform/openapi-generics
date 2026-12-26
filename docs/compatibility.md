@@ -45,8 +45,11 @@ or support minimum. **Minimum edge** and **negative boundary** describe a specif
 | Maven type and transport coverage | 25 | 4.2.1 | **3.3.1** |
 
 The Boot 4 examples use Java 25 LTS. The [public quickstarts](first-client.md) use the BOMs from
-their corresponding customer stacks and Jackson 3 for RestClient. The Boot 4 producers use Springdoc
-3.3.1 with Swagger Core 3.0.0 and Jackson 3. The dedicated Boot 3.5 stack uses Springdoc 2.10.3,
+their corresponding customer stacks and Jackson 3 for RestClient. Their wrappers use Maven 3.10.3
+or Gradle 9.9.4. Both use platform 1.3.0, with the upstream generator versions from the table below.
+
+The Boot 4 producers use Springdoc 3.3.1 with Swagger Core 3.0.0 and Jackson 3. The dedicated
+Boot 3.5 stack uses Springdoc 2.10.3,
 Swagger Core Jakarta 2.2.56 and Jackson 2.
 
 The Maven core and Gradle plugin checks run on JDK 21. The full Maven samples build runs on JDK 25,
@@ -59,6 +62,9 @@ exercises Java reconstruction and compilation with Jakarta annotations.
 | Gradle OAG integration | 7.x with required capability | **7.25.0** API/verified capability baseline | **7.28.0** verification runtime | **7.24.0**, this integration only |
 | Gradle distribution | 9.x | **9.0.0** minimum tested distribution | **9.9.4** wrapper/reference | No additional negative point declared here |
 
+The reference OpenAPI Generator Maven plugin 7.29.0 requires Maven 3.9.6 or newer. Check the
+Maven requirement of the plugin version you select.
+
 Gradle supports Java 25 for the daemon and toolchains starting with 9.1.0. The repository verifies
 the 9.0.0 integration edge on JDK 21. [Gradle 9.1.0 release notes](https://docs.gradle.org/9.1.0/release-notes.html)
 
@@ -67,9 +73,9 @@ boundary, not a platform-wide numeric version gate. Production official API depe
 `compileOnly` at the minimum OAG API baseline; test runtime selection is independent. Gradle API
 compilation follows the build distribution, not a separate minimum-distribution compile target.
 
-A new upstream release is a temporary candidate until verified, then replaces the current reference.
-Previous currents are not accumulated in a permanent matrix. Moving current does not move minimum or
-negative boundaries. In particular, the Gradle OAG edge does **not** narrow platform-wide 7.x support.
+When an upstream candidate passes verification, it replaces the previous reference. The integration
+edge changes only when the underlying capability boundary changes. The Gradle OpenAPI Generator edge
+applies to Gradle only.
 
 ## Version ownership and build coherence
 
@@ -79,14 +85,14 @@ negative boundaries. In particular, the Gradle OAG edge does **not** narrow plat
 | Gradle | Applies/versions official `org.openapi.generator`; selects tasks and normal options | `withPlugin` integration, templates from the running official classloader, matching platform codegen and selected-task wiring |
 | Framework/runtime | Boot, Springdoc, serialization and client-library stack within support policy | Projection/reconstruction interoperability within the documented scope |
 
-Starting with 1.4.0, the [optional platform BOM](adoption/server-side-adoption.md#optional-align-platform-dependencies)
+In 1.4.0 development, the [optional platform BOM](adoption/server-side-adoption.md#optional-align-platform-dependencies)
 aligns the contract and server starter to its release. Select the Maven codegen parent or Gradle
 plugin separately at the same release. Consumers continue to choose their own Boot, Springdoc and
 OpenAPI Generator versions within the supported policy.
 
 ## Upgrading the platform BOM
 
-If you imported an older `openapi-generics-platform-bom` and relied on its version for
+When adopting 1.4.0, review your Springdoc and platform dependency management. If you imported an older `openapi-generics-platform-bom` and relied on its version for
 `springdoc-openapi-starter-common`, declare the Springdoc version in your dependency management or
 on the dependency. If you use a Springdoc WebMVC starter, select the starter version for your Boot
 line and let it supply the matching `common` dependency. The 1.4.0 BOM also manages
@@ -127,8 +133,9 @@ Projection is scoped to Spring MVC. WebFlux and other server frameworks are outs
 Automatic projection targets the unfiltered default Springdoc document. See the
 [grouped and filtered document guidance](adoption/server-side-adoption.md#grouped-and-filtered-documents).
 The shape boundaries exclude arbitrary nested generic graphs, unregistered container inference,
-and component names different from resolved Java simple names (including custom
-`@Schema(name = "...")`). Client reconstruction is scoped to Java. See
+and projected component names that differ from resolved Java simple names (including custom
+`@Schema(name = "...")`). The separately configured BYOC class name can differ from the schema
+name in 1.4.0 development. Client reconstruction targets Java. See
 [server shape requirements](adoption/server-side-adoption.md#supported-response-shapes) and
 [design trade-offs](architecture/rationale.md#trade-offs-and-deliberate-boundaries).
 

@@ -8,15 +8,15 @@ CustomerConsumerController → CustomerConsumerService
   → CustomerServiceClient → CustomerClientAdapter → generated RestClient → producer
 ```
 
-The consumer owns request DTOs and `CustomerRequestMapper`; the client library owns generated
-API/invoker setup and response DTO mapping. Read responses use shared `ServiceResponse`, `Page` and
-application `CustomerDto` types. This is an application layering example, not permission to use
-generated wrapper classes as domain contracts.
+The consumer owns its HTTP request DTOs. `CustomerRequestMapper` converts them to generated request
+DTOs at the client adapter boundary. The client library configures the generated API and invoker and
+maps generated response DTOs to shared types. Read responses use shared `ServiceResponse`, `Page` and
+application `CustomerDto` types.
 
 ## Run and call
 
 Install sample dependencies using the [sample setup](../../README.md#repository-build-and-local-runtime-setup).
-Start the [producer](../customer-service/README.md), then run `mvn spring-boot:run` here.
+Start the [producer](../customer-service/README.md), then run `mvn spring-boot:run` here with JDK 25.
 
 ```bash
 curl -H 'API-Version: 1' http://localhost:8095/customer-service-consumer/customers/1

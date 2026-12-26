@@ -1,9 +1,16 @@
 # Contributing
 
-Start with a reproducible issue or focused change. Use [Discussions](https://github.com/blueprint-platform/openapi-generics/discussions)
-for design/adoption questions and [Issues](https://github.com/blueprint-platform/openapi-generics/issues)
-for bugs. Follow the [Code of Conduct](CODE_OF_CONDUCT.md); report vulnerabilities privately through
-[SECURITY.md](SECURITY.md).
+Small, focused fixes are welcome. For a documentation change, edit the page and run the
+[documentation checks](#documentation). For a bug fix, include a short reproduction and run the
+[checks for the affected module](#choose-the-smallest-useful-check).
+
+Use [Discussions](https://github.com/blueprint-platform/openapi-generics/discussions) for design or
+adoption questions, and [Issues](https://github.com/blueprint-platform/openapi-generics/issues) for
+bugs. Follow the [Code of Conduct](CODE_OF_CONDUCT.md) and report vulnerabilities privately through
+[the security policy](SECURITY.md).
+
+External contributors can submit a pull request from a focused branch. Maintainer work defaults to
+`main` and direct pushes to `origin/main`. [Repository Git workflow](AGENTS.md#git-workflow)
 
 ## Choose the owning layer
 
@@ -16,29 +23,27 @@ for bugs. Follow the [Code of Conduct](CODE_OF_CONDUCT.md); report vulnerabiliti
 | Official Gradle plugin integration / lazy selected-task wiring | Independent `openapi-generics-gradle-plugin` build |
 | Optional contract and server starter version alignment | `openapi-generics-platform-bom` |
 
-Java contracts are authoritative, OpenAPI is their projection/protocol, and generated wrappers are
-transport bindings. Fix the owning source rather than generated output. BYOE (Bring Your Own Envelope) keeps envelope ownership
-with the application; BYOC (Bring Your Own Contract) is optional client DTO reuse. Ordinary upstream API/model/transport behavior
-is not platform-owned merely because a sample exercises it.
+Fix the owning source. The [architecture overview](docs/architecture/architecture.md#architecture-overview)
+explains how Java contracts, OpenAPI projection and generated bindings fit together.
 
 ## Development setup
 
-Use JDK 21 for core and plugin verification, and JDK 25 LTS for the full sample suite and the public
-quickstarts. Platform bytecode targets Java 17. Use a Maven version compatible with the selected
-official generator plugin (local verification uses 3.10.3) and the repository Gradle wrappers.
-[Build and runtime compatibility](docs/compatibility.md)
+| Work | Tools |
+| --- | --- |
+| Documentation | Ruby 3.3 and Bundler |
+| Core Maven modules and Gradle plugin | JDK 21, Maven and the plugin's Gradle wrapper |
+| Full sample suite and public quickstarts | JDK 25 LTS and the applicable build tools |
 
-External contributors can use a focused branch and submit a pull request. For maintainer-led work,
-`main` is the default branch for development, verification, commits, and direct pushes to `origin/main`.
-See the [repository Git workflow](AGENTS.md#git-workflow).
+Platform artifacts target Java 17 bytecode. Use a Maven version compatible with the selected
+official generator plugin. The public quickstart wrapper uses Maven 3.10.3. The repository's
+Gradle builds include their own wrappers. [Build and runtime compatibility](docs/compatibility.md)
 
-Update tests and documentation at the affected layer and avoid unrelated refactors.
-Use the repository's Java formatting standard. Existing commit categories include `feature:`,
-`bugfix:`, `docs:`, `refactor:`, `test:` and `ci:`; prioritize a concrete, reviewable description.
+Update documentation and tests where the change affects behavior. Existing commit prefixes include
+`feature:`, `bugfix:`, `docs:`, `refactor:`, `test:` and `ci:`. Use a summary that describes the change.
 
 ## Testing
 
-Run affected checks; the complete repository path is:
+For the full product verification, run these commands in order.
 
 ```bash
 # JDK 21, repository root
@@ -50,14 +55,14 @@ mvn -f samples/pom.xml clean verify
 (cd samples/gradle/customer-service && ./gradlew clean build --no-build-cache --configuration-cache)
 ```
 
-The second stack build must reuse configuration cache with generation/compilation/tests executing
-after clean. Complete Maven installs before measuring that replay; replacing a local codegen artifact
-correctly invalidates its cache inputs. The root Maven reactor does not run the independent Gradle builds.
+Check the second stack build for `Configuration cache entry reused.` and confirm generation,
+compilation and tests run after `clean`. Complete Maven installs before measuring cache reuse.
+Replacing the local codegen artifact invalidates the cache inputs. Run the independent Gradle builds
+separately from the Maven reactor.
 
-Unit tests, fixture-based TestKit, real-codegen compilation and application HTTP tests establish
-different things. Report the commands actually executed, not just the existence of test files.
-Committed OpenAPI snapshots are reviewed artifacts: inspect diffs and retain CI drift detection.
-Generated Java, target/build output and local investigation plans are not source authority.
+Report the commands and observed results. Review any changes to committed OpenAPI snapshots and
+preserve CI drift detection. Keep generated Java, build output and local plans out of the change.
+[What each verification layer covers](docs/compatibility.md#verification-evidence)
 
 ## Choose the smallest useful check
 
@@ -70,7 +75,7 @@ Generated Java, target/build output and local investigation plans are not source
 
 ### Documentation
 
-Use Ruby 3.3 and Bundler. From the repository root:
+With Ruby 3.3 and Bundler, run the following from the repository root.
 
 ```bash
 BUNDLE_GEMFILE=docs/Gemfile bundle install
@@ -81,9 +86,9 @@ BUNDLE_GEMFILE=docs/Gemfile bundle exec ruby scripts/check-docs.rb --site _site
 
 The link checker reads tracked Markdown, so stage new documentation files before running it. It checks
 local files/anchors and the rendered site; external URL availability is deliberately outside the gate.
-The Pages workflow still deploys only from main. The public-client fixture resolves released
-dependencies into fresh, isolated caches on every run. Documentation CI reuses only the Maven and
-Gradle wrapper distributions. See the [quickstart instructions](quickstart/README.md).
+The Pages workflow deploys from `main`. The Documentation workflow builds both public quickstarts
+with fresh dependency caches and may reuse the Maven and Gradle wrapper distributions.
+[Quickstart instructions](quickstart/README.md)
 
 ### Java formatting
 
@@ -110,10 +115,9 @@ formatter command. Do not hand-edit generated Java to fix source formatting.
 
 ## Prepare a review
 
-Lead with the concrete change and outcome, then the evidence. Explain any contract/protocol or support
-boundary impact. Current references are not consumer minima; an upstream promotion does not silently
-change capability/negative edges. Keep template ownership narrow and verify ordinary upstream paths
-when adding wrapper-specific behavior.
+Describe what changed, who is affected and how you verified it. If the change affects the OpenAPI
+protocol, generated sources or supported versions, show a representative example. For wrapper
+template changes, also check the affected ordinary upstream paths.
 
 [Architecture](docs/architecture/architecture.md) explains invariants and lifecycle separation;
 [sample catalog](samples/README.md) distinguishes application examples from coverage harnesses.

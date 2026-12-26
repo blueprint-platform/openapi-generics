@@ -21,7 +21,7 @@ compiles with Java 25 and the Spring Boot 4.2.1 BOM.
 | `generate-service-response-client` | `CoverageStatus` → `CoverageState` (different name) | `ServiceResponse<CoverageState>` and `ServiceResponse<Page<CoverageState>>` |
 
 The two executions use `openapi-generics.response-contract.<Schema>` to bind wrapper arguments to
-shared types. `CoverageState` comes from the existing `service-response-contract` dependency and
+shared types. The different-name mapping uses the 1.4.0-SNAPSHOT codegen from this checkout. `CoverageState` comes from the existing `service-response-contract` dependency and
 uses the schema's wire values `ACTIVE`, `PASSIVE` and `EXPERIMENTAL`. The service-response execution
 also sets OpenAPI Generator's `schemaMappings` entry for `CoverageStatus` because ordinary DTOs
 reference that schema. The probe checks that `TypeSummaryDto#getStatus()` returns `CoverageState`.

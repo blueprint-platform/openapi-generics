@@ -8,15 +8,14 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thank you for taking the time to improve **openapi-generics**!
-
-        Please provide enough detail so the issue can be reproduced deterministically.
+        Thanks for reporting a bug. A small reproducible example helps us diagnose it.
+        Report suspected vulnerabilities through the [security policy](https://github.com/blueprint-platform/openapi-generics/security/policy).
 
   - type: textarea
     id: description
     attributes:
       label: "Describe the bug"
-      description: "Describe the incorrect behavior and the observable outcome."
+      description: "What happened? Include the error message or relevant output."
       placeholder: |
         Example:
         Wrapper metadata is not generated correctly for
@@ -30,12 +29,11 @@ body:
     id: reproduction
     attributes:
       label: "Steps to reproduce"
-      description: "Provide minimal, deterministic reproduction steps."
+      description: "Share the smallest spec or project that reproduces the issue and the commands to run."
       placeholder: |
-        1. Run `mvn clean verify`
-        2. Generate the OpenAPI specification
-        3. Generate the client
-        4. Observe the incorrect schema, metadata, or generated artifact
+        1. Use the attached spec and client build.
+        2. Run `mvn clean verify`.
+        3. Inspect the generated wrapper class under target/generated-sources.
 
     validations:
       required: true
@@ -67,7 +65,7 @@ body:
     id: environment
     attributes:
       label: "Environment"
-      description: "Include applicable versions; mark tools you do not use as N/A. Remove credentials from logs."
+      description: "Include the versions that apply. Remove credentials from logs and attachments."
       placeholder: |
         - OpenAPI Generics (producer/codegen/plugin):
         - Java:

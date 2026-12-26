@@ -61,7 +61,7 @@ Java identity without making OpenAPI the contract authority. Other tooling can i
 
 ## See the proof
 
-![For the same response schema, stock Java generates PageCustomerDto data and Meta fields; java-generics-contract generates a subclass extending the shared ServiceResponse of Page of CustomerDto.](docs/images/proof/generic-binding-comparison.svg)
+![Stock Java generates a response model with PageCustomerDto and Meta fields. The platform generator emits a subclass of the shared ServiceResponse with Page of CustomerDto.](docs/images/proof/generic-binding-comparison.svg)
 
 Excerpts from generated sources compiled with the **same spec and client options**, with optional DTO
 reuse disabled. `CustomerDto` remains upstream-generated in both outputs; the binding preserves the
@@ -70,14 +70,13 @@ shared `ServiceResponse` and `Page` identities.
 
 ## Start with your project
 
-The adoption examples use explicit **1.3.0** platform versions. Configure Maven Central for platform
-dependencies and Gradle Plugin Portal for plugin ID resolution. Repository samples have a separate
-development setup; local installs and composite builds are not release-consumer requirements.
+Try the [first-client quickstart](docs/first-client.md) to generate and compile a client with
+released **1.3.0** artifacts. The adoption guides use the same release. Resolve platform artifacts
+from Maven Central and Gradle plugin IDs from the Plugin Portal.
 
-If you already have an OpenAPI document, start with [client setup](docs/adoption/client-side-adoption.md#before-you-start).
-A document carrying the wrapper extensions can drive reconstruction directly, regardless of how it was
-published. Schemas without wrapper metadata use ordinary Java model generation unless explicitly
-suppressed or mapped for DTO reuse.
+If you already have an OpenAPI document, go straight to [client setup](docs/adoption/client-side-adoption.md#before-you-start).
+The generator reconstructs wrappers from the documented extensions and uses upstream generation for
+ordinary schemas. [Projection protocol](docs/architecture/architecture.md#projection-protocol)
 
 ### Project the contract from your service
 
@@ -98,37 +97,21 @@ uses the JAR as a dependency and manages its own framework runtime.
 
 ## Follow a complete application
 
-The **[canonical Gradle stack](samples/gradle/customer-service/README.md)** uses Spring Boot 4 and
-Java 25 LTS. It includes a producer web app, a reusable client library and a consumer web app.
-Its acceptance tests start both servers and call the consumer's HTTP endpoints through the full chain:
+The [Gradle customer stack](samples/gradle/customer-service/README.md) uses Spring Boot 4 and
+Java 25 LTS. The consumer uses an adapter from the client library. The adapter uses generated RestClient code
+to call the producer. The acceptance tests exercise both HTTP hops for direct and paged
+responses, including deserialization into the shared Java types.
 
-```text
-Consumer controller → service → CustomerServiceClient
-  → client-library adapter → generated RestClient → producer HTTP endpoint
-```
-
-Tests verify direct/paged shared contracts, actual generic-wrapper deserialization and error handling
-across both HTTP hops. Producer snapshot equality and repeated clean-build configuration-cache reuse
-are checked separately.
-
-The boundary matters: application code calls a stable client API; generated API/invoker classes and
-wrapper bindings stay inside the client implementation. The **[Boot 4 Maven client library](samples/spring-boot-4/customer-service-client/README.md)**
-shows the same separation with explicit payload mapping and a consumer web app.
-Its client HTTP tests use MockWebServer; the full two-application acceptance path above is separate evidence.
-
-Focused samples cover response shapes, transport interoperability and multi-spec generation.
-[All samples and run instructions →](samples/README.md)
+The [Maven Boot 4 client library](samples/spring-boot-4/customer-service-client/README.md) shows
+explicit mapping from generated response DTOs to application DTOs. The [sample catalog](samples/README.md)
+has local build instructions and lists focused examples for response shapes, transport and multi-spec generation.
 
 ## What the platform owns
 
-Java contracts are authoritative. OpenAPI Generics owns their envelope/container projection,
-metadata validation and generic wrapper reconstruction. The generator specializes upstream
-`JavaClientCodegen`; it is not a fork.
-
-**Ordinary DTO, API, authentication and transport generation remain upstream-owned.** Your application
-chooses its HTTP library, serialization configuration and runtime versions. The server starter runs
-during Springdoc projection, not request handling; it does not change response serialization.
-Interoperability tests exercise those surrounding systems without transferring their ownership.
+Java contracts own their fields and behavior. OpenAPI Generics projects and validates their identity
+and reconstructs generic wrappers by extending OpenAPI Generator's `JavaClientCodegen`. Upstream
+continues to generate ordinary DTOs, APIs, authentication and transport. The starter runs during
+Springdoc document generation. Your application configures its HTTP library and runtime serialization.
 
 ## Choose your envelope; reuse DTOs when needed
 
@@ -154,22 +137,17 @@ Built-in containers are `List<T>`, `Set<T>` and the platform's `Page<T>` (distin
 
 ## Compatibility and 1.3.0
 
-Supported lines are **Java 17+**, Spring MVC on **Boot 3.5.x / 4.x**, **OpenAPI Generator 7.x**, Maven and
-**Gradle 9.x**. The current development OpenAPI Generator references are **7.29.0** for Maven
-and **7.28.0** for Gradle. The Boot 4 samples use Springdoc **3.3.1**.
-See [compatibility](docs/compatibility.md) for verified combinations and integration-specific edges,
-and [contract scope](docs/compatibility.md#contract-scope) for supported shapes. Consumers select
-versions within the supported lines.
+Platform artifacts target **Java 17 bytecode**. The integrations cover **Spring MVC on Boot 3.5.x and 4.x**
+and **OpenAPI Generator 7.x** with Maven or Gradle 9.x. See the [compatibility reference](docs/compatibility.md)
+for supported shapes, verified combinations and the Gradle-specific generator requirement.
 
-1.3.0 adds first-class Gradle integration, stricter wrapper metadata validation and broader
-async/multi-spec verification.
-[Upgrade guidance](docs/compatibility.md#upgrading-to-130) · [Changelog →](CHANGELOG.md)
+1.3.0 adds Gradle integration and stricter wrapper metadata validation.
+[Upgrade guidance](docs/compatibility.md#upgrading-to-130) · [Changelog](CHANGELOG.md)
 
 ## Implementation and further reading
 
-See [module ownership](docs/architecture/architecture.md#architecture-overview),
-[wrapper template patching](docs/architecture/architecture.md#wrapper-template-patching), and
-[design trade-offs and scope](docs/architecture/rationale.md#trade-offs-and-deliberate-boundaries).
+[Architecture](docs/architecture/architecture.md) explains the projection and generation lifecycles.
+[Rationale](docs/architecture/rationale.md) covers the decision to preserve Java contract identity.
 
 <details>
 <summary>Implementation modules</summary>
@@ -181,7 +159,7 @@ See [module ownership](docs/architecture/architecture.md#architecture-overview),
 | [Java codegen](openapi-generics-java-codegen/README.md) | Shared Java reconstruction semantics and wrapper templates |
 | [Maven parent](openapi-generics-java-codegen-parent/README.md) | Selected-toolchain coherence and Maven generation lifecycle |
 | [Gradle plugin](openapi-generics-gradle-plugin/README.md) | Official-plugin integration and selected-task wiring |
-| [platform bill of materials (BOM)](openapi-generics-platform-bom/README.md) | Optional contract and server starter version alignment |
+| [platform bill of materials (BOM)](openapi-generics-platform-bom/README.md) | Optional contract and server starter version alignment planned for 1.4.0 |
 
 </details>
 

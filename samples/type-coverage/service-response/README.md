@@ -1,7 +1,7 @@
 # ServiceResponse shape coverage
 
 Inspect `ServiceResponse<T>` projection, generated transport bindings and consumer type compatibility.
-This is a focused regression harness, not a canonical business application.
+This regression harness checks the response shapes listed below.
 
 The platform owns `ServiceResponse<T>` and `Page<T>`. Application `Window<T>` and `Batch<T>`
 containers are explicitly registered on the producer and shared with the client; they do not require
@@ -9,8 +9,7 @@ Page-specific branches in reconstruction.
 
 ## Shape and endpoint inventory
 
-Paths are relative to the producer or consumer base URL below; braces list alternative path segments.
-Values/enums/DTOs are representative, not a claim of arbitrary generic-graph support.
+Paths are relative to the producer or consumer base URL below. Braces list alternative path segments.
 
 | Family | Paths | Payloads |
 | --- | --- | --- |
@@ -26,7 +25,8 @@ The producer's `application.yml` registers the containers. The shared `contract`
 
 ## Build evidence and its limits
 
-After [repository setup](../../README.md#repository-build-and-local-runtime-setup), run from this directory:
+After [installing the core artifacts](../../README.md#repository-build-and-local-runtime-setup),
+run from this directory with JDK 25.
 
 ```bash
 mvn clean verify
@@ -74,7 +74,5 @@ curl http://localhost:8075/type-coverage/service-response-consumer/types/pages/s
 curl http://localhost:8075/type-coverage/service-response-consumer/types/windows/summaries
 ```
 
-These calls inspect runtime JSON through the generated client; they do not regenerate it or prove
-exact Java class identity merely from equivalent JSON. Shared contracts remain authoritative,
-and wrapper subclasses are concrete transport bindings. [Client adoption](../../../docs/adoption/client-side-adoption.md)
-explains optional DTO reuse and the application boundary.
+These calls exercise the generated client over HTTP. Inspect generated Java and compile the client
+and consumer to verify the type bindings. [Client adoption](../../../docs/adoption/client-side-adoption.md)

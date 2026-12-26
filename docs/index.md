@@ -8,59 +8,45 @@ permalink: /
 
 # OpenAPI Generics documentation
 
-Preserve Java envelope and container identity across
-`ServiceResponse<Page<CustomerDto>> → OpenAPI metadata → generated wrapper extends shared contract`.
-For the problem, concrete before/after and project overview, start with the [README](https://github.com/blueprint-platform/openapi-generics/blob/main/README.md).
+Use OpenAPI Generics to publish shared Java response contracts from a Spring MVC service and
+reuse them in generated Java clients. See the [project README](https://github.com/blueprint-platform/openapi-generics/blob/main/README.md)
+for the generated-source comparison.
 
-Consumer examples target the public **1.3.0** release. This site is built from `main`, currently on
-**1.4.0-SNAPSHOT**, and may include later documentation improvements. For the release snapshot use
-[tagged 1.3.0 documentation](https://github.com/blueprint-platform/openapi-generics/tree/v1.3.0/docs).
+This site follows `main` (**1.4.0-SNAPSHOT**). Public quickstart and adoption examples use
+**1.3.0**. [Documentation at the 1.3.0 tag](https://github.com/blueprint-platform/openapi-generics/tree/v1.3.0/docs)
 
 ## What are you trying to do?
 
-| Task | Start here | Result |
-| --- | --- | --- |
-| Generate and compile your first client | [Quickstart](first-client.md) | One payload, public dependencies, Maven or Gradle |
-| Publish generic contracts from a Spring MVC service | [Server adoption](adoption/server-side-adoption.md) | Springdoc output carries envelope, container and payload metadata |
-| Keep an existing application-owned envelope | [Choose the envelope](adoption/server-side-adoption.md#choose-the-envelope) | BYOE (Bring Your Own Envelope) preserves ownership without duplicate client configuration |
-| Generate from an existing OpenAPI document | [Client prerequisites](adoption/client-side-adoption.md#before-you-start) | Use the spec directly, with reconstruction for schemas carrying wrapper metadata |
-| Generate a Maven client | [Maven setup](adoption/client-side-adoption.md#maven) | Build a Java client library with the codegen parent or your own POM hierarchy |
-| Generate a Gradle client | [Gradle setup](adoption/client-side-adoption.md#gradle) | Build a Java client library with the official generator plugin |
-| Reuse existing Java DTOs | [Optional BYOC (Bring Your Own Contract) mappings](adoption/client-side-adoption.md#optional-reuse-existing-dtos-with-byoc) | Existing DTOs satisfy selected schemas instead of duplicate generation |
-| Use an application-defined container | [Container registration](adoption/server-side-adoption.md#register-an-application-container) | Explicit Java identity survives projection and reconstruction |
-| Check tool versions or supported shapes | [Compatibility reference](compatibility.md) | Supported lines, current references and integration-specific edges |
+- [Generate your first client](first-client.md) from a bundled spec with Maven or Gradle.
+- [Publish an OpenAPI document from a Spring MVC producer](adoption/server-side-adoption.md).
+  See how to [keep your own envelope](adoption/server-side-adoption.md#choose-the-envelope) or
+  [register a container](adoption/server-side-adoption.md#register-an-application-container).
+- Build a client library from your own spec with [Maven](adoption/client-side-adoption.md#maven) or
+  [Gradle](adoption/client-side-adoption.md#gradle). [Reuse existing DTOs](adoption/client-side-adoption.md#optional-reuse-existing-dtos-with-byoc)
+  if the client already has a shared model.
+- [Troubleshoot projection or client generation](adoption/troubleshooting.md).
 
 ## Follow a working application
 
-The main Maven and Gradle application examples use Spring Boot 4 and Java 25 LTS.
-
-- [Canonical Gradle Boot 4 stack](https://github.com/blueprint-platform/openapi-generics/blob/main/samples/gradle/customer-service/README.md): consumer HTTP endpoint →
-  application service → remote client → library adapter → generated RestClient → producer.
-- [Maven Boot 4 client library](https://github.com/blueprint-platform/openapi-generics/blob/main/samples/spring-boot-4/customer-service-client/README.md): generated code
-  behind an adapter, consumed by a separate Boot application.
-- [Sample catalog](https://github.com/blueprint-platform/openapi-generics/blob/main/samples/README.md): dedicated Boot 3.5 compatibility stack, BYOE, type/container, transport and multi-spec verification.
-
-Generated wrappers are transport bindings. Keep them and generated API/invoker classes behind the
-[client library boundary](adoption/client-side-adoption.md#keep-generated-types-behind-the-client-boundary).
-BYOC is optional; envelope/container preservation does not require sharing every DTO.
+- [Gradle Spring Boot 4 stack](https://github.com/blueprint-platform/openapi-generics/blob/main/samples/gradle/customer-service/README.md)
+  runs a producer and consumer connected through a reusable client library.
+- [Maven Spring Boot 4 client library](https://github.com/blueprint-platform/openapi-generics/blob/main/samples/spring-boot-4/customer-service-client/README.md)
+  shows how an adapter maps generated response DTOs to shared types.
+- The [sample catalog](https://github.com/blueprint-platform/openapi-generics/blob/main/samples/README.md)
+  covers the Boot 3.5 stack, other response shapes and focused verification builds.
 
 ## Verify or understand the implementation
 
 | Question | Reference |
 | --- | --- |
-| What metadata should the producer emit? | [Projection metadata and checks](adoption/server-side-adoption.md#check-the-projected-document) |
-| What should a generated client preserve? | [Client verification](adoption/client-side-adoption.md#verify-the-result) |
-| Which tests prove wiring, compilation or runtime interoperability? | [Verification layers](compatibility.md#verification-evidence) |
-| Which modules own projection, reconstruction and build wiring? | [Module ownership](architecture/architecture.md#architecture-overview) |
-| How is the upstream template patched and checked? | [Wrapper template patching](architecture/architecture.md#wrapper-template-patching) |
-| Why preserve Java contract ownership, and where does that guarantee end? | [Design trade-offs and scope](architecture/rationale.md#trade-offs-and-deliberate-boundaries) |
-| What changed in 1.3.0? | [Changelog](https://github.com/blueprint-platform/openapi-generics/blob/main/CHANGELOG.md) |
+| Which versions and response shapes are supported? | [Compatibility and support](compatibility.md) |
+| How does Java identity travel from Spring MVC to the generated client? | [Architecture and projection protocol](architecture/architecture.md) |
+| When is preserving Java contract identity worth the extra metadata? | [Design rationale](architecture/rationale.md) |
+| What changed in each release? | [Changelog](https://github.com/blueprint-platform/openapi-generics/blob/main/CHANGELOG.md) |
 
-Release consumer examples use explicit platform versions and release repositories; the repository
-samples also document their separate development bootstrap. See [consumer prerequisites](adoption/client-side-adoption.md#before-you-start).
-
-[Source and issues](https://github.com/blueprint-platform/openapi-generics) ·
-[Discussions](https://github.com/blueprint-platform/openapi-generics/discussions)
+[GitHub repository](https://github.com/blueprint-platform/openapi-generics) ·
+[Report a bug](https://github.com/blueprint-platform/openapi-generics/issues) ·
+[Start a discussion](https://github.com/blueprint-platform/openapi-generics/discussions)
 
 ## Documentation measurement
 

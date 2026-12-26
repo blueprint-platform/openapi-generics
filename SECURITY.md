@@ -1,25 +1,13 @@
 # Security Policy
 
-We take security seriously and appreciate responsible vulnerability disclosures.
-
-If you believe you have found a security issue in OpenAPI Generics, please report it privately using one of the channels below.
-
----
-
-## Table of Contents
-
-- [Supported Versions](#supported-versions)
-- [Reporting a Vulnerability](#reporting-a-vulnerability)
-- [Disclosure Process](#disclosure-process)
-- [Scope](#scope)
-- [Out of Scope](#out-of-scope)
-- [Questions](#questions)
-
----
+Report suspected vulnerabilities privately through a
+[GitHub security advisory](https://github.com/blueprint-platform/openapi-generics/security/advisories/new)
+(preferred) or by [email](mailto:baris.sayli@gmail.com). Please keep vulnerability reports out of
+public issues and discussions. See [what to include](#reporting-a-vulnerability).
 
 ## Supported Versions
 
-Security fixes are provided for the latest stable release line and the `main` branch.
+Security fixes are provided for the latest stable release line and `main`.
 
 | Version | Status |
 |---------|--------|
@@ -32,10 +20,8 @@ Security fixes are provided for the latest stable release line and the `main` br
 
 > **Note**
 > Reports affecting older versions are welcome. If practical, also check the latest stable release and
-> include both results; upgrading is not a prerequisite for reporting. Fixes are provided for the
-> supported release line listed above, without promising backports to older binaries.
-
----
+> include both results if available. You can report a vulnerability before upgrading. The table
+> shows which release line receives fixes. Backports to older versions are outside that commitment.
 
 ## Reporting a Vulnerability
 
@@ -45,11 +31,11 @@ Use one of the following private channels:
 
 ### GitHub Security Advisory (preferred)
 
-https://github.com/blueprint-platform/openapi-generics/security/advisories/new
+[Open a private report](https://github.com/blueprint-platform/openapi-generics/security/advisories/new).
 
 ### Email
 
-**baris.sayli@gmail.com**
+[baris.sayli@gmail.com](mailto:baris.sayli@gmail.com)
 
 Please include, where possible:
 
@@ -57,8 +43,6 @@ Please include, where possible:
 - reproduction steps or a minimal proof of concept
 - affected version(s)
 - any relevant environment details
-
----
 
 ## Disclosure Process
 
@@ -71,13 +55,9 @@ If confirmed, we will:
 - publish the fix in a supported release
 - coordinate public disclosure when appropriate
 
----
-
 ## Scope
 
-OpenAPI Generics is a platform rather than an application.
-
-Security reports are relevant when they affect:
+Report vulnerabilities that affect any of the following areas.
 
 - OpenAPI contract projection
 - generated client correctness
@@ -86,9 +66,8 @@ Security reports are relevant when they affect:
 - template behavior
 - vendor extension processing
 
-Generated code issues are investigated when they originate from OpenAPI Generics itself (templates, code generation, or contract semantics).
-
----
+This policy covers issues in generated code that originate in OpenAPI Generics templates,
+code generation or contract semantics.
 
 ## Out of Scope
 
@@ -100,14 +79,7 @@ The following are generally outside the scope of this policy:
 - consumer-specific application code
 - generated code issues that originate from upstream OpenAPI Generator rather than OpenAPI Generics
 
----
-
 ## Questions
 
-If you are unsure whether an issue qualifies as a security vulnerability, feel free to contact:
-
-**baris.sayli@gmail.com**
-
----
-
-Thank you for helping improve the security and reliability of OpenAPI Generics.
+If you are unsure whether an issue qualifies as a security vulnerability, ask privately by email.
+[baris.sayli@gmail.com](mailto:baris.sayli@gmail.com)

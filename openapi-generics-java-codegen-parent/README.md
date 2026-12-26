@@ -33,9 +33,9 @@ review source registration **and** normalization includes: the default hygiene i
 implicitly cover arbitrary output directories. The [multi-spec sample](../samples/generation-coverage/multi-spec-maven-client/README.md)
 proves compilation/isolation, not normalization of every custom root.
 
-The `spotless-apply-generated` execution uses `openapi.generated.java.include.pattern` for its
-source selection. Set this property for a custom generated output. Configure Spotless at the
-plugin level or in your own executions for handwritten Java.
+Set `openapi.generated.java.include.pattern` to cover custom generated Java roots. In 1.4.0
+development, the `spotless-apply-generated` execution keeps its own configuration. Configure
+Spotless at the plugin level or in separate executions for handwritten Java.
 
 ## One selected upstream toolchain
 
@@ -44,7 +44,7 @@ plugin level or in your own executions for handwritten Java.
 supported policy to keep those components aligned. The platform codegen version follows the platform
 release. [Version roles](../docs/compatibility.md#version-ownership-and-build-coherence)
 
-Starting with 1.4.0, the parent's project dependency management covers only
+In 1.4.0 development, the parent's project dependency management covers only
 `openapi-generics-contract`, which it supplies at compile scope. Consumer projects own their
 framework and runtime versions. If a project relied on this parent for a Springdoc version, declare
 that version in the project's dependency management or on the dependency when upgrading.

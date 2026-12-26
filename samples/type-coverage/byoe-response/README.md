@@ -1,7 +1,7 @@
 # ApiResponse shape coverage
 
 Inspect `ApiResponse<T>` projection, generated transport bindings and consumer type compatibility.
-This is a focused regression harness, not a canonical business application.
+This regression harness checks the response shapes listed below.
 
 The application owns `ApiResponse<T>` with status/message/data/errors and its `ApiError` values.
 Producer configuration selects that envelope once and emits `x-api-wrapper-type`; the client does
@@ -9,8 +9,7 @@ not repeat an envelope option. This is the core BYOE (Bring Your Own Envelope) o
 
 ## Shape and endpoint inventory
 
-Paths are relative to the producer or consumer base URL below; braces list alternative path segments.
-Values/enums/DTOs are representative, not a claim of arbitrary generic-graph support.
+Paths are relative to the producer or consumer base URL below. Braces list alternative path segments.
 
 | Family | Paths | Payloads |
 | --- | --- | --- |
@@ -34,7 +33,8 @@ openapi-generics:
 
 ## Build evidence and its limits
 
-After [repository setup](../../README.md#repository-build-and-local-runtime-setup), run from this directory:
+After [installing the core artifacts](../../README.md#repository-build-and-local-runtime-setup),
+run from this directory with JDK 25.
 
 ```bash
 mvn clean verify
@@ -75,7 +75,5 @@ curl http://localhost:8077/type-coverage/byoe-response-consumer/types/pages/summ
 curl http://localhost:8077/type-coverage/byoe-response-consumer/types/paging/summaries
 ```
 
-These calls inspect runtime JSON through the generated client; they do not regenerate it or prove
-exact Java class identity merely from equivalent JSON. Shared contracts remain authoritative,
-and wrapper subclasses are concrete transport bindings. [Client adoption](../../../docs/adoption/client-side-adoption.md)
-explains optional DTO reuse and the application boundary.
+These calls exercise the generated client over HTTP. Inspect generated Java and compile the client
+and consumer to verify the type bindings. [Client adoption](../../../docs/adoption/client-side-adoption.md)

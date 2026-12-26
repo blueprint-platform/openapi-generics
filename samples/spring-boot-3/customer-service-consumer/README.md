@@ -8,15 +8,15 @@ CustomerConsumerController → CustomerConsumerService
   → CustomerServiceClient → CustomerClientAdapter → generated RestClient → producer
 ```
 
-The consumer owns request DTOs and `CustomerRequestMapper`. The client library owns generated
+The consumer owns its HTTP request DTOs. `CustomerRequestMapper` converts them to generated request
+DTOs at the client adapter boundary. The client library owns generated
 API/invoker setup and binds responses to the shared `ServiceResponse`, `Page` and application
-`CustomerDto` types through BYOC. This is an application layering example, not permission to use
-generated wrapper classes as domain contracts.
+`CustomerDto` types through BYOC.
 
 ## Run and call
 
 Install sample dependencies using the [sample setup](../../README.md#repository-build-and-local-runtime-setup).
-Start the [producer](../customer-service/README.md), then run `mvn spring-boot:run` here.
+Start the [producer](../customer-service/README.md), then run `mvn spring-boot:run` here with JDK 21.
 
 ```bash
 curl http://localhost:8085/customer-service-consumer/customers/1
@@ -24,7 +24,6 @@ curl http://localhost:8085/customer-service-consumer/customers/1
 
 The default upstream is `http://localhost:8084/customer-service`. Override it through
 `CUSTOMER_API_BASE_URL` / `customer.api.base-url`; consumer port/context path are in `application.yml`.
-
 
 ## Errors and verification
 
