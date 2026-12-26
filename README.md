@@ -67,18 +67,13 @@ Java identity without making OpenAPI the contract authority. Other tooling can i
 
 ![Stock Java generates a response model with PageCustomerDto and Meta fields. The platform generator emits a subclass of the shared ServiceResponse with Page of CustomerDto.](docs/images/proof/generic-binding-comparison.svg)
 
-Excerpts from generated sources compiled with the **same spec and client options**, with optional DTO
-reuse disabled. `CustomerDto` remains upstream-generated in both outputs; the binding preserves the
-shared `ServiceResponse` and `Page` identities.
-
-[Reproduce the generated-source comparison](docs/images/README.md#proof-verification)
+Both builds used the same OpenAPI document and client options, with DTO reuse disabled.
 
 ## Start with your project
 
 The [first-client quickstart](docs/first-client.md) generates and compiles a client with released
 **1.3.0** artifacts. The adoption guides use the same release. Resolve platform artifacts from
-Maven Central and Gradle plugin IDs from the Plugin Portal. The repository samples use local installs
-and composite builds to test this checkout. Released artifacts work directly from the public repositories.
+Maven Central and Gradle plugin IDs from the Plugin Portal.
 
 If you already have an OpenAPI document, start with [client setup](docs/adoption/client-side-adoption.md#before-you-start).
 A hand-maintained or published spec can drive reconstruction when it carries the required
@@ -106,7 +101,6 @@ uses the JAR as a dependency and manages its own framework runtime.
 
 The [canonical Gradle stack](samples/gradle/customer-service/README.md) uses Spring Boot 4 and
 Java 25 LTS. It contains a producer, a reusable Java client library and a consumer application.
-Its acceptance tests start both servers and call the consumer over HTTP.
 
 ```text
 Consumer controller → service
@@ -115,13 +109,13 @@ Consumer controller → service
   → generated RestClient → producer
 ```
 
-The tests check that direct and paged responses deserialize into the shared Java types. They also
-check error handling across both HTTP hops. Separate checks verify producer snapshot equality and
-configuration-cache reuse after repeated clean builds.
+The stack checks that direct and paged HTTP responses deserialize into the shared Java types and
+verifies error handling across both hops.
 
 The [Maven Boot 4 client library](samples/spring-boot-4/customer-service-client/README.md) maps generated
-response DTOs to application types at the adapter boundary. Its MockWebServer tests exercise generated
-client calls independently of the Gradle stack's two-application acceptance tests.
+response DTOs to application types at the adapter boundary. For an application-owned envelope, see the
+[maintainer’s BYOE application example](https://github.com/bsayli/licensing).
+
 The [sample catalog](samples/README.md) includes setup instructions and focused checks for response
 shapes, transport and multi-spec generation.
 
@@ -162,7 +156,9 @@ application code needs its own types.
 Built-in containers are `List<T>`, `Set<T>` and the platform's `Page<T>` (distinct from Spring Data's
 `Page<T>`). Explicitly registered application containers use the same metadata-driven reconstruction.
 
-## Compatibility and 1.3.0
+<a id="compatibility-and-130"></a>
+
+## Compatibility
 
 | Surface | Supported line |
 | --- | --- |
@@ -197,8 +193,6 @@ See [module ownership](docs/architecture/architecture.md#architecture-overview),
 | [platform bill of materials (BOM)](openapi-generics-platform-bom/README.md) | Optional contract and server starter version alignment planned for 1.4.0 |
 
 </details>
-
-[Maintainer’s BYOE application example](https://github.com/bsayli/licensing)
 
 ## Contributing and license
 
