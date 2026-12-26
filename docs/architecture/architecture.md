@@ -121,6 +121,19 @@ Upstream `Java/model.mustache` owns ordinary enum/oneOf/POJO dispatch. Integrati
 selected upstream resource, add a dispatch branch for marked wrappers and apply the shared codegen
 overlay. The build fails if a required anchor changes or template ownership cannot be established.
 
+### Upstream dispatch history
+
+The patch uses two anchors around the upstream model dispatch. The outer `models → model → isEnum`
+structure was present in OpenAPI Generator 3.0.0 and remained in place when 5.0.0 added `oneOf`
+dispatch. The dispatch block was byte-identical in the checked 7.20.0, 7.23.0, 7.24.0, 7.25.0,
+7.26.0, 7.27.0 and 7.28.0 artifacts. In 7.29.0, upstream added a record branch to the ordinary
+model dispatch and preserved both wrapper patch anchors.
+[3.0.0 template](https://github.com/OpenAPITools/openapi-generator/blob/v3.0.0/modules/openapi-generator/src/main/resources/Java/model.mustache) ·
+[5.0.0 template](https://github.com/OpenAPITools/openapi-generator/blob/v5.0.0/modules/openapi-generator/src/main/resources/Java/model.mustache)
+
+Maven fails the build if either required patch is missing. Gradle checks both anchors and establishes
+template ownership from the running official plugin before applying the overlay.
+
 ### RestClient model documentation
 
 The RestClient-specific **model documentation** overlay dispatches only marked wrapper docs to a small
