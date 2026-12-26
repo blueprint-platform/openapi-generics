@@ -12,14 +12,28 @@ Use OpenAPI Generics to publish shared Java response contracts from a Spring MVC
 reuse them in generated Java clients. The projected response carries the envelope and container
 identities that the generator needs to bind the shared Java types.
 
-```text
-Spring MVC     ServiceResponse<Page<CustomerDto>>
-  ↓
-OpenAPI        Envelope and container metadata
-  ↓
-Generated Java ServiceResponsePageCustomerDto
-  extends ServiceResponse<Page<CustomerDto>>
-```
+<div class="contract-flow">
+  <ol aria-label="Response contract flow" role="list">
+    <li>
+      <strong>Spring MVC</strong>
+      <code>ServiceResponse&lt;<wbr>Page&lt;CustomerDto&gt;&gt;</code>
+      <svg class="contract-flow-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+        <path d="M2.5 8h10m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </li>
+    <li>
+      <strong>OpenAPI</strong>
+      <span>Envelope and container metadata</span>
+      <svg class="contract-flow-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+        <path d="M2.5 8h10m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </li>
+    <li>
+      <strong>Generated Java Client</strong>
+      <code>ServiceResponsePageCustomerDto<br>extends ServiceResponse&lt;<wbr>Page&lt;CustomerDto&gt;&gt;</code>
+    </li>
+  </ol>
+</div>
 
 [Compare the generated sources](https://github.com/blueprint-platform/openapi-generics/blob/main/README.md#see-the-proof)
 

@@ -1,0 +1,70 @@
+.main-content .contract-flow {
+  container-type: inline-size;
+  margin: 1.25rem 0;
+
+  ol {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+  }
+
+  li {
+    margin: 0;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid $border-color;
+    border-radius: 0.5rem;
+    background: $sidebar-color;
+    font-size: 0.875rem;
+    line-height: 1.45;
+
+    &::before {
+      content: none;
+    }
+  }
+
+  li:nth-child(2) {
+    background: mix($link-color, $body-background-color, 6%);
+  }
+
+  strong {
+    display: block;
+    margin-bottom: 0.25rem;
+    color: $body-heading-color;
+    font-weight: 600;
+  }
+
+  li > code {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font-size: max(0.8125rem, 12px);
+    overflow-wrap: anywhere;
+  }
+
+  .contract-flow-arrow {
+    position: absolute;
+    bottom: calc(-1rem - 1px);
+    left: calc(50% - 0.5rem);
+    width: 1rem;
+    height: 1rem;
+    color: $link-color;
+    transform: rotate(90deg);
+  }
+
+  // Follow the content width, which changes as the theme's sidebar opens or closes.
+  @container (min-width: 36rem) {
+    ol {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.8fr) minmax(0, 1.45fr);
+      gap: 1.5rem;
+    }
+
+    .contract-flow-arrow {
+      top: calc(50% - 0.5rem);
+      right: -1.3125rem;
+      bottom: auto;
+      left: auto;
+      transform: none;
+    }
+  }
+}
