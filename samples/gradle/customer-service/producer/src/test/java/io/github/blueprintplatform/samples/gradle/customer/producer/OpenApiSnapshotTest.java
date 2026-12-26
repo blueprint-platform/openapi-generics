@@ -40,7 +40,7 @@ class OpenApiSnapshotTest {
     var schemas = actual.path("components").path("schemas");
     assertThat(schemas.path("ServiceResponseCustomerDto").path("x-api-wrapper").asBoolean())
         .isTrue();
-    assertThat(schemas.path("ServiceResponsePageCustomerDto").path("x-data-container").asText())
+    assertThat(schemas.path("ServiceResponsePageCustomerDto").path("x-data-container").asString())
         .isEqualTo("Page");
     assertThat(schemas.path("PageCustomerDto").path("x-ignore-model").asBoolean()).isTrue();
   }

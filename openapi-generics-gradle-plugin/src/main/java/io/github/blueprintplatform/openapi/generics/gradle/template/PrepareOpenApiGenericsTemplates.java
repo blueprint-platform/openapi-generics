@@ -18,11 +18,17 @@ import java.util.List;
  *
  * <p>The task declares Gradle inputs and outputs and delegates template preparation to the
  * framework-independent preparation pipeline.
- *
- * <p>Gradle instantiates this task through its implicit public no-argument constructor.
  */
 @CacheableTask
 public abstract class PrepareOpenApiGenericsTemplates extends DefaultTask {
+
+    /**
+     * Creates the Gradle task that prepares the effective Java templates.
+     *
+     * <p>Retains the public constructor exposed by earlier releases for reflective lookup.
+     */
+    @SuppressWarnings("java:S5993")
+    public PrepareOpenApiGenericsTemplates() {}
 
     /** {@return the official generator artifacts searched for the upstream template} */
     @Classpath

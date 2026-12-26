@@ -39,6 +39,7 @@ Development target **1.4.0-SNAPSHOT**.
 
 ### Fixed
 
+- Fixed Gradle plugin Javadoc warnings for managed types and removed sample-owned deprecation warnings from the canonical Gradle customer stack's snapshot test and IDE model loading.
 - Isolated the Maven parent's generated-source Spotless execution so a client's own Spotless configuration cannot redirect it to handwritten Java.
 - Fixed the Maven codegen parent overriding consumer-selected Springdoc dependencies. If your project relied on the parent for a Springdoc version, declare that version in your project.
 - Aligned Maven build plugin versions across the platform reactor and the codegen parent, and made template preparation fail if either required model patch is missing. Existing Maven projects retain their selected OpenAPI Generator version.

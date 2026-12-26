@@ -11,8 +11,10 @@ import xml.etree.ElementTree as ET
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
+POM_FILENAME = "pom.xml"
 POM_NAMESPACE = "http://maven.apache.org/POM/4.0.0"
 NS = {"m": POM_NAMESPACE}
+MAVEN_GROUP_ID_ELEMENT = "m:groupId"
 MAVEN_VERSION_ELEMENT = "m:version"
 OAG_GROUP = "org.openapitools"
 GENERATOR = "openapi-generator"
@@ -39,7 +41,7 @@ def add_dependency(dependencies, group, artifact, version):
 
 
 def verify_contract_dependency(pom, version):
-    contract = f"m:dependency[m:groupId='{PLATFORM_GROUP}'][m:artifactId='{CONTRACT}']"
+    contract = f"m:dependency[{MAVEN_GROUP_ID_ELEMENT}='{PLATFORM_GROUP}'][m:artifactId='{CONTRACT}']"
     for section in ("m:dependencies", "m:dependencyManagement/m:dependencies"):
         dependency = pom.find(f"{section}/{contract}", NS)
         require(
@@ -53,11 +55,11 @@ def verify_contract_dependency(pom, version):
 def verify_effective_pom(pom, version):
     managed = pom.findall("m:dependencyManagement/m:dependencies/m:dependency", NS)
     require(
-        not any(pom_value(dep, "m:groupId") == OAG_GROUP for dep in managed),
+        not any(pom_value(dep, MAVEN_GROUP_ID_ELEMENT) == OAG_GROUP for dep in managed),
         "Platform dependency management pins OpenAPI Generator in the consumer",
     )
     require(
-        not any(pom_value(dep, "m:groupId") == SPRINGDOC_GROUP for dep in managed),
+        not any(pom_value(dep, MAVEN_GROUP_ID_ELEMENT) == SPRINGDOC_GROUP for dep in managed),
         "The codegen parent adds Springdoc dependency management to the consumer",
     )
 
@@ -69,7 +71,7 @@ def verify_effective_pom(pom, version):
     dependencies = {
         pom_value(dep, "m:artifactId"): pom_value(dep, MAVEN_VERSION_ELEMENT)
         for dep in plugin.findall("m:dependencies/m:dependency", NS)
-        if pom_value(dep, "m:groupId") == OAG_GROUP
+        if pom_value(dep, MAVEN_GROUP_ID_ELEMENT) == OAG_GROUP
     }
     require(
         dependencies == {CORE: version, GENERATOR: version},
@@ -90,7 +92,11 @@ def verify_effective_pom(pom, version):
 
 def verify_platform_bom(pom, platform):
     managed = [
-        (pom_value(dep, "m:groupId"), pom_value(dep, "m:artifactId"), pom_value(dep, MAVEN_VERSION_ELEMENT))
+        (
+            pom_value(dep, MAVEN_GROUP_ID_ELEMENT),
+            pom_value(dep, "m:artifactId"),
+            pom_value(dep, MAVEN_VERSION_ELEMENT),
+        )
         for dep in pom.findall("m:dependencyManagement/m:dependencies/m:dependency", NS)
     ]
     expected = [(PLATFORM_GROUP, artifact, platform) for artifact in (CONTRACT, "openapi-generics-server-starter")]
@@ -123,7 +129,7 @@ def verify_generated_formatting(maven, project, pom, generated_models):
           </configuration>
         </plugin>
     """))
-    pom.write(project / "pom.xml", encoding="utf-8", xml_declaration=True)
+    pom.write(project / POM_FILENAME, encoding="utf-8", xml_declaration=True)
 
     handwritten = project / "src/main/java/example/HandwrittenFormattingProbe.java"
     generated = generated_models / "GeneratedFormattingProbe.java"
@@ -167,9 +173,9 @@ def main():
     if len(sys.argv) != 3:
         raise SystemExit(f"Usage: {Path(__file__).name} MAVEN_LOCAL_REPOSITORY GENERATOR_VERSION")
     repository, version = Path(sys.argv[1]).resolve(), sys.argv[2]
-    platform_pom = ET.parse(ROOT / "pom.xml").getroot()
+    platform_pom = ET.parse(ROOT / POM_FILENAME).getroot()
     platform = pom_value(platform_pom, MAVEN_VERSION_ELEMENT)
-    producer_pom = ET.parse(ROOT / "samples/spring-boot-4/customer-service/pom.xml").getroot()
+    producer_pom = ET.parse(ROOT / "samples/spring-boot-4/customer-service" / POM_FILENAME).getroot()
     springdoc = pom_value(producer_pom, "m:properties/m:springdoc-openapi-starter.version")
     reference = pom_value(platform_pom, "m:properties/m:openapi-generator.version")
     require(version != reference, "The consumer fixture must select a version different from the platform reference")
@@ -184,7 +190,7 @@ def main():
         )
         shutil.copyfile(ROOT / "quickstart/spec.yaml", fixture / "spec.yaml")
 
-        pom_file = project / "pom.xml"
+        pom_file = project / POM_FILENAME
         pom = ET.parse(pom_file)
         parent = pom.find("m:parent", NS)
         parent.find(MAVEN_VERSION_ELEMENT, NS).text = platform
