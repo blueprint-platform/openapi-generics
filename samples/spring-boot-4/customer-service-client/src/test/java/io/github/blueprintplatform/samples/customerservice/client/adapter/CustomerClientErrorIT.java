@@ -13,16 +13,20 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.jackson.autoconfigure.JacksonAutoConfiguration;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.MediaType;
 import org.springframework.http.ProblemDetail;
 import org.springframework.test.context.junit.jupiter.SpringJUnitConfig;
 import org.springframework.web.client.RestClient;
-import tools.jackson.databind.ObjectMapper;
-import tools.jackson.databind.json.JsonMapper;
 
-@SpringJUnitConfig(classes = {CustomerApiClientConfig.class, CustomerClientErrorIT.TestBeans.class})
+@SpringJUnitConfig(
+    classes = {
+      CustomerApiClientConfig.class,
+      JacksonAutoConfiguration.class,
+      CustomerClientErrorIT.TestBeans.class
+    })
 class CustomerClientErrorIT {
 
   static MockWebServer server;
@@ -91,6 +95,7 @@ class CustomerClientErrorIT {
           "status":400,
           "detail":"email must be a well-formed email address",
           "errorCode":"VAL_001",
+          "traceId":"trace-123",
           "extensions": {
             "errors":[{"code":"invalid_email","message":"email format"}]
           }
@@ -114,6 +119,7 @@ class CustomerClientErrorIT {
     assertEquals("Bad Request", pd.getTitle());
     assertEquals("email must be a well-formed email address", pd.getDetail());
 
+    assertEquals("trace-123", pd.getProperties().get("traceId"));
     assertEquals("VAL_001", ex.getErrorCode());
     assertTrue(ex.hasErrors());
     assertEquals(1, ex.getErrors().size());
@@ -200,11 +206,6 @@ class CustomerClientErrorIT {
     @Bean
     RestClient.Builder restClientBuilder() {
       return RestClient.builder();
-    }
-
-    @Bean
-    ObjectMapper objectMapper() {
-      return JsonMapper.builder().findAndAddModules().build();
     }
   }
 }

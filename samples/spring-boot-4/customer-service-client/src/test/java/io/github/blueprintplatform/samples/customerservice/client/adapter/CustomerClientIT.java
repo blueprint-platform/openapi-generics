@@ -13,14 +13,18 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.jackson.autoconfigure.JacksonAutoConfiguration;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.test.context.junit.jupiter.SpringJUnitConfig;
 import org.springframework.web.client.RestClient;
-import tools.jackson.databind.ObjectMapper;
-import tools.jackson.databind.json.JsonMapper;
 
-@SpringJUnitConfig(classes = {CustomerApiClientConfig.class, CustomerClientIT.TestBeans.class})
+@SpringJUnitConfig(
+    classes = {
+      CustomerApiClientConfig.class,
+      JacksonAutoConfiguration.class,
+      CustomerClientIT.TestBeans.class
+    })
 class CustomerClientIT {
 
   static MockWebServer server;
@@ -193,11 +197,6 @@ class CustomerClientIT {
     @Bean
     RestClient.Builder restClientBuilder() {
       return RestClient.builder();
-    }
-
-    @Bean
-    ObjectMapper objectMapper() {
-      return JsonMapper.builder().findAndAddModules().build();
     }
   }
 }

@@ -5,21 +5,21 @@ import static org.springframework.test.web.client.ExpectedCount.once;
 import static org.springframework.test.web.client.match.MockRestRequestMatchers.requestTo;
 import static org.springframework.test.web.client.response.MockRestResponseCreators.withStatus;
 
-import io.github.blueprintplatform.samples.customerservice.client.adapter.support.ProblemDetailSupport;
 import io.github.blueprintplatform.samples.customerservice.client.common.problem.ApiProblemException;
+import java.util.Map;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ProblemDetail;
-import org.springframework.http.client.HttpComponentsClientHttpRequestFactory;
+import org.springframework.http.converter.json.ProblemDetailJacksonMixin;
 import org.springframework.test.web.client.MockRestServiceServer;
 import org.springframework.web.client.RestClient;
 import tools.jackson.databind.DeserializationFeature;
 import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.json.JsonMapper;
 
-@DisplayName("Unit: CustomerApiClientConfig.defaultStatusHandler")
+@DisplayName("Unit: CustomerApiClientConfig.problemDetailStatusHandler")
 class CustomerApiClientConfigStatusHandlerTest {
 
   private static final String BASE_URL = "http://localhost";
@@ -38,6 +38,7 @@ class CustomerApiClientConfigStatusHandlerTest {
   private ObjectMapper objectMapper() {
     return JsonMapper.builder()
         .findAndAddModules()
+        .addMixIn(ProblemDetail.class, ProblemDetailJacksonMixin.class)
         .disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES)
         .build();
   }
@@ -45,19 +46,8 @@ class CustomerApiClientConfigStatusHandlerTest {
   private TestContext buildClient(ObjectMapper om) {
     var config = new CustomerApiClientConfig();
 
-    var httpClient = config.customerHttpClient(64, 16, 10, 10, 15);
-    var requestFactory = new HttpComponentsClientHttpRequestFactory(httpClient);
-
-    RestClient.Builder builder =
-        RestClient.builder()
-            .baseUrl(BASE_URL)
-            .requestFactory(requestFactory)
-            .defaultStatusHandler(
-                org.springframework.http.HttpStatusCode::isError,
-                (request, response) -> {
-                  var pd = ProblemDetailSupport.extract(om, response);
-                  throw new ApiProblemException(pd, response.getStatusCode().value());
-                });
+    RestClient.Builder builder = RestClient.builder().baseUrl(BASE_URL);
+    config.problemDetailStatusHandler(om).customize(builder);
 
     MockRestServiceServer server = MockRestServiceServer.bindTo(builder).build();
 
@@ -80,6 +70,9 @@ class CustomerApiClientConfigStatusHandlerTest {
 
     assertBasicProblem(ex, 400, TITLE_BAD_REQUEST, DETAIL_VALIDATION);
     assertValidationDetails(ex);
+    assertEquals("trace-123", ex.getProblem().getProperties().get("traceId"));
+    var extensions = assertInstanceOf(Map.class, ex.getProblem().getProperties().get("extensions"));
+    assertEquals("retained", extensions.get("context"));
 
     ctx.server.verify();
   }
@@ -141,7 +134,9 @@ class CustomerApiClientConfigStatusHandlerTest {
       "detail":"Validation failed",
       "instance":"https://example.org/trace/abc",
       "errorCode":"VAL_001",
+      "traceId":"trace-123",
       "extensions": {
+        "context":"retained",
         "errors": [
           { "code":"too_short", "message":"name too short" }
         ]
