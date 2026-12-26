@@ -9,6 +9,17 @@ Use the [architecture](docs/architecture/architecture.md) for design, [compatibi
 for support policy, the [adoption guides](docs/adoption/index.md) for consumer setup, and
 [CONTRIBUTING.md](CONTRIBUTING.md#testing) for verification commands.
 
+## Git workflow
+
+- Use `main` by default for work authorized by a maintainer.
+- Create a branch or pull request only when the user explicitly requests it.
+- When the user requests a commit and push, verify the changes, commit on `main`, and push directly
+  to `origin/main`.
+- If branch protection, remote divergence, or another blocker prevents a direct push, report the
+  blocker. Do not create an alternative branch or pull request on your own.
+- Do not force-push, run destructive resets, or take actions that would discard user changes.
+- Follow the separate authorization requirements for [release and publication](#release-and-publication).
+
 ## Contract authority and module boundaries
 
 - **Java contracts are authoritative.** `openapi-generics-contract` owns platform shared types such as `ServiceResponse<T>` and `Page<T>`; application-owned BYOC/BYOE Java contracts retain authority in their own domains.

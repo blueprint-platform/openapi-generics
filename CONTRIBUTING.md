@@ -28,7 +28,11 @@ quickstarts. Platform bytecode targets Java 17. Use a Maven version compatible w
 official generator plugin (local verification uses 3.10.3) and the repository Gradle wrappers.
 [Build and runtime compatibility](docs/compatibility.md)
 
-Create a focused branch, update tests/documentation at the affected layer, and avoid unrelated refactors.
+External contributors can use a focused branch and submit a pull request. For maintainer-led work,
+`main` is the default branch for development, verification, commits, and direct pushes to `origin/main`.
+See the [repository Git workflow](AGENTS.md#git-workflow).
+
+Update tests and documentation at the affected layer and avoid unrelated refactors.
 Use the repository's Java formatting standard. Existing commit categories include `feature:`,
 `bugfix:`, `docs:`, `refactor:`, `test:` and `ci:`; prioritize a concrete, reviewable description.
 
