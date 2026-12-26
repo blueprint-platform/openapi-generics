@@ -6,7 +6,8 @@ nav_order: 2
 
 # Generate and compile your first client
 
-Generate a Java client JAR for one `Greeting` operation from the bundled OpenAPI document.
+Generate a Java client JAR for one `Greeting` operation using the built-in `ServiceResponse<T>`
+envelope. Both builds read the bundled OpenAPI document.
 Build with [Maven](#maven) or [Gradle](#gradle).
 
 | Requirement | Quickstart configuration |
@@ -16,8 +17,8 @@ Build with [Maven](#maven) or [Gradle](#gradle).
 | Java client | RestClient with Spring Boot 4 and Jackson 3 |
 
 On the first build, the included wrappers need internet access to download Maven or Gradle and resolve
-dependencies from public repositories.
-[Exact example versions and supported alternatives](compatibility.md#current-references-and-integration-edges)
+dependencies from public repositories. See the [compatibility reference](compatibility.md) when
+choosing versions for your own project.
 
 ## Get the files
 
@@ -25,6 +26,17 @@ Download or clone the repository, then open
 [`quickstart`](https://github.com/blueprint-platform/openapi-generics/tree/main/quickstart)
 from the checkout. If you copy the example elsewhere, include the whole directory with `spec.yaml`
 and the hidden `maven/.mvn/` directory. Choose either of the builds below.
+
+### Example build versions
+
+| Build | Wrapper | OpenAPI Generator | Spring Boot BOM |
+| --- | --- | --- | --- |
+| Maven | 3.10.3 | 7.29.0 | 4.1.4 |
+| Gradle | 9.9.4 | 7.28.0 | 4.2.1 |
+{: .compact-version-table }
+
+CI builds both examples against the public repositories. The examples keep their released platform
+dependencies while `main` develops 1.4.0-SNAPSHOT.
 
 ## Inspect the input
 
@@ -74,7 +86,8 @@ On Windows, run `.\gradlew.bat clean build` from `quickstart/gradle/`.
 The [settings](https://github.com/blueprint-platform/openapi-generics/blob/main/quickstart/gradle/settings.gradle.kts)
 resolve plugin markers through the public Plugin Portal. Content filters keep the platform
 implementation and dependency graph on Maven Central; the official OAG Gradle implementation is
-resolved from the Portal.
+resolved from the Portal. The repository filters control where the build resolves artifacts and leave
+version selection to the build configuration.
 The [build](https://github.com/blueprint-platform/openapi-generics/blob/main/quickstart/gradle/build.gradle.kts)
 applies both plugins and lets the platform register generated sources automatically. The
 `platformVersion` property in `gradle.properties` keeps the published OpenAPI Generics plugin and

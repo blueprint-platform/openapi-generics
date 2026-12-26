@@ -1,19 +1,23 @@
-# OpenAPI Generics for Spring Boot
+<h1 align="center">OpenAPI Generics for Spring Boot</h1>
 
-<p>
+<p align="center">
   <a href="https://github.com/blueprint-platform/openapi-generics/actions/workflows/build.yml"><img src="https://github.com/blueprint-platform/openapi-generics/actions/workflows/build.yml/badge.svg" alt="Build" /></a>
   <a href="https://github.com/blueprint-platform/openapi-generics/actions/workflows/codeql.yml"><img src="https://github.com/blueprint-platform/openapi-generics/actions/workflows/codeql.yml/badge.svg" alt="CodeQL" /></a>
   <a href="https://codecov.io/gh/blueprint-platform/openapi-generics"><img src="https://codecov.io/gh/blueprint-platform/openapi-generics/branch/main/graph/badge.svg" alt="Codecov" /></a>
-</p>
-<p>
+  <br />
   <a href="https://plugins.gradle.org/plugin/io.github.blueprint-platform.openapi-generics"><img src="https://img.shields.io/gradle-plugin-portal/v/io.github.blueprint-platform.openapi-generics?label=Gradle%20Plugin%20Portal" alt="Gradle Plugin Portal version" /></a>
   <a href="https://central.sonatype.com/artifact/io.github.blueprint-platform/openapi-generics-server-starter"><img src="https://img.shields.io/maven-central/v/io.github.blueprint-platform/openapi-generics-server-starter" alt="Maven Central" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT" /></a>
+  <br />
+  <a href="docs/compatibility.md"><img src="https://img.shields.io/badge/Java-17%2B-lightgrey?logo=openjdk" alt="Java: 17+" /></a>
+  <a href="docs/compatibility.md"><img src="https://img.shields.io/badge/Spring%20Boot-3.5.x%20%E2%86%92%204.x-6DB33F?logo=springboot&amp;logoColor=white" alt="Spring Boot: 3.5.x → 4.x" /></a>
+  <a href="docs/compatibility.md"><img src="https://img.shields.io/badge/OpenAPI%20Generator-7.x-blue?logo=openapiinitiative" alt="OpenAPI Generator: 7.x" /></a>
 </p>
 
-OpenAPI Generics preserves shared Java envelope and container types in generated clients. The server
-starter carries their identity in OpenAPI metadata, and the Java generator uses it to bind concrete
-payloads to the shared types.
+A generated client can match your JSON and still replace your shared Java response types.
+**Keep your envelope and container contracts intact in generated Java clients.**
+OpenAPI Generics carries their identity through OpenAPI metadata, then specializes OpenAPI Generator's
+Java generation to bind concrete payloads back to those contracts.
 
 [Quickstart](docs/first-client.md) · [Documentation](https://blueprint-platform.github.io/openapi-generics/) · [Releases](https://github.com/blueprint-platform/openapi-generics/releases)
 
@@ -24,9 +28,7 @@ payloads to the shared types.
 Your Spring MVC endpoint returns a shared Java contract:
 
 ```java
-ResponseEntity<
-    ServiceResponse<Page<CustomerDto>>
-> getCustomers() { ... }
+ResponseEntity<ServiceResponse<Page<CustomerDto>>> getCustomers() { ... }
 ```
 
 The server starter projects the **envelope, container and payload identities into OpenAPI**.
@@ -73,13 +75,15 @@ shared `ServiceResponse` and `Page` identities.
 
 ## Start with your project
 
-Try the [first-client quickstart](docs/first-client.md) to generate and compile a client with
-released **1.3.0** artifacts. The adoption guides use the same release. Resolve platform artifacts
-from Maven Central and Gradle plugin IDs from the Plugin Portal.
+The [first-client quickstart](docs/first-client.md) generates and compiles a client with released
+**1.3.0** artifacts. The adoption guides use the same release. Resolve platform artifacts from
+Maven Central and Gradle plugin IDs from the Plugin Portal. The repository samples use local installs
+and composite builds to test this checkout. Released artifacts work directly from the public repositories.
 
-If you already have an OpenAPI document, go straight to [client setup](docs/adoption/client-side-adoption.md#before-you-start).
-The generator reconstructs wrappers from the documented extensions and uses upstream generation for
-ordinary schemas. [Projection protocol](docs/architecture/architecture.md#projection-protocol)
+If you already have an OpenAPI document, start with [client setup](docs/adoption/client-side-adoption.md#before-you-start).
+A hand-maintained or published spec can drive reconstruction when it carries the required
+[wrapper metadata](docs/architecture/architecture.md#projection-protocol). Upstream handles ordinary
+schemas unless configuration suppresses a model or maps it to a shared DTO.
 
 ### Project the contract from your service
 
@@ -89,10 +93,10 @@ needs no envelope configuration. [Server setup](docs/adoption/server-side-adopti
 
 ### Generate the client with your build tool
 
-| Build tool | Client library setup |
+| Maven | Gradle |
 | --- | --- |
-| [Maven](docs/adoption/client-side-adoption.md#maven) | Use the codegen parent or configure generation in your own POM hierarchy. |
-| [Gradle](docs/adoption/client-side-adoption.md#gradle) | Apply the official OpenAPI Generator and platform plugins. |
+| Use the ready-made codegen parent or configure the generation lifecycle in your own POM hierarchy. | Apply the official OpenAPI Generator and platform plugins in the client library. |
+| **[Maven setup →](docs/adoption/client-side-adoption.md#maven)** | **[Gradle setup →](docs/adoption/client-side-adoption.md#gradle)** |
 
 Both builds use `java-generics-contract` to compile a Java client and package it in a JAR. Choose
 the generator version, spec, library and packages in the client build. The consumer application
@@ -100,13 +104,26 @@ uses the JAR as a dependency and manages its own framework runtime.
 
 ## Follow a complete application
 
-- [Gradle customer stack](samples/gradle/customer-service/README.md) uses Spring Boot 4 and Java 25 LTS.
-  Follow the consumer through the library adapter and generated RestClient to the producer. The acceptance tests
-  cover both HTTP hops and check that direct and paged responses deserialize into the shared Java types.
-- [Maven Boot 4 client library](samples/spring-boot-4/customer-service-client/README.md) maps generated response DTOs
-  to application DTOs at the adapter boundary.
-- [Sample catalog](samples/README.md) links to local build instructions and focused checks for response shapes,
-  transport and multi-spec generation.
+The [canonical Gradle stack](samples/gradle/customer-service/README.md) uses Spring Boot 4 and
+Java 25 LTS. It contains a producer, a reusable Java client library and a consumer application.
+Its acceptance tests start both servers and call the consumer over HTTP.
+
+```text
+Consumer controller → service
+  → CustomerServiceClient
+  → client-library adapter
+  → generated RestClient → producer
+```
+
+The tests check that direct and paged responses deserialize into the shared Java types. They also
+check error handling across both HTTP hops. Separate checks verify producer snapshot equality and
+configuration-cache reuse after repeated clean builds.
+
+The [Maven Boot 4 client library](samples/spring-boot-4/customer-service-client/README.md) maps generated
+response DTOs to application types at the adapter boundary. Its MockWebServer tests exercise generated
+client calls independently of the Gradle stack's two-application acceptance tests.
+The [sample catalog](samples/README.md) includes setup instructions and focused checks for response
+shapes, transport and multi-spec generation.
 
 ## What the platform owns
 
@@ -153,16 +170,19 @@ Built-in containers are `List<T>`, `Set<T>` and the platform's `Page<T>` (distin
 | API projection | Spring MVC on Spring Boot 3.5.x and 4.x |
 | Client generation | OpenAPI Generator 7.x with Maven or Gradle 9.x, subject to the Gradle-specific generator capability |
 
-The [compatibility reference](docs/compatibility.md) lists supported shapes, verified combinations and the
-Gradle-specific generator requirement.
+The current development references are OpenAPI Generator **7.29.0** for Maven and **7.28.0** for Gradle.
+The Boot 4 samples use Springdoc **3.3.1**. Choose versions within the supported lines. See the
+[compatibility reference](docs/compatibility.md) for the Gradle-specific capability boundary and
+[contract scope](docs/compatibility.md#contract-scope) for supported shapes.
 
-1.3.0 adds Gradle integration and stricter wrapper metadata validation.
+1.3.0 adds Gradle integration, stricter wrapper metadata validation and broader async and multi-spec verification.
 [Upgrade guidance](docs/compatibility.md#upgrading-to-130) · [Changelog](CHANGELOG.md)
 
 ## Implementation and further reading
 
-[Architecture](docs/architecture/architecture.md) explains the projection and generation lifecycles.
-[Rationale](docs/architecture/rationale.md) covers the decision to preserve Java contract identity.
+See [module ownership](docs/architecture/architecture.md#architecture-overview),
+[wrapper template patching](docs/architecture/architecture.md#wrapper-template-patching) and
+[design trade-offs](docs/architecture/rationale.md#trade-offs-and-deliberate-boundaries).
 
 <details>
 <summary>Implementation modules</summary>

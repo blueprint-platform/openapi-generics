@@ -121,7 +121,8 @@ Place the OpenAPI document at `spec/customer.yaml`. Run this example with JDK 25
 ```
 
 The [canonical stack](../samples/gradle/customer-service/README.md) uses the same application-owned
-runtime and hides the generated API behind an adapter.
+runtime and hides the generated API behind an adapter. Its producer selects Springdoc and publishes
+the spec. Client generation reads that spec from disk.
 [Dependency exposure and runtime ownership](../docs/adoption/client-side-adoption.md#gradle-dependency-exposure-and-runtime-ownership)
 
 ## Configuration and generated-source wiring
@@ -219,9 +220,18 @@ real-codegen E2E coverage, run:
 ./gradlew check e2eTest jacocoCombinedReport -PcombinedCoverage=true
 ```
 
-Find the combined XML report at `build/reports/jacoco/jacocoCombinedReport/jacocoCombinedReport.xml`
-and HTML beside it in `html/index.html`. The combined report covers plugin code executed in unit,
-fixture and real-codegen tests. The separate Boot application stack is outside that report.
+CI uploads `build/reports/jacoco/jacocoCombinedReport/jacocoCombinedReport.xml` to Codecov under the
+`gradle-plugin` flag. The HTML report is in `html/index.html` beside the XML file.
+
+The opt-in harness instruments only plugin classes in nested Gradle JVMs and collects execution data
+over loopback sockets, including after expected failures. Collection runs serially and retains the
+configuration-cache assertions. The combined report covers unit, fixture and real-codegen tests.
+The separate Boot application stack has its own verification. Normal verification and the unit-only
+report run without the nested agent or sockets.
+
+Codecov compares the flag against its automatic baseline with a 2% tolerance. Repository-wide
+aggregate and patch checks include all reported production code. Coverage shows which lines ran.
+The assertions establish the behavior checked at each layer.
 
 | Layer | Evidence |
 | --- | --- |

@@ -12,7 +12,8 @@ Each harness has `contract`, `producer`, `client` and `consumer` modules and com
 Maven runs the producer snapshot tests and compiles the generated client and consumer to check the Java types.
 Both harnesses use Java 25, Spring Boot 4.2.1 and Jackson 3. Producers use Springdoc 3.3.1.
 The harness consumers expose HTTP routes for manual probes. Use those routes to inspect runtime JSON
-and the build checks to verify projected schemas and generated types.
+and the build checks to verify projected schemas and generated types. `clean verify` covers snapshots
+and generated compilation. The manual probes cover runtime HTTP for the routes you call.
 
 The harnesses call generated APIs and use generated DTOs directly to test code generation. For an
 application, expose the shared envelope and container types through a client adapter that owns the

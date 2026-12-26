@@ -194,6 +194,7 @@ corresponding shared Java dependency to the client library.
 With Bring Your Own Contract (BYOC), a DTO can come from an existing Java module. Map its OpenAPI
 schema name to the fully qualified Java class name and add the shared artifact as a dependency.
 The generator suppresses the local model and uses the shared type in reconstructed wrappers.
+Schemas without a reuse mapping follow ordinary upstream generation unless explicitly suppressed.
 
 In Maven, add the mapping inside the generator execution’s `<configuration>`.
 
@@ -245,7 +246,9 @@ application’s service layer.
 Compile the client library and check that the wrapper extends the expected envelope with the
 expected payload. For BYOC, check that the generated code uses the shared DTO. Run an application
 test that calls the producer over HTTP and verifies deserialization. The [Gradle acceptance tests](https://github.com/blueprint-platform/openapi-generics/blob/main/samples/gradle/customer-service/README.md#build-and-acceptance-verification)
-exercise the full path through both applications. The [Maven client tests](https://github.com/blueprint-platform/openapi-generics/blob/main/samples/spring-boot-4/customer-service-client/README.md#build-and-use)
+exercise the full path through both applications. The [Maven Boot 4 stack](https://github.com/blueprint-platform/openapi-generics/tree/main/samples/spring-boot-4)
+shows the same consumer and client library boundary with explicit DTO mapping. Its
+[client tests](https://github.com/blueprint-platform/openapi-generics/blob/main/samples/spring-boot-4/customer-service-client/README.md#build-and-use)
 check generated HTTP calls against MockWebServer.
 
 [Troubleshooting](troubleshooting.md) · [Compatibility](../compatibility.md)

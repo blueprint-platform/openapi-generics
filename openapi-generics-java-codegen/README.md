@@ -4,6 +4,7 @@ The shared **build-time** `java-generics-contract` generator reconstructs Java g
 OpenAPI metadata. Configure it in the client library build through the
 [Maven parent](../openapi-generics-java-codegen-parent/README.md) or
 [Gradle plugin](../openapi-generics-gradle-plugin/README.md).
+Application runtime classpaths need the generated client and shared contracts it uses.
 
 ```java
 public class ServiceResponsePageCustomerDto
@@ -50,7 +51,8 @@ resources. They do not redefine its reconstruction semantics.
 
 Invalid wrapper metadata and required template drift fail the build. Invalid optional BYOC
 registrations can produce a warning and be skipped. The build integration uses the consumer-selected
-OpenAPI Generator runtime. [Version ownership](../docs/compatibility.md#version-ownership-and-build-coherence)
+OpenAPI Generator runtime. The platform BOM aligns the shared contract and server starter.
+[Version ownership](../docs/compatibility.md#version-ownership-and-build-coherence)
 
 ## Generated model documentation
 

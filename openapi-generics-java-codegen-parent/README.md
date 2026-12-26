@@ -35,8 +35,8 @@ review source registration **and** normalization includes: the default hygiene i
 implicitly cover arbitrary output directories. The [multi-spec sample](../samples/generation-coverage/multi-spec-maven-client/README.md)
 proves compilation/isolation, not normalization of every custom root.
 
-Set `openapi.generated.java.include.pattern` to cover custom generated Java roots. In 1.4.0
-development, the `spotless-apply-generated` execution keeps its own configuration. Configure
+Set `openapi.generated.java.include.pattern` to make `spotless-apply-generated` include custom
+generated Java roots. In 1.4.0 development, that execution keeps its own configuration. Configure
 Spotless at the plugin level or in separate executions for handwritten Java.
 
 ## One selected upstream toolchain

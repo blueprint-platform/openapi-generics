@@ -22,9 +22,14 @@ trade-offs. This page explains how the implementation separates authority, proto
 [Open the full-size diagram](../images/architecture/openapi-generics-architecture.svg) ·
 [Diagram sources](../images/README.md)
 
-OpenAPI is the protocol between projection and reconstruction. Generation uses the spec file and
-can run with the producer offline. The client build must supply the shared types named by the
-metadata as Java dependencies.
+The diagram covers the projection and build phases. At runtime, the consumer calls the producer
+through the client library. For the HTTP sequence, see the
+[Gradle customer stack](https://github.com/blueprint-platform/openapi-generics/blob/main/samples/gradle/customer-service/README.md#http-request-path).
+
+The OpenAPI document connects independently executed projection and reconstruction phases. Springdoc
+discovers controller signatures during projection. The generator reads the saved spec and can run with
+the producer offline. The metadata identifies the types, and the client adds them to its compile and
+runtime classpaths through Java dependencies.
 
 | Authority / integration | Owns | Does not own |
 | --- | --- | --- |
@@ -60,6 +65,7 @@ x-data-item: CustomerDto
 Use `x-ignore-model` on schemas that should stay in OpenAPI without a generated Java class, such as
 projected infrastructure with a shared implementation. Keep it off wrappers the generator must emit.
 Supply container name, type and item together for `List`, `Set`, `Page` and registered containers.
+All four use the same metadata-driven reconstruction path.
 
 The client derives `x-envelope-import`, `x-envelope-type` and `x-extra-imports` internally. They are not
 producer requirements or alternative envelope selectors. Other OpenAPI tooling can ignore the vendor
@@ -173,16 +179,25 @@ within the current, minimum and negative references described in [compatibility]
 
 ## Validation and evidence
 
-Each integration reports errors at the layer that detects them. Invalid envelope or container configuration,
-inconsistent wrapper metadata, reconstruction errors and changes to required template anchors cause failures.
-Unsupported or unresolved introspection can return `Optional.empty`. Invalid optional BYOC registrations
-can log a warning and be skipped. Normalization can skip missing directories. Verify the projected document
-to confirm that it includes every intended contract.
+Invalid envelope or container configuration, inconsistent wrapper metadata, reconstruction errors and
+drift in required template anchors fail at the layer that owns them. Unsupported or unresolved
+introspection can return `Optional.empty`. Invalid optional BYOC registrations can log a warning and
+be skipped, and normalization can skip missing directories. Verify the projected document to confirm
+it includes every intended contract.
 
-The [compatibility reference](../compatibility.md#verification-evidence) describes what unit,
-fixture, generation, snapshot and HTTP tests establish. The
-[Gradle acceptance sample](https://github.com/blueprint-platform/openapi-generics/blob/main/samples/gradle/customer-service/README.md#build-and-acceptance-verification)
-shows how the application tests verify the generated binding across a real HTTP call.
+| Evidence | What it establishes |
+| --- | --- |
+| Unit and context tests | Descriptor, metadata, model filtering, import and orchestration behavior. |
+| Fixture-based TestKit | Gradle source and classpath wiring and configuration-cache behavior with fixtures. |
+| Real code generation and compilation | The selected templates run, bindings compile, and the exercised Gradle cache paths work. |
+| Application HTTP tests | Deserialization and interoperability on the HTTP paths those tests call. |
+| Committed spec checks | Projection stability against a reviewed snapshot and visible drift when output changes. |
+
+The [Gradle acceptance tests](https://github.com/blueprint-platform/openapi-generics/blob/main/samples/gradle/customer-service/README.md#build-and-acceptance-verification)
+call the real consumer endpoint through its controller, service, remote client and adapter to the
+producer. The type and transport harnesses exercise their own documented runtime paths. Upstream
+generation and the application's HTTP stack still handle multipart, binary and form serialization.
+See [verification evidence](../compatibility.md#verification-evidence) for the checks at each layer.
 
 <a id="scope-and-navigation"></a>
 

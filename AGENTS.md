@@ -24,9 +24,12 @@ for support policy, the [adoption guides](docs/adoption/index.md) for consumer s
 
 - **Java contracts are authoritative.** Keep `openapi-generics-contract` pure Java. It owns the
   platform types such as `ServiceResponse<T>` and `Page<T>`. Applications own their envelopes,
-  registered containers and shared DTOs.
-- OpenAPI is the projection and reconstruction protocol. Generated wrappers bind concrete types
-  for transport and deserialization. Reuse external Java models where the architecture requires it.
+  registered containers and shared DTOs. Keep Spring, Springdoc and other runtime frameworks out of
+  the contract module.
+- OpenAPI is the protocol between server projection and client reconstruction. Generated wrappers are
+  transport bindings for concrete generic parameters and deserialization. The shared Java definitions
+  remain authoritative. Reuse external Java models where the architecture requires it and suppress
+  generation of those models.
 
 | Module | Ownership boundary |
 |---|---|
@@ -43,7 +46,8 @@ or checks when a concrete contract-preservation or interoperability regression w
 
 ## Compatibility and version ownership
 
-Consumers choose framework and tool versions within the supported policy. Keep the selected toolchain coherent.
+Consumers choose framework and tool versions within the supported policy. The platform keeps the
+integration coherent with the consumer-selected toolchain.
 
 - Keep supported lines, current references, minimum edges and negative cases distinct. Consult
   [compatibility](docs/compatibility.md) for declared support and build configuration and executable tests
@@ -87,15 +91,26 @@ The consumer-selected `openapi-generator.version` stays aligned across the offic
 
 ## Projection protocol and supported shapes
 
-Use the [projection protocol](docs/architecture/architecture.md#projection-protocol) for canonical
-extension names and meanings. BYOE selects the envelope on the producer
-(`openapi-generics.envelope.type`). Derive client envelope imports and types from `x-api-wrapper-type`.
+BYOE selects an application-owned envelope on the producer (`openapi-generics.envelope.type`). The
+producer emits `x-api-wrapper-type`. Derive client envelope imports and types from that metadata, with
+the envelope configured once on the producer.
 BYOC maps schema names to external Java DTOs through generator `additionalProperties`
 (`openapi-generics.response-contract.<Model>=<FQCN>`), independently of the envelope.
 
-Validate wrapper metadata before reconstruction. Container name, type and item extensions travel
-together. Keep `x-envelope-import`, `x-envelope-type` and `x-extra-imports` derived inside codegen.
-Use `x-ignore-model` only on schemas whose Java generation should be suppressed.
+| Projection extension | Meaning |
+| --- | --- |
+| `x-api-wrapper` | Boolean wrapper marker |
+| `x-api-wrapper-type` | Fully qualified Java envelope identity |
+| `x-api-wrapper-datatype` | Payload type |
+| `x-data-container` | Semantic or simple container name |
+| `x-data-container-type` | Fully qualified container identity |
+| `x-data-item` | Item type |
+| `x-ignore-model` | Retain the schema and suppress duplicate Java model generation |
+
+Validate wrapper metadata before reconstruction. Container name, type and item travel together.
+Derive `x-envelope-import`, `x-envelope-type` and `x-extra-imports` within codegen from the canonical
+[projection protocol](docs/architecture/architecture.md#projection-protocol). Apply `x-ignore-model`
+only to schemas whose Java generation should be suppressed. Required transport wrappers must be emitted.
 
 - Container semantics are metadata-driven, not Page-specific branching. Built-ins are `List<T>`, `Set<T>`, and `Page<T>`. Explicit application containers require a concrete class/record with one type parameter and a declared `List<T>`/`Set<T>` item property using it directly; their shared Java type must be on the client classpath.
 - BYOE requires a concrete class with one generic parameter and one direct payload field of that parameter's type. Record envelopes, multiple generic parameters and nested generic payload slots are unsupported; supply containers as the envelope's type argument at usage sites.
@@ -106,7 +121,8 @@ Use `x-ignore-model` only on schemas whose Java generation should be suppressed.
 - Fail explicitly for invalid platform-owned invariants (envelope/container/metadata inconsistency, reconstruction errors, required template drift), using existing module exceptions or `IllegalStateException` as appropriate. Do not add hidden fallback behavior or runtime type guessing.
 - Preserve intentional `Optional.empty`, warn-and-skip and no-op outcomes. A general fail-fast preference is not a reason to harden/rewrite them without a concrete requirement or defect.
 - Use implementation, build configuration and executed checks as primary evidence. Keep docs and
-  the changelog consistent with that evidence.
+  the changelog consistent with that evidence. Resolve stale documentation against verified behavior.
+  Use observed results to report which tests ran and what they covered.
 - Verify at the affected layer. Unit tests establish deterministic component behavior; fixture-based TestKit tests establish integration wiring, not real codegen. Real-codegen E2E establishes generation/compilation/cache behavior; it does not imply runtime HTTP interoperability. Use application runtime tests for that claim.
 - Generated/build outputs are not source authority and are not committed by default. Committed sample OpenAPI snapshots are deliberate validation artifacts: review intentional updates and make drift visible in verification/CI.
 

@@ -3,9 +3,13 @@
 Expose customer operations through the consumer's controller and service. The reusable client
 library handles remote calls.
 
-1. `CustomerConsumerController` calls `CustomerConsumerService`.
-2. `CustomerServiceClient` delegates to the library's `CustomerClientAdapter`.
-3. The adapter uses the generated RestClient to call the producer.
+```text
+CustomerConsumerController
+  → CustomerConsumerService
+  → CustomerServiceClient
+  → CustomerClientAdapter
+  → generated RestClient → producer
+```
 
 The consumer owns its HTTP request DTOs. `CustomerRequestMapper` converts them to generated request
 DTOs at the client adapter boundary. The client library owns generated

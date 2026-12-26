@@ -9,10 +9,11 @@ The harness uses Java 25, Spring Boot 4.2.1 and Jackson 3. The producer uses Spr
 
 ### Producer routes
 
-- **Multipart file and JSON metadata.** `POST /transport/multipart` returns
-  `ServiceResponse<UploadResultDto>`.
-- **Binary download.** `GET /transport/binary/{documentId}` returns a Spring `Resource` as an octet stream.
-- **Form-encoded request.** `POST /transport/form` returns a `ServiceResponse<RegistrationResultDto>` envelope.
+| Scenario | Producer route | Result |
+| --- | --- | --- |
+| Multipart file + JSON metadata | `POST /transport/multipart` | `ServiceResponse<UploadResultDto>` |
+| Binary | `GET /transport/binary/{documentId}` | Spring `Resource` / octet stream |
+| Form-urlencoded | `POST /transport/form` | `ServiceResponse<RegistrationResultDto>` |
 
 ### Modules
 

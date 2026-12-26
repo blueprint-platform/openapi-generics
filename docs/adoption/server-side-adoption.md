@@ -140,21 +140,26 @@ openapi-generics:
       item-property: items
 ```
 
-Use a concrete class or record with one type parameter, `T`. The declared item property must have
-type `List<T>` or `Set<T>`. Add the shared container artifact to the client library.
+Use a concrete class or record with one type parameter, `T`. The declared item property must use
+that parameter directly as `List<T>` or `Set<T>`. Add the shared container artifact to the client library.
 
 ## Check the projected document
 
 Start the producer and open `/v3/api-docs` or `/v3/api-docs.yaml`. Follow the target operation’s
 response schema reference and check the wrapper extensions.
 
-1. Confirm `x-api-wrapper: true`.
-2. Check the fully qualified Java envelope name in `x-api-wrapper-type` and the payload name in
-   `x-api-wrapper-datatype`.
-3. For container responses, also check `x-data-container`, `x-data-container-type` and `x-data-item`.
+| Metadata | What to check |
+| --- | --- |
+| `x-api-wrapper` | The Boolean `true` marks the wrapper. |
+| `x-api-wrapper-type` | The fully qualified name of the selected Java envelope. |
+| `x-api-wrapper-datatype` | The projected payload name, such as `PageCustomerDto`. |
+| `x-data-container` | The container's semantic or simple name, such as `Page` or `Window`. |
+| `x-data-container-type` | The fully qualified name of the shared Java container. |
+| `x-data-item` | The concrete item type, such as `CustomerDto`. |
+| `x-ignore-model` | Retains a schema and suppresses duplicate Java generation. Required wrappers must be emitted. |
 
-See the [projection protocol](../architecture/architecture.md#projection-protocol) for the full field reference
-and a page example, including when `x-ignore-model` applies.
+A direct payload uses the wrapper fields. A container response also needs all three container fields.
+The [projection protocol](../architecture/architecture.md#projection-protocol) shows a page example.
 
 Save the verified document as input to client generation. Review its diff whenever the HTTP contract
 changes. [Type and envelope samples](https://github.com/blueprint-platform/openapi-generics/blob/main/samples/type-coverage/README.md)

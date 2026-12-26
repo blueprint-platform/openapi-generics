@@ -3,10 +3,13 @@
 A reusable RestClient library around the committed producer spec. Consumers call `CustomerClientAdapter`;
 generated `CustomerControllerApi`, invoker setup and wrapper classes stay inside the library.
 
-1. The consumer's service and remote client call `CustomerClientAdapter`.
-2. The library uses `CustomerClientAdapterImpl` and `CustomerApiClientConfig` to invoke the
-   generated RestClient.
-3. The generated RestClient calls the producer.
+```text
+Consumer service/client
+  → CustomerClientAdapter
+  → CustomerClientAdapterImpl
+    / CustomerApiClientConfig
+  → generated RestClient → producer
+```
 
 <a id="what-this-sample-actually-does"></a>
 

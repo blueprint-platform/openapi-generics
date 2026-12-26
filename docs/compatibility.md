@@ -81,9 +81,10 @@ boundary, not a platform-wide numeric version gate. Production official API depe
 `compileOnly` at the minimum OAG API baseline; test runtime selection is independent. Gradle API
 compilation follows the build distribution, not a separate minimum-distribution compile target.
 
-When an upstream candidate passes verification, it replaces the previous reference. The integration
-edge changes only when the underlying capability boundary changes. The Gradle OpenAPI Generator edge
-applies to Gradle only.
+When an upstream candidate passes verification, it replaces the previous entry in the current reference
+table. Historical references belong in release notes and verification records. Keep the minimum and
+negative cases tied to the underlying capability. The Gradle OpenAPI Generator edge applies only to
+that integration. The general OpenAPI Generator 7.x support line still applies to Maven.
 
 ## Version ownership and build coherence
 
@@ -100,7 +101,8 @@ OpenAPI Generator versions within the supported policy.
 
 ## Upgrading the platform BOM
 
-When adopting 1.4.0, review your Springdoc and platform dependency management. If you imported an older `openapi-generics-platform-bom` and relied on its version for
+When adopting 1.4.0, review your Springdoc and platform dependency management. If you imported an
+older `openapi-generics-platform-bom` and relied on its version for
 `springdoc-openapi-starter-common`, declare the Springdoc version in your dependency management or
 on the dependency. If you use a Springdoc WebMVC starter, select the starter version for your Boot
 line and let it supply the matching `common` dependency. The 1.4.0 BOM also manages

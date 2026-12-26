@@ -19,12 +19,19 @@ The client build selects the generation plugins.
 
 ### HTTP request path
 
-1. **Consumer.** The HTTP caller reaches `CustomerConsumerController`. The controller calls
-   `CustomerConsumerService` (`CustomerConsumerServiceImpl`), which delegates to `CustomerServiceClient`
-   (`CustomerServiceClientImpl`).
-2. **Client library.** `CustomerClientAdapter` (`CustomerClientAdapterImpl`) calls the producer through
-   the generated `CustomersApi` and `ApiClient`.
-3. **Producer.** `CustomerController` calls `CustomerService`.
+```text
+HTTP caller
+  → consumer CustomerConsumerController
+  → CustomerConsumerService
+    / CustomerConsumerServiceImpl
+  → CustomerServiceClient
+    / CustomerServiceClientImpl
+  → client CustomerClientAdapter
+    / CustomerClientAdapterImpl
+  → generated CustomersApi / ApiClient
+  → producer CustomerController
+    → CustomerService
+```
 
 Both application `main` methods only call `SpringApplication.run(...)`. Both applications stay running
 and expose HTTP endpoints. Generated API/invoker types are implementation details of `client`; the
@@ -57,9 +64,13 @@ consumer path parameters use Boot MVC's normal 400 ProblemDetail handling.
 
 ## Generation and reconstruction
 
-1. The producer projects the Java contract into the committed `spec/customer-api-docs.json`.
-2. The client build runs `generateCustomerClient` against that spec and normalizes the generated bindings.
-3. The client library compiles and packages the bindings.
+```text
+Producer Java contract
+  → committed OpenAPI spec
+    spec/customer-api-docs.json
+  → client generateCustomerClient
+  → normalized bindings → client library
+```
 
 The root build selects the official generator plugin version. The client module configures generation. The platform
 plugin provisions its matching codegen, discovers upstream templates from the running official
