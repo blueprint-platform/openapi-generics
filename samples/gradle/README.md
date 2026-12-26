@@ -1,10 +1,8 @@
 # Gradle adoption sample
 
-[`customer-service`](customer-service/README.md) is the canonical Gradle-first Spring Boot 4 stack:
-
-```text
-producer → committed OpenAPI spec → generated RestClient → consumer
-```
+[`customer-service`](customer-service/README.md) is the canonical Gradle-first Spring Boot 4 stack.
+The producer publishes the committed OpenAPI spec, the client library generates RestClient bindings
+from it, and the consumer uses the library.
 
 The build includes two web applications, a shared DTO module and a reusable client library.
 The consumer calls the producer through the generated RestClient. Acceptance tests exercise direct

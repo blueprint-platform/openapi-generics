@@ -37,6 +37,8 @@ Development target **1.4.0-SNAPSHOT**. The public examples still use the release
   libraries declare it as a dependency.
 - The Java module Javadocs cover the published APIs. The documentation site uses Scarf page-view
   pixels with no referrer. [Documentation measurement](docs/index.md#documentation-measurement)
+- The [public documentation](docs/index.md) presents the response projection flow, setup versions
+  and troubleshooting steps in layouts that are easier to scan on desktop and mobile.
 
 ### Fixed
 

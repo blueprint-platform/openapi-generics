@@ -7,11 +7,11 @@ search_exclude: true
 
 # Visual assets
 
-| Purpose / reference | Editable source | Final render |
+| Visual | Source | Published asset |
 | --- | --- | --- |
-| [README proof](https://github.com/blueprint-platform/openapi-generics/blob/main/README.md#see-the-proof): stock generated model versus shared generic binding | [proof/generic-binding-comparison.svg](proof/generic-binding-comparison.svg) | Same SVG, displayed directly |
-| [Architecture](../architecture/architecture.md#architecture-overview): Java authority, projection/reconstruction and application boundaries | [architecture/openapi-generics-architecture.svg](architecture/openapi-generics-architecture.svg) | Same SVG, displayed directly |
-| GitHub repository Social preview: product value at link-card size | [social/social-preview.svg](social/social-preview.svg) | **[social/social-preview.png](social/social-preview.png)**, 1280×640 |
+| [Generated Java models](https://github.com/blueprint-platform/openapi-generics/blob/main/README.md#compare-generated-java-models) | [Comparison SVG](proof/generic-binding-comparison.svg) | SVG in the README |
+| [Architecture overview](../architecture/architecture.md#architecture-overview) | [Architecture SVG](architecture/openapi-generics-architecture.svg) | SVG on GitHub Pages |
+| GitHub repository social preview | [Social preview SVG](social/social-preview.svg) | [Social preview PNG](social/social-preview.png), 1280×640 |
 
 The maintainer **manually uploads the social PNG to GitHub repository settings**. Git does not update
 that setting. Keep the SVG and PNG together even though public Markdown does not embed the card.
@@ -19,14 +19,13 @@ After editing the social SVG, export it in a browser at its declared size and ch
 
 ## Version lifecycle
 
-Visuals contain no exact upstream versions. Social introduces the value; architecture explains
-ownership; proof shows concrete output. Supported/current/minimum/negative versions belong in the
-[compatibility reference](../compatibility.md), not the artwork.
+The social preview introduces the project, the architecture diagram explains ownership, and the
+comparison shows generated output. The [compatibility reference](../compatibility.md) records
+supported lines, exact verification versions and integration boundaries.
 
-After an upstream reference promotion, rerun verification and update the record below if the output
-is unchanged. Do not edit SVGs or re-export PNGs merely for a patch release. Change artwork only when
-its message, architecture or verified code excerpt changes. All SVGs are directly editable sources;
-there is no separate HTML/draw.io source to synchronize.
+After updating an upstream reference version, rerun verification and update the record below if the
+output matches. Update the artwork when its message, architecture or verified code excerpt changes.
+Edit the SVG source directly.
 
 ## Proof verification
 

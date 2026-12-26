@@ -5,6 +5,8 @@ packages Java bindings. Configure the official OpenAPI Generator execution in th
 The consumer application declares the resulting JAR as a dependency.
 [Complete Maven adoption](../docs/adoption/client-side-adoption.md#maven)
 
+## Configure the client library
+
 ```xml
 <parent>
   <groupId>io.github.blueprint-platform</groupId>
@@ -49,9 +51,13 @@ In 1.4.0 development, the parent's project dependency management covers only
 framework and runtime versions. If a project relied on this parent for a Springdoc version, declare
 that version in the project's dependency management or on the dependency when upgrading.
 
-BYOE (Bring Your Own Envelope) is producer envelope ownership; the client reads `x-api-wrapper-type` and supplies that shared
-envelope dependency. Optional BYOC (Bring Your Own Contract) is a client mapping for existing DTOs. Neither changes ordinary
-upstream API/transport ownership. Generated wrappers remain behind the client library adapter.
+## Shared envelopes and DTOs
+
+- **BYOE (Bring Your Own Envelope).** The producer selects the envelope. The client reads
+  `x-api-wrapper-type` and supplies the shared envelope dependency.
+- **BYOC (Bring Your Own Contract).** The client can map an existing Java DTO to a schema.
+
+Upstream owns ordinary API and transport generation. Generated wrappers stay behind the client library adapter.
 
 ## Opt out for comparison
 

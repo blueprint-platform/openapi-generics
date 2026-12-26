@@ -6,10 +6,17 @@ nav_order: 2
 
 # Generate and compile your first client
 
-Generate a Java client JAR for one `Greeting` operation. Both builds use released OpenAPI Generics
-**1.3.0**, the same bundled OpenAPI document, and RestClient with Spring Boot 4 and Jackson 3.
-Use **JDK 25 LTS** and internet access for the first build. The included Maven and Gradle wrappers
-fetch the build tools and resolve dependencies from public repositories.
+Generate a Java client JAR for one `Greeting` operation from the bundled OpenAPI document.
+Build with [Maven](#maven) or [Gradle](#gradle).
+
+| Requirement | Quickstart configuration |
+| --- | --- |
+| Build JDK | JDK 25 LTS |
+| OpenAPI Generics | Released 1.3.0 artifacts |
+| Java client | RestClient with Spring Boot 4 and Jackson 3 |
+
+On the first build, the included wrappers need internet access to download Maven or Gradle and resolve
+dependencies from public repositories.
 [Exact example versions and supported alternatives](compatibility.md#current-references-and-integration-edges)
 
 ## Get the files
@@ -50,7 +57,7 @@ uses the codegen parent to build the client JAR and declares the generator execu
 Boot-managed `spring-boot-starter-restclient`. For a separate application that uses the JAR,
 follow the [client adoption guide](adoption/client-side-adoption.md).
 
-Expected wrapper:
+**Expected wrapper**
 `maven/target/generated-sources/openapi/src/gen/java/example/generated/model/ServiceResponseGreeting.java`.
 
 ## Gradle
@@ -73,7 +80,7 @@ applies both plugins and lets the platform register generated sources automatica
 `platformVersion` property in `gradle.properties` keeps the published OpenAPI Generics plugin and
 shared contract on the same release.
 
-Expected wrapper:
+**Expected wrapper**
 `gradle/build/generated/openapi/src/gen/java/example/generated/model/ServiceResponseGreeting.java`.
 
 For repeatable builds in your own project, add a wrapper for your selected supported Gradle version.

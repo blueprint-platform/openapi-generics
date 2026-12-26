@@ -18,7 +18,7 @@ Paths are relative to the producer or consumer base URL below. Braces list alter
 | Objects | `/types/objects/{address,profile}` | AddressDto / TypeProfileDto |
 | Collections | `/types/lists/{summaries,statuses}`; `/types/sets/{summaries,statuses}` | List/Set of DTO or enum |
 | Shared page | `/types/pages/{summaries,statuses}` | Platform `Page<T>` |
-| Application containers | `/types/paging/{summaries,statuses}`; `/types/windows/{summaries,statuses}` | Paging<T> / Window<T> |
+| Application containers | `/types/paging/{summaries,statuses}`, `/types/windows/{summaries,statuses}` | `Paging<T>` or `Window<T>` |
 
 ```yaml
 openapi-generics:

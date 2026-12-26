@@ -4,11 +4,9 @@ Publish the Java envelope/container identity that a generated client needs to pr
 The starter runs during Springdoc document generation; normal MVC request handling and serialization
 remain with your application.
 
-```text
-ServiceResponse<Page<CustomerDto>>
-  → OpenAPI wrapper schema + envelope/container metadata
-  → client generation can bind extends ServiceResponse<Page<CustomerDto>>
-```
+1. **Spring MVC** returns `ServiceResponse<Page<CustomerDto>>`.
+2. **OpenAPI** carries a wrapper schema with the envelope and container metadata.
+3. **Java generation** uses the metadata to bind a wrapper that extends `ServiceResponse<Page<CustomerDto>>`.
 
 ## Adopt in a service
 

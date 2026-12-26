@@ -24,16 +24,22 @@ also supply a hand-maintained document with the same [wrapper metadata](server-s
 The generator handles unmarked schemas through ordinary upstream Java generation, subject to any
 model suppression or reuse settings.
 
-The examples use OpenAPI Generics 1.3.0, JDK 25 LTS and RestClient with Jackson 3. The Maven example
-uses the Spring Boot 4.1.4 BOM and OpenAPI Generator 7.29.0. The Gradle example uses the Spring Boot
-4.2.1 BOM and OpenAPI Generator 7.28.0. Choose the JDK, framework and generator versions for your
-project within the [supported lines](../compatibility.md#supported-lines). For a complete first
-build with bundled wrappers, use the [standalone quickstart](../first-client.md).
+The examples use OpenAPI Generics **1.3.0**, JDK 25 LTS and RestClient with Jackson 3.
+
+| Build | Spring Boot BOM | OpenAPI Generator |
+| --- | --- | --- |
+| [Maven](#maven) | 4.1.4 | 7.29.0 |
+| [Gradle](#gradle) | 4.2.1 | 7.28.0 |
+
+Choose versions for your project within the [supported lines](../compatibility.md#supported-lines).
+For a complete first build with bundled wrappers, use the [standalone quickstart](../first-client.md).
 
 ## Maven
 
 The reference OpenAPI Generator Maven plugin, 7.29.0, requires Maven 3.9.6 or newer. If you
 select another generator version, check that version's Maven requirement.
+
+### Set the parent and toolchain
 
 The codegen parent provides ready-made Maven build configuration for the client library.
 You can keep your organization’s parent and manage the same configuration in its POM hierarchy.
@@ -53,6 +59,8 @@ and normalization. The example below uses the codegen parent.
   <openapi-generator.version>7.29.0</openapi-generator.version>
 </properties>
 ```
+
+### Configure the generator execution
 
 Add the official generator under `<build><plugins>`.
 
@@ -129,16 +137,22 @@ customer API. [Canonical Gradle client build](https://github.com/blueprint-platf
 
 ## Add the client dependencies
 
-Add the Java contracts used by the generated source and the adapter API. The Maven codegen parent supplies
-`openapi-generics-contract`. If you manage Maven generation in your own POM hierarchy, declare it
-in compile scope when using the platform types. In Gradle, use `api` at the same version as the
-platform plugin. Give any application-owned contracts exposed by the adapter Maven compile scope or Gradle
-`api` scope.
+### Shared Java contracts
+
+Add the Java contracts used by the generated source and the adapter API.
+
+- **Maven.** The codegen parent supplies `openapi-generics-contract`. With your own POM hierarchy,
+  declare it in compile scope when using platform types. Use compile scope for application-owned
+  contracts exposed by the adapter.
+- **Gradle.** Declare `openapi-generics-contract` with `api` at the same version as the platform
+  plugin. Use `api` for application-owned contracts exposed by the adapter.
 
 The examples above use 1.3.0, which supplies the contract through the Maven parent or the explicit
 Gradle dependency. The [optional platform BOM](server-side-adoption.md#optional-align-platform-dependencies)
 planned for 1.4.0 aligns the contract and server starter. Choose the matching codegen parent or
 Gradle plugin version separately.
+
+### Framework and transport dependencies
 
 In the canonical stacks, the client library compiles against the application’s framework. Import
 `org.springframework.boot:spring-boot-dependencies` in the client library using the corresponding

@@ -22,10 +22,13 @@ surfaces, including their repository development bootstrap.
 
 ## Repository build and local runtime setup
 
-The Boot 4 customer stacks and coverage samples use Java 25 LTS. The dedicated
-Boot 3.5 stack and the Maven stacks' shared `customer-contract` target Java 21. Platform artifacts
-target Java 17 bytecode. From the repository root, install the core artifacts before building the
-full Maven sample reactor:
+| Surface | Java target |
+| --- | --- |
+| Boot 4 customer stacks and coverage samples | Java 25 LTS |
+| Dedicated Boot 3.5 stack and the Maven stacks' shared `customer-contract` | Java 21 |
+| Platform artifacts | Java 17 bytecode |
+
+From the repository root, install the core artifacts before building the full Maven sample reactor.
 
 ```bash
 # JDK 21

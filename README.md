@@ -1,32 +1,32 @@
-<h1 align="center">OpenAPI Generics for Spring Boot</h1>
+# OpenAPI Generics for Spring Boot
 
-<p align="center">
+<p>
   <a href="https://github.com/blueprint-platform/openapi-generics/actions/workflows/build.yml"><img src="https://github.com/blueprint-platform/openapi-generics/actions/workflows/build.yml/badge.svg" alt="Build" /></a>
   <a href="https://github.com/blueprint-platform/openapi-generics/actions/workflows/codeql.yml"><img src="https://github.com/blueprint-platform/openapi-generics/actions/workflows/codeql.yml/badge.svg" alt="CodeQL" /></a>
   <a href="https://codecov.io/gh/blueprint-platform/openapi-generics"><img src="https://codecov.io/gh/blueprint-platform/openapi-generics/branch/main/graph/badge.svg" alt="Codecov" /></a>
-  <br />
+</p>
+<p>
   <a href="https://plugins.gradle.org/plugin/io.github.blueprint-platform.openapi-generics"><img src="https://img.shields.io/gradle-plugin-portal/v/io.github.blueprint-platform.openapi-generics?label=Gradle%20Plugin%20Portal" alt="Gradle Plugin Portal version" /></a>
   <a href="https://central.sonatype.com/artifact/io.github.blueprint-platform/openapi-generics-server-starter"><img src="https://img.shields.io/maven-central/v/io.github.blueprint-platform/openapi-generics-server-starter" alt="Maven Central" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT" /></a>
-  <br />
-  <a href="docs/compatibility.md"><img src="https://img.shields.io/badge/Java-17%2B-lightgrey?logo=openjdk" alt="Java: 17+" /></a>
-  <a href="docs/compatibility.md"><img src="https://img.shields.io/badge/Spring%20Boot-3.5.x%20%E2%86%92%204.x-6DB33F?logo=springboot&amp;logoColor=white" alt="Spring Boot: 3.5.x → 4.x" /></a>
-  <a href="docs/compatibility.md"><img src="https://img.shields.io/badge/OpenAPI%20Generator-7.x-blue?logo=openapiinitiative" alt="OpenAPI Generator: 7.x" /></a>
 </p>
 
-A generated client can match your JSON and still replace your shared Java response types.
-**Keep your envelope and container contracts intact in generated Java clients.**
-OpenAPI Generics carries their identity through OpenAPI metadata, then specializes OpenAPI Generator's
-Java generation to bind concrete payloads back to those contracts.
+OpenAPI Generics preserves shared Java envelope and container types in generated clients. The server
+starter carries their identity in OpenAPI metadata, and the Java generator uses it to bind concrete
+payloads to the shared types.
 
 [Quickstart](docs/first-client.md) · [Documentation](https://blueprint-platform.github.io/openapi-generics/) · [Releases](https://github.com/blueprint-platform/openapi-generics/releases)
 
-## The transformation in 30 seconds
+<a id="the-transformation-in-30-seconds"></a>
+
+## How Java response types reach the client
 
 Your Spring MVC endpoint returns a shared Java contract:
 
 ```java
-ResponseEntity<ServiceResponse<Page<CustomerDto>>> getCustomers() { ... }
+ResponseEntity<
+    ServiceResponse<Page<CustomerDto>>
+> getCustomers() { ... }
 ```
 
 The server starter projects the **envelope, container and payload identities into OpenAPI**.
@@ -59,14 +59,17 @@ Java identity without making OpenAPI the contract authority. Other tooling can i
 
 </details>
 
-## See the proof
+<a id="see-the-proof"></a>
+
+## Compare generated Java models
 
 ![Stock Java generates a response model with PageCustomerDto and Meta fields. The platform generator emits a subclass of the shared ServiceResponse with Page of CustomerDto.](docs/images/proof/generic-binding-comparison.svg)
 
 Excerpts from generated sources compiled with the **same spec and client options**, with optional DTO
 reuse disabled. `CustomerDto` remains upstream-generated in both outputs; the binding preserves the
 shared `ServiceResponse` and `Page` identities.
-[Proof source and reproduction →](docs/images/README.md)
+
+[Reproduce the generated-source comparison](docs/images/README.md#proof-verification)
 
 ## Start with your project
 
@@ -82,14 +85,14 @@ ordinary schemas. [Projection protocol](docs/architecture/architecture.md#projec
 
 Add `io.github.blueprint-platform:openapi-generics-server-starter:1.3.0` alongside your selected Springdoc
 WebMVC dependency. Keep supported controller signatures unchanged; the built-in `ServiceResponse<T>`
-needs no envelope configuration. [Server setup →](docs/adoption/server-side-adoption.md)
+needs no envelope configuration. [Server setup](docs/adoption/server-side-adoption.md)
 
 ### Generate the client with your build tool
 
-| Maven | Gradle |
+| Build tool | Client library setup |
 | --- | --- |
-| Use the ready-made codegen parent or configure the generation lifecycle in your own POM hierarchy. | Apply the official OpenAPI Generator and platform plugins in the client library. |
-| **[Maven setup →](docs/adoption/client-side-adoption.md#maven)** | **[Gradle setup →](docs/adoption/client-side-adoption.md#gradle)** |
+| [Maven](docs/adoption/client-side-adoption.md#maven) | Use the codegen parent or configure generation in your own POM hierarchy. |
+| [Gradle](docs/adoption/client-side-adoption.md#gradle) | Apply the official OpenAPI Generator and platform plugins. |
 
 Both builds use `java-generics-contract` to compile a Java client and package it in a JAR. Choose
 the generator version, spec, library and packages in the client build. The consumer application
@@ -97,14 +100,13 @@ uses the JAR as a dependency and manages its own framework runtime.
 
 ## Follow a complete application
 
-The [Gradle customer stack](samples/gradle/customer-service/README.md) uses Spring Boot 4 and
-Java 25 LTS. The consumer uses an adapter from the client library. The adapter uses generated RestClient code
-to call the producer. The acceptance tests exercise both HTTP hops for direct and paged
-responses, including deserialization into the shared Java types.
-
-The [Maven Boot 4 client library](samples/spring-boot-4/customer-service-client/README.md) shows
-explicit mapping from generated response DTOs to application DTOs. The [sample catalog](samples/README.md)
-has local build instructions and lists focused examples for response shapes, transport and multi-spec generation.
+- [Gradle customer stack](samples/gradle/customer-service/README.md) uses Spring Boot 4 and Java 25 LTS.
+  Follow the consumer through the library adapter and generated RestClient to the producer. The acceptance tests
+  cover both HTTP hops and check that direct and paged responses deserialize into the shared Java types.
+- [Maven Boot 4 client library](samples/spring-boot-4/customer-service-client/README.md) maps generated response DTOs
+  to application DTOs at the adapter boundary.
+- [Sample catalog](samples/README.md) links to local build instructions and focused checks for response shapes,
+  transport and multi-spec generation.
 
 ## What the platform owns
 
@@ -113,10 +115,14 @@ and reconstructs generic wrappers by extending OpenAPI Generator's `JavaClientCo
 continues to generate ordinary DTOs, APIs, authentication and transport. The starter runs during
 Springdoc document generation. Your application configures its HTTP library and runtime serialization.
 
-## Choose your envelope; reuse DTOs when needed
+<a id="choose-your-envelope-reuse-dtos-when-needed"></a>
 
-**BYOE — Bring Your Own Envelope** is a core envelope ownership choice. Use the platform's
-`ServiceResponse<T>` or keep your application's `ApiResponse<T>`. Configure the latter on the producer:
+## Envelope, DTO and container ownership
+
+### Bring your own envelope (BYOE)
+
+The producer selects the envelope. Use the platform's `ServiceResponse<T>` or keep your application's
+`ApiResponse<T>` by configuring the producer.
 
 ```yaml
 openapi-generics:
@@ -127,19 +133,28 @@ openapi-generics:
 The client reads envelope identity from the projected metadata; no duplicate client envelope setting
 is needed. Supply that shared Java type on the client classpath.
 
-**BYOC — Bring Your Own Contract** is separate, optional client-side DTO reuse. Map a schema name to an
+### Bring your own contract (BYOC)
+
+BYOC is separate, optional client-side DTO reuse. Map a schema name to an
 existing Java type, and supply its dependency, instead of generating that model. It does not select
 the envelope. Without BYOC, ordinary DTOs are still generated; map them at the adapter boundary when
 application code needs its own types.
+
+### Built-in and application containers
 
 Built-in containers are `List<T>`, `Set<T>` and the platform's `Page<T>` (distinct from Spring Data's
 `Page<T>`). Explicitly registered application containers use the same metadata-driven reconstruction.
 
 ## Compatibility and 1.3.0
 
-Platform artifacts target **Java 17 bytecode**. The integrations cover **Spring MVC on Boot 3.5.x and 4.x**
-and **OpenAPI Generator 7.x** with Maven or Gradle 9.x. See the [compatibility reference](docs/compatibility.md)
-for supported shapes, verified combinations and the Gradle-specific generator requirement.
+| Surface | Supported line |
+| --- | --- |
+| Platform artifacts | Java 17 bytecode (Java 17+) |
+| API projection | Spring MVC on Spring Boot 3.5.x and 4.x |
+| Client generation | OpenAPI Generator 7.x with Maven or Gradle 9.x, subject to the Gradle-specific generator capability |
+
+The [compatibility reference](docs/compatibility.md) lists supported shapes, verified combinations and the
+Gradle-specific generator requirement.
 
 1.3.0 adds Gradle integration and stricter wrapper metadata validation.
 [Upgrade guidance](docs/compatibility.md#upgrading-to-130) · [Changelog](CHANGELOG.md)

@@ -20,11 +20,13 @@ compiles with Java 25 and the Spring Boot 4.2.1 BOM.
 | `generate-customer-client` | `CustomerDto` → `CustomerDto` (same name) | `ServiceResponse<CustomerDto>` and `ServiceResponse<Page<CustomerDto>>` |
 | `generate-service-response-client` | `CoverageStatus` → `CoverageState` (different name) | `ServiceResponse<CoverageState>` and `ServiceResponse<Page<CoverageState>>` |
 
-The two executions use `openapi-generics.response-contract.<Schema>` to bind wrapper arguments to
-shared types. The different-name mapping uses the 1.4.0-SNAPSHOT codegen from this checkout. `CoverageState` comes from the existing `service-response-contract` dependency and
-uses the schema's wire values `ACTIVE`, `PASSIVE` and `EXPERIMENTAL`. The service-response execution
-also sets OpenAPI Generator's `schemaMappings` entry for `CoverageStatus` because ordinary DTOs
-reference that schema. The probe checks that `TypeSummaryDto#getStatus()` returns `CoverageState`.
+Both executions bind wrapper arguments to shared types through `openapi-generics.response-contract.<Schema>`.
+The `CoverageStatus` to `CoverageState` mapping uses the 1.4.0-SNAPSHOT codegen from this checkout.
+
+`CoverageState` comes from `service-response-contract` and uses the schema's wire values `ACTIVE`,
+`PASSIVE` and `EXPERIMENTAL`. Ordinary DTOs also reference `CoverageStatus`, so the service-response
+execution sets the matching `schemaMappings` entry. The probe checks that `TypeSummaryDto#getStatus()`
+returns `CoverageState`.
 
 ## Run and inspect
 

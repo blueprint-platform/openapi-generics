@@ -15,10 +15,15 @@ Java client. Your producer keeps its application build and framework version man
 
 ## Add the projection dependencies
 
-Add the starter and Springdoc to your existing Spring MVC application. Both examples use released
-platform version 1.3.0 and follow the Java 25 producer samples. Maven follows the Spring Boot 4.1.4
-producer and Gradle follows the Spring Boot 4.2.1 producer. Select Springdoc for your application's
-Boot line. [Supported Spring Boot and Springdoc combinations](../compatibility.md#supported-lines)
+Add the starter and Springdoc to your Spring MVC application. The examples use released platform
+version **1.3.0** and follow these Java 25 producer samples.
+
+| Build | Spring Boot | Springdoc |
+| --- | --- | --- |
+| [Maven](#maven) | 4.1.4 | 3.3.1 |
+| [Gradle](#gradle) | 4.2.1 | 3.3.1 |
+
+Select Springdoc for your application's [Spring Boot line](../compatibility.md#supported-lines).
 
 ### Maven
 
@@ -143,10 +148,12 @@ type `List<T>` or `Set<T>`. Add the shared container artifact to the client libr
 Start the producer and open `/v3/api-docs` or `/v3/api-docs.yaml`. Follow the target operation’s
 response schema reference and check the wrapper extensions.
 
-Look for `x-api-wrapper: true`, the Java envelope's fully qualified name in `x-api-wrapper-type`
-and the payload name in `x-api-wrapper-datatype`. For container responses, also check
-`x-data-container`, `x-data-container-type` and `x-data-item`. See the
-[projection protocol](../architecture/architecture.md#projection-protocol) for the full field reference
+1. Confirm `x-api-wrapper: true`.
+2. Check the fully qualified Java envelope name in `x-api-wrapper-type` and the payload name in
+   `x-api-wrapper-datatype`.
+3. For container responses, also check `x-data-container`, `x-data-container-type` and `x-data-item`.
+
+See the [projection protocol](../architecture/architecture.md#projection-protocol) for the full field reference
 and a page example, including when `x-ignore-model` applies.
 
 Save the verified document as input to client generation. Review its diff whenever the HTTP contract

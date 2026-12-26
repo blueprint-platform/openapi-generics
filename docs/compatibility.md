@@ -6,8 +6,9 @@ nav_order: 4
 
 # Compatibility & support reference
 
-Use this page for supported lines, exact verification inputs and ownership boundaries.
-For configuration, use [server](adoption/server-side-adoption.md) or [client](adoption/client-side-adoption.md) adoption.
+Find supported versions, the exact versions used for verification, and which dependencies your build owns.
+For configuration, see the [server adoption guide](adoption/server-side-adoption.md) or
+the [client adoption guide](adoption/client-side-adoption.md).
 
 [Supported lines](#supported-lines) · [Current references](#current-references-and-integration-edges) ·
 [Contract scope](#contract-scope) · [Verification](#verification-evidence)
@@ -22,11 +23,13 @@ verification JDKs are listed below.
 | --- | --- | --- | --- |
 | Boot 3.5 | 3.5.x | 2.8.x–2.10.x | Spring MVC |
 | Boot 4 | 4.x | 3.x | Spring MVC |
+{: .compact-version-table }
 
 | Reconstruction surface | OpenAPI Generator | Build line |
 | --- | --- | --- |
 | Maven | **7.x** | Maven integration |
 | Gradle | **7.x**, subject to the integration capability edge below | **9.x** |
+{: .compact-version-table }
 
 Support covers documented platform-owned behavior within these lines. Representative tests/samples
 maintain that support; not every patch combination has a separate test stack. Absence from the
@@ -37,12 +40,15 @@ reference table does not make a version unsupported.
 **Current/reference** means the repository's exact verification/default input, not a consumer requirement
 or support minimum. **Minimum edge** and **negative boundary** describe a specific integration.
 
+### Server and sample versions
+
 | Server reference | Sample Java target | Spring Boot | Springdoc |
 | --- | --- | --- | --- |
 | Dedicated Boot 3.5 compatibility stack | 21 | 3.5.16 | **2.10.3** |
 | Boot 4 Maven stack | 25 | 4.1.4 | **3.3.1** |
 | Boot 4 canonical Gradle stack | 25 | 4.2.1 | **3.3.1** |
 | Maven type and transport coverage | 25 | 4.2.1 | **3.3.1** |
+{: .compact-version-table }
 
 The Boot 4 examples use Java 25 LTS. The [public quickstarts](first-client.md) use the BOMs from
 their corresponding customer stacks and Jackson 3 for RestClient. Their wrappers use Maven 3.10.3
@@ -51,6 +57,8 @@ or Gradle 9.9.4. Both use platform 1.3.0, with the upstream generator versions f
 The Boot 4 producers use Springdoc 3.3.1 with Swagger Core 3.0.0 and Jackson 3. The dedicated
 Boot 3.5 stack uses Springdoc 2.10.3,
 Swagger Core Jakarta 2.2.56 and Jackson 2.
+
+### Build and generator versions
 
 The Maven core and Gradle plugin checks run on JDK 21. The full Maven samples build runs on JDK 25,
 including the dedicated Boot 3.5 sample, which compiles for Java 21. The model-only Gradle E2E

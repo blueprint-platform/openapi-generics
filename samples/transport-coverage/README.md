@@ -1,23 +1,28 @@
 # RestClient transport interoperability
 
-Check ordinary upstream multipart, binary download and form-urlencoded behavior alongside generic
-`ServiceResponse<T>` reconstruction. The platform does not supply custom transport templates or take
-ownership of HTTP serialization merely because this harness exercises it.
+Test multipart uploads, binary downloads and form-encoded requests alongside `ServiceResponse<T>`
+reconstruction. Upstream templates generate the RestClient code. The application's HTTP stack handles serialization.
 
 The harness uses Java 25, Spring Boot 4.2.1 and Jackson 3. The producer uses Springdoc 3.3.1.
 
 ## Routes and modules
 
-| Scenario | Producer route | Result |
-| --- | --- | --- |
-| Multipart file + JSON metadata | `POST /transport/multipart` | `ServiceResponse<UploadResultDto>` |
-| Binary | `GET /transport/binary/{documentId}` | Spring `Resource` / octet stream |
-| Form-urlencoded | `POST /transport/form` | `ServiceResponse<RegistrationResultDto>` |
+### Producer routes
 
-`contract` owns producer DTOs; `producer` publishes routes and the committed spec. `client` generates
-RestClient and exposes `TransportCoverageClientAdapter`; `consumer` delegates through its service/client
-layer to that adapter. Ordinary generated DTOs are used deliberately in this transport harness;
-[application samples](../README.md) show stable domain/API boundaries instead.
+- **Multipart file and JSON metadata.** `POST /transport/multipart` returns
+  `ServiceResponse<UploadResultDto>`.
+- **Binary download.** `GET /transport/binary/{documentId}` returns a Spring `Resource` as an octet stream.
+- **Form-encoded request.** `POST /transport/form` returns a `ServiceResponse<RegistrationResultDto>` envelope.
+
+### Modules
+
+- `contract` owns the producer DTOs.
+- `producer` exposes the routes and publishes the committed spec.
+- `client` generates RestClient code and exposes `TransportCoverageClientAdapter`.
+- `consumer` calls the adapter through its service and remote client.
+
+This harness exercises ordinary generated DTOs. The [application samples](../README.md) show how to
+expose stable application types through an adapter.
 
 ## Build and test scope
 
@@ -60,7 +65,9 @@ Producer: `http://localhost:8078/transport-coverage`; consumer:
 `http://localhost:8079/transport-coverage-consumer`. Inspect producer `/v3/api-docs.yaml` or
 `/swagger-ui/index.html` separately from normal HTTP responses.
 
-## Probe the actual transport paths
+<a id="probe-the-actual-transport-paths"></a>
+
+## Test the transport endpoints
 
 From this sample directory (which contains `README.md`), upload a real file directly to the producer:
 

@@ -1,8 +1,8 @@
 # Gradle customer application stack
 
-Run a Spring MVC producer, a reusable Java client library and a consumer web application. This stack uses
-Spring Boot **4.2.1**, Java **25 LTS**, Springdoc **3.3.1**, OpenAPI Generator **7.28.0** and Gradle **9.9.4**.
-[Consumer compatibility policy](../../../docs/compatibility.md)
+Run a Spring MVC producer, a reusable Java client library and a consumer web application.
+[Set up this checkout](#repository-development-bootstrap) or find the supported lines in the
+[consumer compatibility policy](../../../docs/compatibility.md).
 
 This development stack imports the [optional platform BOM](../../../openapi-generics-platform-bom/README.md)
 in the producer to align its starter and contract dependencies. The producer selects Springdoc.
@@ -13,19 +13,18 @@ The client build selects the generation plugins.
 | Module | Responsibility |
 | --- | --- |
 | `contract` | Pure Java shared `CustomerDto`; owned by the application, with no framework dependency. |
-| `producer` | Boot MVC web application: controller → customer service, serving an in-memory customer directory and projecting Java response contracts through the server starter. |
+| `producer` | Boot MVC application serving an in-memory customer directory and projecting Java response contracts through the server starter. |
 | `client` | Reusable Java library: stable `CustomerClientAdapter`, Spring `CustomerApiClientConfig`, adapter implementation and generated RestClient. Its public API returns shared contracts and exposes a stable `ApiProblemException`. |
-| `consumer` | Boot MVC web application: controller → application service → consumer-owned remote client interface/implementation → library adapter. |
+| `consumer` | Boot MVC application calling the library adapter through its own controller, service and remote client. |
 
-```text
-HTTP caller
-  → consumer CustomerConsumerController
-  → CustomerConsumerService / CustomerConsumerServiceImpl
-  → CustomerServiceClient / CustomerServiceClientImpl
-  → client CustomerClientAdapter / CustomerClientAdapterImpl
-  → generated CustomersApi / ApiClient
-  → producer CustomerController → CustomerService
-```
+### HTTP request path
+
+1. **Consumer.** The HTTP caller reaches `CustomerConsumerController`. The controller calls
+   `CustomerConsumerService` (`CustomerConsumerServiceImpl`), which delegates to `CustomerServiceClient`
+   (`CustomerServiceClientImpl`).
+2. **Client library.** `CustomerClientAdapter` (`CustomerClientAdapterImpl`) calls the producer through
+   the generated `CustomersApi` and `ApiClient`.
+3. **Producer.** `CustomerController` calls `CustomerService`.
 
 Both application `main` methods only call `SpringApplication.run(...)`. Both applications stay running
 and expose HTTP endpoints. Generated API/invoker types are implementation details of `client`; the
@@ -34,9 +33,9 @@ and supplies `customer.base-url`.
 
 The read-only application exposes `GET /customers/1` and `GET /customers` on both web applications.
 The in-memory directory contains customer `1` (`Ada`); unknown IDs return 404. Responses use shared
-`ServiceResponse<CustomerDto>` and `ServiceResponse<Page<CustomerDto>>` types. BYOC (Bring Your Own Contract) already binds the
-payload to the shared DTO, so there is no duplicate request DTO or artificial mapping layer for these
-read-only operations. The [Maven Boot 4 stack](../../spring-boot-4/customer-service-client/README.md)
+`ServiceResponse<CustomerDto>` and `ServiceResponse<Page<CustomerDto>>` types. Bring Your Own Contract
+(BYOC) binds the payload directly to the shared DTO, so these read-only operations can return it without
+a separate DTO or mapper. The [Maven Boot 4 stack](../../spring-boot-4/customer-service-client/README.md)
 shows explicit DTO mapping and a larger CRUD/search API.
 
 ## Client configuration and errors
@@ -58,10 +57,9 @@ consumer path parameters use Boot MVC's normal 400 ProblemDetail handling.
 
 ## Generation and reconstruction
 
-```text
-Producer Java contract → committed spec/customer-api-docs.json
-  → client generateCustomerClient → normalized generated bindings → client library
-```
+1. The producer projects the Java contract into the committed `spec/customer-api-docs.json`.
+2. The client build runs `generateCustomerClient` against that spec and normalizes the generated bindings.
+3. The client library compiles and packages the bindings.
 
 The root build selects the official generator plugin version. The client module configures generation. The platform
 plugin provisions its matching codegen, discovers upstream templates from the running official
@@ -77,7 +75,13 @@ spec and never starts the producer. Generated Java remains under
 
 ## Repository development bootstrap
 
-Use JDK 25. From the repository root, install platform **1.4.0-SNAPSHOT** from this checkout:
+| Stack component | Reference versions |
+| --- | --- |
+| Build | Java 25 LTS, Gradle 9.9.4 |
+| Web applications | Spring Boot 4.2.1, with Springdoc 3.3.1 in the producer |
+| Client generation | OpenAPI Generator 7.28.0 |
+
+Use JDK 25. From the repository root, install platform **1.4.0-SNAPSHOT** from this checkout.
 
 ```bash
 mvn -pl openapi-generics-platform-bom,openapi-generics-server-starter,openapi-generics-java-codegen \

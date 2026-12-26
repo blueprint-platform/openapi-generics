@@ -19,8 +19,8 @@ trade-offs. This page explains how the implementation separates authority, proto
 
 ![Java contracts project through OpenAPI metadata into generated transport bindings; a client adapter exposes the application boundary.](../images/architecture/openapi-generics-architecture.svg)
 
-The diagram follows the contract through projection and the client build.
-[Editable visual sources](../images/README.md)
+[Open the full-size diagram](../images/architecture/openapi-generics-architecture.svg) ·
+[Diagram sources](../images/README.md)
 
 OpenAPI is the protocol between projection and reconstruction. Generation uses the spec file and
 can run with the producer offline. The client build must supply the shared types named by the
@@ -123,13 +123,14 @@ overlay. The build fails if a required anchor changes or template ownership cann
 
 ### Upstream dispatch history
 
-The patch uses two anchors around the upstream model dispatch. The outer `models → model → isEnum`
-structure was present in OpenAPI Generator 3.0.0 and remained in place when 5.0.0 added `oneOf`
-dispatch. The dispatch block was byte-identical in the checked 7.20.0, 7.23.0, 7.24.0, 7.25.0,
-7.26.0, 7.27.0 and 7.28.0 artifacts. In 7.29.0, upstream added a record branch to the ordinary
-model dispatch and preserved both wrapper patch anchors.
-[3.0.0 template](https://github.com/OpenAPITools/openapi-generator/blob/v3.0.0/modules/openapi-generator/src/main/resources/Java/model.mustache) ·
-[5.0.0 template](https://github.com/OpenAPITools/openapi-generator/blob/v5.0.0/modules/openapi-generator/src/main/resources/Java/model.mustache)
+The patch uses two anchors around the upstream model dispatch.
+
+| OpenAPI Generator | Dispatch evidence |
+| --- | --- |
+| [3.0.0](https://github.com/OpenAPITools/openapi-generator/blob/v3.0.0/modules/openapi-generator/src/main/resources/Java/model.mustache) | The template already has the outer `models → model → isEnum` structure. |
+| [5.0.0](https://github.com/OpenAPITools/openapi-generator/blob/v5.0.0/modules/openapi-generator/src/main/resources/Java/model.mustache) | Upstream adds `oneOf` dispatch and keeps the outer structure. |
+| 7.20.0, 7.23.0, 7.24.0, 7.25.0, 7.26.0, 7.27.0, 7.28.0 | The dispatch block is byte-identical in these checked artifacts. |
+| 7.29.0 | Upstream adds a record branch to ordinary model dispatch and preserves both wrapper patch anchors. |
 
 Maven fails the build if either required patch is missing. Gradle checks both anchors and establishes
 template ownership from the running official plugin before applying the overlay.
@@ -172,18 +173,20 @@ within the current, minimum and negative references described in [compatibility]
 
 ## Validation and evidence
 
-Configured envelope/container invariants, inconsistent wrapper metadata, reconstruction errors and
-required template drift fail explicitly at the owning layer. This does not erase intentional behavior:
-unsupported/unresolved introspection can return `Optional.empty`, invalid optional BYOC registrations
-can warn-and-skip, and missing normalization directories can be no-ops. Treat successful startup or
-absence of an exception as insufficient proof that every intended contract was projected.
+Each integration reports errors at the layer that detects them. Invalid envelope or container configuration,
+inconsistent wrapper metadata, reconstruction errors and changes to required template anchors cause failures.
+Unsupported or unresolved introspection can return `Optional.empty`. Invalid optional BYOC registrations
+can log a warning and be skipped. Normalization can skip missing directories. Verify the projected document
+to confirm that it includes every intended contract.
 
 The [compatibility reference](../compatibility.md#verification-evidence) describes what unit,
 fixture, generation, snapshot and HTTP tests establish. The
 [Gradle acceptance sample](https://github.com/blueprint-platform/openapi-generics/blob/main/samples/gradle/customer-service/README.md#build-and-acceptance-verification)
 shows how the application tests verify the generated binding across a real HTTP call.
 
-## Scope and navigation
+<a id="scope-and-navigation"></a>
+
+## Supported scope and modules
 
 Published platform code targets Java 17 bytecode. Projection uses Spring MVC, reconstruction targets
 Java, and Maven and Gradle provide build integrations. Arbitrary nested generic graphs, unregistered
@@ -195,4 +198,4 @@ supported scope. See [compatibility](../compatibility.md) for platform support a
 - [Shared codegen](https://github.com/blueprint-platform/openapi-generics/blob/main/openapi-generics-java-codegen/README.md)
 - [Maven parent](https://github.com/blueprint-platform/openapi-generics/blob/main/openapi-generics-java-codegen-parent/README.md)
 - [Gradle plugin](https://github.com/blueprint-platform/openapi-generics/blob/main/openapi-generics-gradle-plugin/README.md)
-- [Platform dependency alignment BOM](https://github.com/blueprint-platform/openapi-generics/blob/main/openapi-generics-platform-bom/README.md)
+- [Platform BOM](https://github.com/blueprint-platform/openapi-generics/blob/main/openapi-generics-platform-bom/README.md)

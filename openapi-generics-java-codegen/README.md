@@ -13,13 +13,15 @@ public class ServiceResponsePageCustomerDto
 The generated subclass is a transport binding. Shared Java envelopes/containers own their fields and
 behavior; a client adapter should expose those shared contracts to application code.
 
-## What this specialization changes
+<a id="what-this-specialization-changes"></a>
 
-`GenericAwareJavaCodegen` extends upstream `JavaClientCodegen`. It validates wrapper metadata, derives
-envelope imports/types, reconstructs container bindings, applies optional BYOC (Bring Your Own Contract) payload imports and
-filters suppressed/reused models. Ordinary DTO/API/authentication/transport generation remains
-upstream-owned. Schemas without wrapper metadata use normal model generation unless explicitly
-suppressed or mapped to a shared DTO.
+## Wrapper reconstruction
+
+`GenericAwareJavaCodegen` extends `JavaClientCodegen`. It validates wrapper metadata, resolves envelope
+types and imports, and reconstructs container bindings. It also imports payload types mapped through
+Bring Your Own Contract (BYOC) and filters suppressed or reused models. The upstream generator handles
+ordinary DTOs, APIs, authentication and transport. It generates models for schemas without wrapper
+metadata unless configuration suppresses them or maps them to a shared DTO.
 
 | Input | Effect |
 | --- | --- |

@@ -10,13 +10,19 @@ Portal and library dependencies through Maven Central.
 
 ## Prerequisites and version roles
 
-- Java 17+ for platform artifacts. Choose a JDK supported by your Gradle distribution and application stack; repository plugin verification uses JDK 21, and the Boot 4 sample uses JDK 25.
-- Gradle **9.x**; minimum tested distribution **9.0.0**, current wrapper/reference **9.9.4**.
-- Apply the official `org.openapi.generator` plugin yourself. The platform never applies, replaces or overrides its version.
-- General platform OpenAPI Generator support is **7.x**. This Gradle integration requires the `openApiGeneratorExtra` capability: its minimum API/verified capability baseline is **7.25.0**, current reference **7.28.0**, explicit negative regression **7.24.0**. These integration edges do not narrow Maven/platform-wide 7.x support.
-- Put shared envelope/container types and any BYOC contracts on the generated client's compile classpath. Add the dependencies required by the selected upstream library/serialization options.
+| Tool | Supported and tested versions |
+| --- | --- |
+| Java | 17+ for platform artifacts. Plugin checks use JDK 21, and the Boot 4 sample uses JDK 25. |
+| Gradle | 9.x supported. 9.0.0 minimum tested distribution, 9.9.4 reference wrapper. |
+| OpenAPI Generator | 7.x supported. Gradle integration checks use 7.25.0 as the API and verified capability baseline, 7.28.0 as the reference and 7.24.0 as the negative case. |
 
-Current references are verification inputs, not universal consumer pins. See the [compatibility policy](../docs/compatibility.md). Production official API dependencies are `compileOnly` at the minimum baseline; functional/E2E runtime selection is independent.
+- Choose a JDK supported by your Gradle distribution and application stack.
+- Apply and select the version of `org.openapi.generator` in the client library. The platform integrates with that selection.
+- Put shared envelope and container types and any BYOC contracts on the client's compile classpath. Add the dependencies required by the selected upstream library and serialization options.
+
+Repository references are verification inputs. The `openApiGeneratorExtra` capability edge applies to Gradle only.
+See the [platform-wide compatibility policy](../docs/compatibility.md) for Maven and the general 7.x line.
+Production official API dependencies are `compileOnly` at the minimum baseline. Functional and E2E tests select their runtime independently.
 
 ## Standalone consumer example
 
@@ -24,7 +30,9 @@ This direct-consumption example uses JDK **25 LTS**, Spring Boot **4.2.1** and J
 Choose the client library and runtime dependencies for your application.
 [Supported Spring Boot lines](../docs/compatibility.md#supported-lines)
 
-`settings.gradle.kts`:
+### Plugin repositories
+
+In `settings.gradle.kts`, configure plugin discovery.
 
 ```kotlin
 pluginManagement {
@@ -36,7 +44,9 @@ pluginManagement {
 rootProject.name = "customer-client"
 ```
 
-`build.gradle.kts` for a library that exposes the generated API to a Spring Boot 4 application with Jackson 3.
+### Client library build
+
+In `build.gradle.kts`, configure the library that exposes its generated API to a Spring Boot 4 application with Jackson 3.
 
 ```kotlin
 plugins {
@@ -86,6 +96,8 @@ This profile generates `jakarta.annotation.Generated`, `Nonnull` and `Nullable`,
 `jakarta.annotation-api` above. `testCompileOnly(platform(bootBom))` supplies version constraints
 when the library's test compile classpath resolves its `compileOnlyApi` dependencies.
 
+### Consumer application dependencies
+
 The generated API exposes Spring response types, and `ApiClient` exposes `RestClient` and
 `JsonMapper`. The application provides their runtime dependencies and the BOM constraints that
 resolve the versionless `compileOnlyApi` declarations on its compile classpath. For example, a
@@ -98,6 +110,8 @@ dependencies {
     implementation("org.springframework.boot:spring-boot-starter-restclient")
 }
 ```
+
+### Run generation and compilation
 
 Place the OpenAPI document at `spec/customer.yaml`. Run this example with JDK 25 and the Gradle
 9.9.4 reference wrapper:
@@ -123,7 +137,9 @@ For every `GenerateTask` selecting `java-generics-contract`, the plugin:
 
 No manual `sourceSets`, `compileJava.dependsOn`, template extraction or generator classpath workaround is required. Upstream `configFile` binding is respected: `configOptions` overrides task `additionalProperties`, then config-file values, then defaults. File contents are tracked for configuration-cache invalidation. Generation, registration and normalization share the same source root.
 
-Custom tasks use the official task type and the same selection rule:
+### Custom generation tasks
+
+Custom tasks use the official task type and the same selection rule.
 
 ```kotlin
 import org.openapitools.generator.gradle.plugin.tasks.GenerateTask
@@ -142,6 +158,8 @@ tasks.register<GenerateTask>("generateOrders") {
 
 Use separate outputs/packages for multiple tasks. Non-selected tasks retain ordinary upstream behavior and consumer `templateDir` settings. The platform owns effective templates for selected tasks. To use stock generation, select upstream `java`; Maven's `openapi.generics.skip` is not a Gradle opt-out API.
 
+### Generated model documentation
+
 When `generateModelDocumentation` is enabled, the shared codegen artifact supplies a RestClient-only
 wrapper doc overlay: it shows the Java generic binding and shared identities without broken local
 links to suppressed models. Ordinary model/enum docs remain upstream-owned. API doc examples and
@@ -151,9 +169,16 @@ generated tests are not rewritten by this feature; generating tests does not reg
 
 Java contracts are authoritative. OpenAPI is their projection and the protocol between producer and codegen. A generated wrapper such as `ServiceResponsePageCustomerDto extends ServiceResponse<Page<CustomerDto>>` binds concrete generic parameters for transport/deserialization; it is not another contract definition.
 
-**BYOE (Bring Your Own Envelope):** The producer configures `openapi-generics.envelope.type` and emits `x-api-wrapper-type`. The client derives envelope identity/imports from that metadata; there is no duplicate client envelope setting. Supply the application-owned envelope/container dependency to the client. BYOE requires a concrete class with one generic parameter and one direct payload field of that parameter's type.
+### Bring your own envelope (BYOE)
 
-**BYOC:** Map schema names to shared Java models through generator `additionalProperties`, independently of envelope identity:
+The producer configures `openapi-generics.envelope.type` and emits `x-api-wrapper-type`. The client derives
+the envelope identity and imports from that metadata. Supply the application-owned envelope and container
+dependencies to the client. BYOE requires a concrete class with one generic parameter and one direct payload
+field of that parameter's type.
+
+### Bring your own contract (BYOC)
+
+Map schema names to shared Java models through generator `additionalProperties`, independently of envelope identity.
 
 ```kotlin
 // Inside the selected GenerateTask configuration:

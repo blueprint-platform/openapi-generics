@@ -68,3 +68,11 @@
     }
   }
 }
+
+.main-content .compact-version-table {
+  th,
+  td {
+    min-width: 0;
+    padding-inline: 0.5rem;
+  }
+}

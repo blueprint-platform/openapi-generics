@@ -1,12 +1,11 @@
 # Quickstart: your first working client
 
-Follow the [tutorial](../docs/first-client.md). Choose `maven/` or `gradle/`; both read `spec.yaml`,
-compile the same small API-use probe and package the client library as a JAR. Use JDK 25 LTS and
-internet access for the first build.
-The included wrappers download Maven 3.10.3 or Gradle 9.9.4 and verify the distribution checksum.
-These are the example's reproducible build-tool versions.
+Follow the [tutorial](../docs/first-client.md) to build a Java client JAR from `spec.yaml` and compile
+the accompanying API-use probe. Use **JDK 25 LTS** and internet access for the first build.
 
-From `quickstart/`, choose one:
+## Build the client
+
+Choose one command from `quickstart/`.
 
 ```bash
 (cd maven && ./mvnw clean verify)
@@ -15,10 +14,17 @@ From `quickstart/`, choose one:
 
 On Windows, use `.\mvnw.cmd clean verify` inside `maven/` or `.\gradlew.bat clean build` inside `gradle/`.
 
-Both examples resolve released 1.3.0 artifacts from public repositories and generate from the
-bundled spec. The Maven parent supplies the shared contract. Gradle declares it at the same
-`platformVersion` as the plugin. Both examples use `spring-boot-starter-restclient` with Jackson 3
-and a Spring Boot 4 BOM (4.1.4 for Maven, 4.2.1 for Gradle). The examples verify generation and compilation.
+## Example versions
+
+| Build | Included wrapper | Spring Boot BOM |
+| --- | --- | --- |
+| `maven/` | Maven 3.10.3 | 4.1.4 |
+| `gradle/` | Gradle 9.9.4 | 4.2.1 |
+
+The wrappers download these reproducible build-tool versions and verify the distribution checksums.
+Both examples verify generation and compilation using released 1.3.0 artifacts from public
+repositories and `spring-boot-starter-restclient` with Jackson 3. The Maven parent supplies the
+shared contract. Gradle declares it at the same `platformVersion` as the plugin.
 
 For application architecture, real HTTP verification and coverage harnesses, use the
 [sample catalog](../samples/README.md). Those repository development builds have their own bootstrap.
