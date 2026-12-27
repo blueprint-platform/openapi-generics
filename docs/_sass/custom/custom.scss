@@ -76,3 +76,8 @@
     padding-inline: 0.5rem;
   }
 }
+
+// Preserve the theme's spacing for tables immediately after a heading.
+.main-content h3 + .compact-version-table > .table-wrapper {
+  margin-top: 1em;
+}

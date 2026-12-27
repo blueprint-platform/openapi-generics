@@ -176,7 +176,7 @@ compile classpath through its Boot BOM or matching constraints. If the library d
 dependencies without versions, add BOM constraints to its test compile classpath as well.
 A standalone library that supplies its own framework runtime uses `implementation` for internal
 types and `api` for types in public signatures.
-[Gradle Java Library scopes](https://docs.gradle.org/current/userguide/java_library_plugin.html#sec:java_library_configurations)
+[Gradle Java Library scopes](https://docs.gradle.org/current/userguide/java_library_plugin.html#sec:java_library_declarable_configurations)
 
 ## Envelope and container identity come from the producer
 

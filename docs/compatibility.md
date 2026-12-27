@@ -19,17 +19,23 @@ Published platform artifacts target Java 17 bytecode and support **Java 17+**. C
 and application runtime supported by your framework and tools. The sample targets and repository
 verification JDKs are listed below.
 
+<div class="compact-version-table" markdown="1">
+
 | Projection surface | Spring Boot | Springdoc | Integration |
 | --- | --- | --- | --- |
 | Boot 3.5 | 3.5.x | 2.8.x–2.10.x | Spring MVC |
 | Boot 4 | 4.x | 3.x | Spring MVC |
-{: .compact-version-table }
+
+</div>
+
+<div class="compact-version-table" markdown="1">
 
 | Reconstruction surface | OpenAPI Generator | Build line |
 | --- | --- | --- |
 | Maven | **7.x** | Maven integration |
 | Gradle | **7.x**, subject to the integration capability edge below | **9.x** |
-{: .compact-version-table }
+
+</div>
 
 Support covers documented platform-owned behavior within these lines. Representative tests/samples
 maintain that support; not every patch combination has a separate test stack. Absence from the
@@ -42,13 +48,16 @@ or support minimum. **Minimum edge** and **negative boundary** describe a specif
 
 ### Server and sample versions
 
+<div class="compact-version-table" markdown="1">
+
 | Server reference | Sample Java target | Spring Boot | Springdoc |
 | --- | --- | --- | --- |
 | Dedicated Boot 3.5 compatibility stack | 21 | 3.5.16 | **2.10.3** |
 | Boot 4 Maven stack | 25 | 4.1.4 | **3.3.1** |
 | Boot 4 canonical Gradle stack | 25 | 4.2.1 | **3.3.1** |
 | Maven type and transport coverage | 25 | 4.2.1 | **3.3.1** |
-{: .compact-version-table }
+
+</div>
 
 The Boot 4 examples use Java 25 LTS. The [public quickstarts](first-client.md) use the BOMs from
 their corresponding customer stacks and Jackson 3 for RestClient. Their wrappers use Maven 3.10.3

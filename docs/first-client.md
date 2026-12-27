@@ -29,11 +29,14 @@ and the hidden `maven/.mvn/` directory. Choose either of the builds below.
 
 ### Example build versions
 
+<div class="compact-version-table" markdown="1">
+
 | Build | Wrapper | OpenAPI Generator | Spring Boot BOM |
 | --- | --- | --- | --- |
 | Maven | 3.10.3 | 7.29.0 | 4.1.4 |
 | Gradle | 9.9.4 | 7.28.0 | 4.2.1 |
-{: .compact-version-table }
+
+</div>
 
 CI builds both examples against the public repositories. The examples keep their released platform
 dependencies while `main` develops 1.4.0-SNAPSHOT.
