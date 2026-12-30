@@ -12,7 +12,9 @@ This project follows a contract-first release discipline:
 
 ## [Unreleased]
 
-## [1.4.0]
+<a id="140"></a>
+
+## [1.4.0] - 2026-12-30
 
 ### Added
 
