@@ -5,7 +5,7 @@ The library generates and compiles the bindings into a JAR. The consumer applica
 as a dependency. The canonical stack exposes a shared-contract adapter and keeps the generated API
 and invoker in the library. [Canonical web stack](../samples/gradle/customer-service/README.md)
 
-The standalone example uses released platform **1.3.0**. Resolve plugin IDs through the Gradle Plugin
+The standalone example uses released platform **1.4.0**. Resolve plugin IDs through the Gradle Plugin
 Portal and library dependencies through Maven Central.
 
 ## Prerequisites and version roles
@@ -52,7 +52,7 @@ In `build.gradle.kts`, configure the library that exposes its generated API to a
 plugins {
     `java-library`
     id("org.openapi.generator") version "7.29.0"
-    id("io.github.blueprint-platform.openapi-generics") version "1.3.0"
+    id("io.github.blueprint-platform.openapi-generics") version "1.4.0"
 }
 
 repositories {
@@ -67,7 +67,7 @@ val bootBom = "org.springframework.boot:spring-boot-dependencies:4.2.1"
 
 dependencies {
     compileOnly(platform(bootBom))
-    api("io.github.blueprint-platform:openapi-generics-contract:1.3.0")
+    api("io.github.blueprint-platform:openapi-generics-contract:1.4.0")
     compileOnlyApi("org.springframework:spring-web")
     compileOnlyApi("tools.jackson.core:jackson-databind")
     compileOnly("jakarta.annotation:jakarta.annotation-api")

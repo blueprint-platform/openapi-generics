@@ -16,7 +16,7 @@ Java client. Your producer keeps its application build and framework version man
 ## Add the projection dependencies
 
 Add the starter and Springdoc to your Spring MVC application. The examples use released platform
-version **1.3.0** and follow these Java 25 producer samples.
+version **1.4.0** and follow these Java 25 producer samples.
 
 | Build | Spring Boot | Springdoc |
 | --- | --- | --- |
@@ -33,7 +33,7 @@ Add these entries under `dependencies` in the producer POM.
 <dependency>
   <groupId>io.github.blueprint-platform</groupId>
   <artifactId>openapi-generics-server-starter</artifactId>
-  <version>1.3.0</version>
+  <version>1.4.0</version>
 </dependency>
 <dependency>
   <groupId>org.springdoc</groupId>
@@ -50,7 +50,7 @@ Add these entries to the producer’s `build.gradle.kts`.
 
 ```kotlin
 dependencies {
-    implementation("io.github.blueprint-platform:openapi-generics-server-starter:1.3.0")
+    implementation("io.github.blueprint-platform:openapi-generics-server-starter:1.4.0")
     implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.3.1")
 }
 ```
@@ -59,8 +59,8 @@ dependencies {
 
 ## Optional: align platform dependencies
 
-The 1.4.0 BOM manages the server starter and shared contract at the same release. Use the versioned
-dependencies above for 1.3.0. Select Springdoc separately for your Boot line.
+The 1.4.0 BOM manages the server starter and shared contract at the same release. Select Springdoc
+separately for your Boot line.
 [Upgrade guidance for earlier BOM imports](../compatibility.md#upgrading-the-platform-bom)
 
 With the 1.4.0 BOM, set `openapi-generics.version` to the BOM version in Maven and add this import.

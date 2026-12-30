@@ -61,7 +61,7 @@ or support minimum. **Minimum edge** and **negative boundary** describe a specif
 
 The Boot 4 examples use Java 25 LTS. The [public quickstarts](first-client.md) use the BOMs from
 their corresponding customer stacks and Jackson 3 for RestClient. Their wrappers use Maven 3.10.3
-or Gradle 9.9.4. Both use platform 1.3.0, with the upstream generator versions from the table below.
+or Gradle 9.9.4. Both use platform 1.4.0, with the upstream generator versions from the table below.
 
 The Boot 4 producers use Springdoc 3.3.1 with Swagger Core 3.0.0 and Jackson 3. The dedicated
 Boot 3.5 stack uses Springdoc 2.10.3,
@@ -108,10 +108,19 @@ aligns the contract and server starter to its release. Select the Maven codegen 
 plugin separately at the same release. Consumers continue to choose their own Boot, Springdoc and
 OpenAPI Generator versions within the supported policy.
 
+## Upgrading to 1.4.0
+
+Align the OpenAPI Generics components used by the producer and client library at **1.4.0**.
+Review [BOM and Springdoc version ownership](#upgrading-the-platform-bom) if an older BOM or
+codegen parent supplied your Springdoc version. If the client library previously obtained the
+shared contract through the codegen artifact, declare `openapi-generics-contract` directly or
+inherit the Maven codegen parent. See the [1.4.0 changelog](https://github.com/blueprint-platform/openapi-generics/blob/v1.4.0/CHANGELOG.md#140)
+for the Maven toolchain and client publication changes.
+
 ## Upgrading the platform BOM
 
-When adopting 1.4.0, review your Springdoc and platform dependency management. If you imported an
-older `openapi-generics-platform-bom` and relied on its version for
+When adopting 1.4.0, review your Springdoc and platform dependency management. If an older
+`openapi-generics-platform-bom` or Maven codegen parent supplied a version for
 `springdoc-openapi-starter-common`, declare the Springdoc version in your dependency management or
 on the dependency. If you use a Springdoc WebMVC starter, select the starter version for your Boot
 line and let it supply the matching `common` dependency. The 1.4.0 BOM also manages

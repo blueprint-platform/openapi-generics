@@ -1,8 +1,7 @@
 # openapi-generics-platform-bom
 
-This page describes the optional bill of materials (BOM) on `main` for 1.4.0. It aligns the
-application dependencies below to one platform release. Use explicit dependency versions when
-following the released 1.3.0 adoption examples.
+The optional `openapi-generics-platform-bom:1.4.0` aligns the application dependencies below
+to the same platform release.
 
 ## What it manages
 

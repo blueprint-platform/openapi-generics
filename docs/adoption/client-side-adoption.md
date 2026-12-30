@@ -24,7 +24,7 @@ also supply a hand-maintained document with the same [wrapper metadata](server-s
 The generator handles unmarked schemas through ordinary upstream Java generation, subject to any
 model suppression or reuse settings.
 
-The examples use OpenAPI Generics **1.3.0**, JDK 25 LTS and RestClient with Jackson 3.
+The examples use OpenAPI Generics **1.4.0**, JDK 25 LTS and RestClient with Jackson 3.
 
 | Build | Spring Boot BOM | OpenAPI Generator |
 | --- | --- | --- |
@@ -51,7 +51,7 @@ and normalization. The example below uses the codegen parent.
 <parent>
   <groupId>io.github.blueprint-platform</groupId>
   <artifactId>openapi-generics-java-codegen-parent</artifactId>
-  <version>1.3.0</version>
+  <version>1.4.0</version>
   <relativePath/>
 </parent>
 <properties>
@@ -104,7 +104,7 @@ Gradle 9.9.4 reference wrapper or a compatible Gradle version.
 plugins {
     `java-library`
     id("org.openapi.generator") version "7.29.0"
-    id("io.github.blueprint-platform.openapi-generics") version "1.3.0"
+    id("io.github.blueprint-platform.openapi-generics") version "1.4.0"
 }
 
 repositories { mavenCentral() }
@@ -147,10 +147,9 @@ Add the Java contracts used by the generated source and the adapter API.
 - **Gradle.** Declare `openapi-generics-contract` with `api` at the same version as the platform
   plugin. Use `api` for application-owned contracts exposed by the adapter.
 
-The examples above use 1.3.0, which supplies the contract through the Maven parent or the explicit
-Gradle dependency. The [optional 1.4.0 platform BOM](server-side-adoption.md#optional-align-platform-dependencies)
-aligns the contract and server starter. Choose the matching codegen parent or
-Gradle plugin version separately.
+The [optional platform BOM](server-side-adoption.md#optional-align-platform-dependencies) aligns
+the contract and server starter. Choose the matching codegen parent or Gradle plugin version
+separately.
 
 ### Framework and transport dependencies
 
@@ -213,9 +212,8 @@ additionalProperties.put(
 )
 ```
 
-Use the OpenAPI schema name in the key. With 1.3.0, the shared Java class must have the same simple
-name for wrapper reconstruction. Version 1.4.0 also supports a different simple name, such as
-`CustomerDto=com.example.contract.SharedCustomer`.
+Use the OpenAPI schema name in the key. The shared Java class may use a different simple name,
+such as `CustomerDto=com.example.contract.SharedCustomer`.
 
 If the same schema also appears in an ordinary API signature or model, configure the equivalent
 upstream OpenAPI Generator `schemaMappings` entry. Upstream uses that mapping for ordinary

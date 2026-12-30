@@ -22,7 +22,7 @@ On Windows, use `.\mvnw.cmd clean verify` inside `maven/` or `.\gradlew.bat clea
 | `gradle/` | Gradle 9.9.4 | 7.29.0 | 4.2.1 |
 
 The wrappers download these reproducible build-tool versions and verify the distribution checksums.
-Both examples verify generation and compilation using released 1.3.0 artifacts from public
+Both examples verify generation and compilation using released 1.4.0 artifacts from public
 repositories and `spring-boot-starter-restclient` with Jackson 3. The Maven parent supplies the
 shared contract. Gradle declares it at the same `platformVersion` as the plugin.
 

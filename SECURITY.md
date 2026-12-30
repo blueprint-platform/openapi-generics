@@ -12,7 +12,8 @@ Security fixes are provided for the latest stable release line and `main`.
 | Version | Status |
 |---------|--------|
 | `main` | Active development |
-| `1.3.x` | Supported |
+| `1.4.x` | Supported |
+| `1.3.x` | End of support |
 | `1.2.x` | End of support |
 | `1.1.x` | End of support |
 | `1.0.x` | End of support |

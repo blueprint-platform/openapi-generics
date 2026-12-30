@@ -11,7 +11,7 @@ The consumer application declares the resulting JAR as a dependency.
 <parent>
   <groupId>io.github.blueprint-platform</groupId>
   <artifactId>openapi-generics-java-codegen-parent</artifactId>
-  <version>1.3.0</version>
+  <version>1.4.0</version>
   <relativePath/>
 </parent>
 ```

@@ -62,9 +62,7 @@ Schemas without wrapper metadata use ordinary Java model generation.
 
 ### A BYOC wrapper uses the schema name instead of the Java class name
 
-Check the platform codegen version.
-
-With 1.3.0, use a shared type with the same simple name. Version 1.4.0 supports wrapper aliases.
+Check that the platform codegen uses 1.4.0 or newer and that the BYOC key matches the schema name.
 
 ### An ordinary API or model references a DTO suppressed by BYOC
 

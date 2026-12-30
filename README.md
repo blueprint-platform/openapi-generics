@@ -72,7 +72,7 @@ Both builds used the same OpenAPI document and client options, with DTO reuse di
 ## Start with your project
 
 The [first-client quickstart](docs/first-client.md) generates and compiles a client with released
-**1.3.0** artifacts. The adoption guides use the same release. Resolve platform artifacts from
+**1.4.0** artifacts. The adoption guides use the same release. Resolve platform artifacts from
 Maven Central and Gradle plugin IDs from the Plugin Portal.
 
 If you already have an OpenAPI document, start with [client setup](docs/adoption/client-side-adoption.md#before-you-start).
@@ -82,7 +82,7 @@ schemas unless configuration suppresses a model or maps it to a shared DTO.
 
 ### Project the contract from your service
 
-Add `io.github.blueprint-platform:openapi-generics-server-starter:1.3.0` alongside your selected Springdoc
+Add `io.github.blueprint-platform:openapi-generics-server-starter:1.4.0` alongside your selected Springdoc
 WebMVC dependency. Keep supported controller signatures unchanged; the built-in `ServiceResponse<T>`
 needs no envelope configuration. [Server setup](docs/adoption/server-side-adoption.md)
 
@@ -171,8 +171,9 @@ The Boot 4 samples use Springdoc **3.3.1**. Choose versions within the supported
 [compatibility reference](docs/compatibility.md) for the Gradle-specific capability boundary and
 [contract scope](docs/compatibility.md#contract-scope) for supported shapes.
 
-1.3.0 adds Gradle integration, stricter wrapper metadata validation and broader async and multi-spec verification.
-[Upgrade guidance](docs/compatibility.md#upgrading-to-130) · [Changelog](CHANGELOG.md)
+1.4.0 adds public Maven and Gradle quickstarts, aligns the server starter and contract through the
+optional platform BOM, and fixes BYOC mappings to Java classes with different names.
+[Upgrade guidance](docs/compatibility.md#upgrading-to-140) · [1.4.0 changelog](CHANGELOG.md#140)
 
 ## Implementation and further reading
 

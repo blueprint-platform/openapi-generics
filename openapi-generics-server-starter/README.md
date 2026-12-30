@@ -10,7 +10,7 @@ remain with your application.
 
 ## Adopt in a service
 
-Add `io.github.blueprint-platform:openapi-generics-server-starter:1.3.0` alongside your selected
+Add `io.github.blueprint-platform:openapi-generics-server-starter:1.4.0` alongside your selected
 Springdoc WebMVC starter. The built-in `ServiceResponse<T>` needs no envelope setting.
 [Server adoption](../docs/adoption/server-side-adoption.md) contains the complete dependency/configuration
 path and exact envelope/container requirements; [compatibility](../docs/compatibility.md) owns version references.

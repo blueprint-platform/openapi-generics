@@ -37,8 +37,11 @@ identities that the generator needs to bind the shared Java types.
 
 [Compare generated Java models](https://github.com/blueprint-platform/openapi-generics/blob/main/README.md#compare-generated-java-models)
 
-This site follows the **1.4.0** source tree on `main`. The public quickstart and adoption examples
-use released **1.3.0** artifacts. [Documentation at the 1.3.0 tag](https://github.com/blueprint-platform/openapi-generics/tree/v1.3.0/docs)
+The public quickstart and adoption examples use released **1.4.0** artifacts.
+[Source tag](https://github.com/blueprint-platform/openapi-generics/tree/v1.4.0) ·
+[Changelog](https://github.com/blueprint-platform/openapi-generics/blob/v1.4.0/CHANGELOG.md#140) ·
+[Maven Central](https://central.sonatype.com/artifact/io.github.blueprint-platform/openapi-generics/1.4.0) ·
+[Gradle Plugin Portal](https://plugins.gradle.org/plugin/io.github.blueprint-platform.openapi-generics/1.4.0)
 
 ## What are you trying to do?
 

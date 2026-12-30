@@ -13,7 +13,7 @@ Build with [Maven](#maven) or [Gradle](#gradle).
 | Requirement | Quickstart configuration |
 | --- | --- |
 | Build JDK | JDK 25 LTS |
-| OpenAPI Generics | Released 1.3.0 artifacts |
+| OpenAPI Generics | Released 1.4.0 artifacts |
 | Java client | RestClient with Spring Boot 4 and Jackson 3 |
 
 On the first build, the included wrappers need internet access to download Maven or Gradle and resolve
@@ -38,7 +38,7 @@ and the hidden `maven/.mvn/` directory. Choose either of the builds below.
 
 </div>
 
-CI builds both examples with the released 1.3.0 platform artifacts from public repositories.
+CI builds both examples with the released 1.4.0 platform artifacts from public repositories.
 
 ## Inspect the input
 
