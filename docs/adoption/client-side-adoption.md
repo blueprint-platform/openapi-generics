@@ -148,8 +148,8 @@ Add the Java contracts used by the generated source and the adapter API.
   plugin. Use `api` for application-owned contracts exposed by the adapter.
 
 The examples above use 1.3.0, which supplies the contract through the Maven parent or the explicit
-Gradle dependency. The [optional platform BOM](server-side-adoption.md#optional-align-platform-dependencies)
-planned for 1.4.0 aligns the contract and server starter. Choose the matching codegen parent or
+Gradle dependency. The [optional 1.4.0 platform BOM](server-side-adoption.md#optional-align-platform-dependencies)
+aligns the contract and server starter. Choose the matching codegen parent or
 Gradle plugin version separately.
 
 ### Framework and transport dependencies
@@ -214,8 +214,8 @@ additionalProperties.put(
 ```
 
 Use the OpenAPI schema name in the key. With 1.3.0, the shared Java class must have the same simple
-name for wrapper reconstruction. The 1.4.0 development version also supports a different simple
-name, such as `CustomerDto=com.example.contract.SharedCustomer`.
+name for wrapper reconstruction. Version 1.4.0 also supports a different simple name, such as
+`CustomerDto=com.example.contract.SharedCustomer`.
 
 If the same schema also appears in an ordinary API signature or model, configure the equivalent
 upstream OpenAPI Generator `schemaMappings` entry. Upstream uses that mapping for ordinary

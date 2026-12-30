@@ -64,7 +64,7 @@ Schemas without wrapper metadata use ordinary Java model generation.
 
 Check the platform codegen version.
 
-With 1.3.0, use a shared type with the same simple name. Wrapper aliases are part of the 1.4.0 development version.
+With 1.3.0, use a shared type with the same simple name. Version 1.4.0 supports wrapper aliases.
 
 ### An ordinary API or model references a DTO suppressed by BYOC
 

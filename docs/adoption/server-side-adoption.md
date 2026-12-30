@@ -59,9 +59,8 @@ dependencies {
 
 ## Optional: align platform dependencies
 
-The BOM on `main` shows the behavior planned for 1.4.0. It manages the server starter and shared
-contract at the same release. Use the versioned dependencies above for 1.3.0. Select Springdoc
-separately for your Boot line.
+The 1.4.0 BOM manages the server starter and shared contract at the same release. Use the versioned
+dependencies above for 1.3.0. Select Springdoc separately for your Boot line.
 [Upgrade guidance for earlier BOM imports](../compatibility.md#upgrading-the-platform-bom)
 
 With the 1.4.0 BOM, set `openapi-generics.version` to the BOM version in Maven and add this import.

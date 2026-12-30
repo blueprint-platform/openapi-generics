@@ -36,7 +36,7 @@ implicitly cover arbitrary output directories. The [multi-spec sample](../sample
 proves compilation/isolation, not normalization of every custom root.
 
 Set `openapi.generated.java.include.pattern` to make `spotless-apply-generated` include custom
-generated Java roots. In 1.4.0 development, that execution keeps its own configuration. Configure
+generated Java roots. In 1.4.0, that execution keeps its own configuration. Configure
 Spotless at the plugin level or in separate executions for handwritten Java.
 
 ## One selected upstream toolchain
@@ -46,7 +46,7 @@ Spotless at the plugin level or in separate executions for handwritten Java.
 supported policy to keep those components aligned. The platform codegen version follows the platform
 release. [Version roles](../docs/compatibility.md#version-ownership-and-build-coherence)
 
-In 1.4.0 development, the parent's project dependency management covers only
+In 1.4.0, the parent's project dependency management covers only
 `openapi-generics-contract`, which it supplies at compile scope. Consumer projects own their
 framework and runtime versions. If a project relied on this parent for a Springdoc version, declare
 that version in the project's dependency management or on the dependency when upgrading.

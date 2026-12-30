@@ -38,8 +38,7 @@ and the hidden `maven/.mvn/` directory. Choose either of the builds below.
 
 </div>
 
-CI builds both examples against the public repositories. The examples keep their released platform
-dependencies while `main` develops 1.4.0-SNAPSHOT.
+CI builds both examples with the released 1.3.0 platform artifacts from public repositories.
 
 ## Inspect the input
 

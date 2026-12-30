@@ -103,7 +103,7 @@ that integration. The general OpenAPI Generator 7.x support line still applies t
 | Gradle | Applies/versions official `org.openapi.generator`; selects tasks and normal options | `withPlugin` integration, templates from the running official classloader, matching platform codegen and selected-task wiring |
 | Framework/runtime | Boot, Springdoc, serialization and client-library stack within support policy | Projection/reconstruction interoperability within the documented scope |
 
-In 1.4.0 development, the [optional platform BOM](adoption/server-side-adoption.md#optional-align-platform-dependencies)
+In 1.4.0, the [optional platform BOM](adoption/server-side-adoption.md#optional-align-platform-dependencies)
 aligns the contract and server starter to its release. Select the Maven codegen parent or Gradle
 plugin separately at the same release. Consumers continue to choose their own Boot, Springdoc and
 OpenAPI Generator versions within the supported policy.
@@ -154,7 +154,7 @@ Automatic projection targets the unfiltered default Springdoc document. See the
 The shape boundaries exclude arbitrary nested generic graphs, unregistered container inference,
 and projected component names that differ from resolved Java simple names (including custom
 `@Schema(name = "...")`). The separately configured BYOC class name can differ from the schema
-name in 1.4.0 development. Client reconstruction targets Java. See
+name in 1.4.0. Client reconstruction targets Java. See
 [server shape requirements](adoption/server-side-adoption.md#supported-response-shapes) and
 [design trade-offs](architecture/rationale.md#trade-offs-and-deliberate-boundaries).
 

@@ -174,7 +174,7 @@ providers avoid output dependencies that would introduce task cycles. Execution 
 during configuration and do not look up Project/task extensions at execution time. These choices
 support configuration-cache replay; they are not a general Isolated Projects or cache-relocation guarantee.
 
-The optional platform BOM on the 1.4.0 development line aligns the contract and server starter.
+The optional 1.4.0 platform BOM aligns the contract and server starter.
 The server starter owns its Springdoc compile and test reference. Consumers choose their frameworks and build tools
 within the current, minimum and negative references described in [compatibility](../compatibility.md).
 
