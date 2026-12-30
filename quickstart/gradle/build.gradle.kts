@@ -1,6 +1,6 @@
 plugins {
     java
-    id("org.openapi.generator") version "7.28.0"
+    id("org.openapi.generator") version "7.29.0"
     id("io.github.blueprint-platform.openapi-generics")
 }
 repositories { mavenCentral() }

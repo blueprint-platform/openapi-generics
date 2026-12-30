@@ -123,9 +123,10 @@ boundary requires it. Focused codegen harnesses may inspect generated types dire
 
 ## Wrapper template patching
 
-Upstream `Java/model.mustache` owns ordinary enum/oneOf/POJO dispatch. Integrations discover/extract that
-selected upstream resource, add a dispatch branch for marked wrappers and apply the shared codegen
-overlay. The build fails if a required anchor changes or template ownership cannot be established.
+Upstream `Java/model.mustache` dispatches ordinary enum, oneOf, POJO and record models where the
+selected version supports them. Integrations discover or extract that resource, add a dispatch branch
+for marked wrappers and apply the shared codegen overlay. The build fails if a required anchor changes
+or template ownership cannot be established.
 
 ### Upstream dispatch history
 

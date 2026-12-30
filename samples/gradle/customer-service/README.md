@@ -90,7 +90,7 @@ spec and never starts the producer. Generated Java remains under
 | --- | --- |
 | Build | Java 25 LTS, Gradle 9.9.4 |
 | Web applications | Spring Boot 4.2.1, with Springdoc 3.3.1 in the producer |
-| Client generation | OpenAPI Generator 7.28.0 |
+| Client generation | OpenAPI Generator 7.29.0 |
 
 Use JDK 25. From the repository root, install platform **1.4.0-SNAPSHOT** from this checkout.
 

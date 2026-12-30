@@ -1,7 +1,7 @@
 plugins {
     base
     id("org.springframework.boot") version "4.2.1" apply false
-    id("org.openapi.generator") version "7.28.0" apply false
+    id("org.openapi.generator") version "7.29.0" apply false
 }
 
 subprojects {

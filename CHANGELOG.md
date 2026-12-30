@@ -33,6 +33,10 @@ Development target **1.4.0-SNAPSHOT**.
 - **Maven generator compatibility.** The codegen parent now defaults to OpenAPI Generator **7.29.0**,
   whose official Maven plugin requires **Maven 3.9.6** or newer. Set `openapi-generator.version` to
   select another supported version. [Compatibility and integration requirements](docs/compatibility.md#current-references-and-integration-edges)
+- **Gradle generator compatibility.** The Gradle plugin is verified with OpenAPI Generator **7.29.0**,
+  matching the Maven reference. The Gradle sample and quickstart select 7.29.0. Existing Gradle
+  builds can keep their selected generator version if it meets the integration requirements.
+  [Compatibility and integration requirements](docs/compatibility.md#current-references-and-integration-edges)
 - **Sample compatibility.** The response-shape, transport and multi-spec samples now use Spring Boot 4
   and Jackson 3. Build them with **JDK 25 LTS**. [Sample setup](samples/README.md#repository-build-and-local-runtime-setup)
 - **Maven client publication.** Client projects inheriting the codegen parent control their deployment

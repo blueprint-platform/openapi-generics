@@ -170,15 +170,18 @@ def verify_generated_formatting(maven, project, pom, generated_models):
 
 
 def main():
-    if len(sys.argv) != 3:
-        raise SystemExit(f"Usage: {Path(__file__).name} MAVEN_LOCAL_REPOSITORY GENERATOR_VERSION")
-    repository, version = Path(sys.argv[1]).resolve(), sys.argv[2]
+    if len(sys.argv) not in (2, 3):
+        raise SystemExit(f"Usage: {Path(__file__).name} MAVEN_LOCAL_REPOSITORY [GENERATOR_VERSION]")
+    repository = Path(sys.argv[1]).resolve()
     platform_pom = ET.parse(ROOT / POM_FILENAME).getroot()
     platform = pom_value(platform_pom, MAVEN_VERSION_ELEMENT)
     producer_pom = ET.parse(ROOT / "samples/spring-boot-4/customer-service" / POM_FILENAME).getroot()
     springdoc = pom_value(producer_pom, "m:properties/m:springdoc-openapi-starter.version")
     reference = pom_value(platform_pom, "m:properties/m:openapi-generator.version")
-    require(version != reference, "The consumer fixture must select a version different from the platform reference")
+    inherits_reference = len(sys.argv) == 2
+    version = reference if inherits_reference else sys.argv[2]
+    if not inherits_reference:
+        require(version != reference, "The consumer override must differ from the platform reference")
 
     with TemporaryDirectory(prefix="openapi-generics-maven-consumer-") as temporary:
         fixture = Path(temporary)
@@ -195,7 +198,18 @@ def main():
         parent = pom.find("m:parent", NS)
         parent.find(MAVEN_VERSION_ELEMENT, NS).text = platform
         properties = pom.find("m:properties", NS)
-        properties.find("m:openapi-generator.version", NS).text = version
+        generator_version = properties.find("m:openapi-generator.version", NS)
+        if inherits_reference:
+            properties.remove(generator_version)
+            # Check the reference's upstream record branch alongside the platform's wrapper branch.
+            config_options = pom.find(
+                f"m:build/m:plugins/m:plugin[m:artifactId='{PLUGIN}']"
+                "/m:executions/m:execution[m:id='generate-client']/m:configuration/m:configOptions",
+                NS,
+            )
+            ET.SubElement(config_options, f"{{{POM_NAMESPACE}}}useRecords").text = "true"
+        else:
+            generator_version.text = version
         # The alignment check runs in the JDK 21 core job.
         properties.find("m:java.version", NS).text = "21"
         # Select the Boot 4 producer's Springdoc version in the consumer fixture only.
@@ -256,10 +270,17 @@ def main():
         generated = project / "target/generated-sources/openapi/src/gen/java/example/generated/model"
         binding = (generated / "ServiceResponseGreeting.java").read_text()
         require(re.search(r"extends\s+ServiceResponse\s*<Greeting>", binding), "Missing shared generic binding")
+        if inherits_reference:
+            greeting = (generated / "Greeting.java").read_text()
+            require(
+                re.search(r"\brecord\s+Greeting\s*\(", greeting),
+                "Ordinary Greeting model was not generated as a record",
+            )
         require(not (generated / "Meta.java").exists(), "Generated duplicate shared metadata")
         for name in (
             "example/UseClient",
             "example/generated/api/GreetingApi",
+            "example/generated/model/Greeting",
             "example/generated/model/ServiceResponseGreeting",
         ):
             require((project / f"target/classes/{name}.class").is_file(), f"Missing compiled class: {name}")
@@ -275,7 +296,10 @@ def main():
         subprocess.run([*effective_pom_goal, f"-Doutput={overridden}"], cwd=project, check=True)
         verify_contract_dependency(ET.parse(overridden).getroot(), override)
 
-        print(f"PASS: consumer-selected OpenAPI Generator {version} aligned from extraction to compiled client")
+        if inherits_reference:
+            print(f"PASS: inherited OpenAPI Generator {version} aligned and compiled a record payload and wrapper")
+        else:
+            print(f"PASS: consumer-selected OpenAPI Generator {version} aligned from extraction to compiled client")
         print(f"PASS: consumer-selected Springdoc common {springdoc} resolved and the compile contract remained overridable")
         print(f"PASS: installed platform BOM {platform} manages only the contract and server starter")
         print("PASS: generated and consumer Spotless formatting kept separate source scopes")

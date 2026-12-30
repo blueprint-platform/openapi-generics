@@ -29,7 +29,7 @@ The examples use OpenAPI Generics **1.3.0**, JDK 25 LTS and RestClient with Jack
 | Build | Spring Boot BOM | OpenAPI Generator |
 | --- | --- | --- |
 | [Maven](#maven) | 4.1.4 | 7.29.0 |
-| [Gradle](#gradle) | 4.2.1 | 7.28.0 |
+| [Gradle](#gradle) | 4.2.1 | 7.29.0 |
 
 Choose versions for your project within the [supported lines](../compatibility.md#supported-lines).
 For a complete first build with bundled wrappers, use the [standalone quickstart](../first-client.md).
@@ -103,7 +103,7 @@ Gradle 9.9.4 reference wrapper or a compatible Gradle version.
 ```kotlin
 plugins {
     `java-library`
-    id("org.openapi.generator") version "7.28.0"
+    id("org.openapi.generator") version "7.29.0"
     id("io.github.blueprint-platform.openapi-generics") version "1.3.0"
 }
 

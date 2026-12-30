@@ -34,7 +34,7 @@ and the hidden `maven/.mvn/` directory. Choose either of the builds below.
 | Build | Wrapper | OpenAPI Generator | Spring Boot BOM |
 | --- | --- | --- | --- |
 | Maven | 3.10.3 | 7.29.0 | 4.1.4 |
-| Gradle | 9.9.4 | 7.28.0 | 4.2.1 |
+| Gradle | 9.9.4 | 7.29.0 | 4.2.1 |
 
 </div>
 

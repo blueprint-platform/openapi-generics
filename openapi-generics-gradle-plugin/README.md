@@ -14,7 +14,7 @@ Portal and library dependencies through Maven Central.
 | --- | --- |
 | Java | 17+ for platform artifacts. Plugin checks use JDK 21, and the Boot 4 sample uses JDK 25. |
 | Gradle | 9.x supported. 9.0.0 minimum tested distribution, 9.9.4 reference wrapper. |
-| OpenAPI Generator | 7.x supported. Gradle integration checks use 7.25.0 as the API and verified capability baseline, 7.28.0 as the reference and 7.24.0 as the negative case. |
+| OpenAPI Generator | 7.x supported. Gradle integration checks use 7.25.0 as the API and verified capability baseline, 7.29.0 as the reference and 7.24.0 as the negative case. |
 
 - Choose a JDK supported by your Gradle distribution and application stack.
 - Apply and select the version of `org.openapi.generator` in the client library. The platform integrates with that selection.
@@ -51,7 +51,7 @@ In `build.gradle.kts`, configure the library that exposes its generated API to a
 ```kotlin
 plugins {
     `java-library`
-    id("org.openapi.generator") version "7.28.0"
+    id("org.openapi.generator") version "7.29.0"
     id("io.github.blueprint-platform.openapi-generics") version "1.3.0"
 }
 

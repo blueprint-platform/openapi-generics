@@ -166,7 +166,7 @@ Built-in containers are `List<T>`, `Set<T>` and the platform's `Page<T>` (distin
 | API projection | Spring MVC on Spring Boot 3.5.x and 4.x |
 | Client generation | OpenAPI Generator 7.x with Maven or Gradle 9.x, subject to the Gradle-specific generator capability |
 
-The current development references are OpenAPI Generator **7.29.0** for Maven and **7.28.0** for Gradle.
+The current development reference for Maven and Gradle is OpenAPI Generator **7.29.0**.
 The Boot 4 samples use Springdoc **3.3.1**. Choose versions within the supported lines. See the
 [compatibility reference](docs/compatibility.md) for the Gradle-specific capability boundary and
 [contract scope](docs/compatibility.md#contract-scope) for supported shapes.
